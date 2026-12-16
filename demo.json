@@ -23,16 +23,15 @@
     {
      "title": "Protesters block the Ring bridge in central Beirut with burning tires.",
      "source": "Telegram @demo",
-     "url": "https://t.me/demo/12",
      "time": "2026-12-15T14:30:00.000Z",
      "pub": "t.me/demo",
      "trusted": false,
-     "official": false
+     "official": false,
+     "quote": "Army units are deployed at both ends of the bridge and traffic is being turned back towards Charles Helou."
     },
     {
      "title": "التحكم المروري: قطع السير على جسر الرينغ بالاتجاهين",
      "source": "Demo Wire",
-     "url": "https://demo-wire.example/35",
      "time": "2026-12-15T14:25:00.000Z",
      "pub": "demo-wire.example",
      "trusted": true,
@@ -66,7 +65,6 @@
     {
      "title": "قطع السير على أوتوستراد جل الديب بالاتجاهين",
      "source": "Demo Wire",
-     "url": "https://demo-wire.example/41",
      "time": "2026-12-15T14:19:00.000Z",
      "pub": "demo-wire.example",
      "trusted": true,
@@ -75,7 +73,6 @@
     {
      "title": "محتجون يقطعون أوتوستراد جل الديب بالإطارات المشتعلة",
      "source": "Demo News",
-     "url": "https://demo-news.example/50",
      "time": "2026-12-15T14:10:00.000Z",
      "pub": "demo-news.example",
      "trusted": true,
@@ -114,7 +111,6 @@
     {
      "title": "TMC: Snow closes Tarchich-Zahle road; Dahr el Baidar passable for vehicles with chains",
      "source": "Demo Daily",
-     "url": "https://demo-daily.example/180",
      "time": "2026-12-15T12:00:00.000Z",
      "pub": "demo-daily.example",
      "trusted": true,
@@ -148,7 +144,6 @@
     {
      "title": "TMC: Snow closes Tarchich-Zahle road; Dahr el Baidar passable for vehicles with chains",
      "source": "Demo Daily",
-     "url": "https://demo-daily.example/180",
      "time": "2026-12-15T12:00:00.000Z",
      "pub": "demo-daily.example",
      "trusted": true,
@@ -189,7 +184,6 @@
     {
      "title": "Roads cut off in the north: Al-Nour Square, Beddawi and Minieh",
      "source": "Telegram @demo",
-     "url": "https://t.me/demo/13",
      "time": "2026-12-15T14:50:00.000Z",
      "pub": "t.me/demo",
      "trusted": false,
@@ -222,7 +216,6 @@
     {
      "title": "Roads cut off in the north: Al-Nour Square, Beddawi and Minieh",
      "source": "Telegram @demo",
-     "url": "https://t.me/demo/13",
      "time": "2026-12-15T14:50:00.000Z",
      "pub": "t.me/demo",
      "trusted": false,
@@ -255,7 +248,6 @@
     {
      "title": "Roads cut off in the north: Al-Nour Square, Beddawi and Minieh",
      "source": "Telegram @demo",
-     "url": "https://t.me/demo/13",
      "time": "2026-12-15T14:50:00.000Z",
      "pub": "t.me/demo",
      "trusted": false,
@@ -288,7 +280,6 @@
     {
      "title": "حادث سير على أوتوستراد الضبية يتسبب بقطع السير جزئياً باتجاه بيروت",
      "source": "Demo News",
-     "url": "https://demo-news.example/20",
      "time": "2026-12-15T14:40:00.000Z",
      "pub": "demo-news.example",
      "trusted": true,
@@ -307,7 +298,8 @@
    "both": false,
    "sources": 1,
    "official": false,
-   "expires": "2026-12-15T17:40:00.000Z"
+   "expires": "2026-12-15T17:40:00.000Z",
+   "reported": true
   },
   {
    "id": "khaldeh",
@@ -325,7 +317,6 @@
     {
      "title": "Des manifestants ont coupé la route à Khaldé au sud de Beyrouth",
      "source": "Démo Blog",
-     "url": "https://demo-blog.example/75",
      "time": "2026-12-15T13:45:00.000Z",
      "pub": "demo-blog.example",
      "trusted": false,
@@ -345,7 +336,8 @@
    },
    "sources": 1,
    "official": false,
-   "expires": "2026-12-15T16:45:00.000Z"
+   "expires": "2026-12-15T16:45:00.000Z",
+   "reported": false
   }
  ],
  "cleared": [
@@ -362,7 +354,6 @@
    "report": {
     "title": "إعادة فتح طريق المطار بعد قطعها لساعات",
     "source": "Demo News",
-    "url": "https://demo-news.example/25",
     "time": "2026-12-15T14:35:00.000Z",
     "pub": "demo-news.example",
     "trusted": true,
@@ -374,7 +365,6 @@
   {
    "title": "قطع الطريق أمام مصرف لبنان احتجاجاً على الأوضاع المعيشية",
    "source": "Demo News",
-   "url": "https://demo-news.example/40",
    "time": "2026-12-15T14:20:00.000Z",
    "pub": "demo-news.example",
    "trusted": true,

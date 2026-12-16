@@ -1,5 +1,5 @@
 {
-  "_help": "Where the collector looks, and whom it trusts. A source that fails is skipped; roadblocks.json lists which worked. 'when:1d' limits Google News to the last day. A Telegram entry marked trusted is an outlet's own channel; any Telegram post that links to a story on a trusted site also counts as that site.",
+  "_help": "Where the collector looks, and whom it trusts. A source that fails is skipped; roadblocks.json lists which worked. 'when:1d' limits Google News to the last day. A Telegram entry marked trusted is an outlet's own channel; any Telegram post that links to a story on a trusted site also counts as that site. Timing: the collector runs every couple of minutes. Telegram channels and site feeds are read every time; news searches (Google, Bing) every searchEveryMinutes, and any entry can set its own 'every' (minutes).",
   "verification": {
     "_help": "A blockage is put on the map only when a trusted publisher relays the Traffic Management Center, or when at least minSources different publishers report it within windowHours of each other and one of them is trusted. Otherwise it waits (pendingHours) in the 'awaiting confirmation' list.",
     "minSources": 2,
@@ -45,19 +45,28 @@
   ],
   "maxAgeHours": 24,
   "ttlHours": {
-    "protest": 6,
+    "_help": "Hours a blockage stays without a fresh report before it is dropped.",
+    "protest": 4,
     "accident": 3,
-    "security": 8,
+    "security": 6,
     "weather": 24,
     "roadworks": 48,
     "event": 8,
-    "other": 6
+    "other": 4
   },
   "articlesPerRun": 12,
   "articleMaxAgeHours": 6,
   "listMaxAgeHours": 24,
   "googlePauseMs": 1500,
+  "searchEveryMinutes": 6,
   "googleNews": [
+    {
+      "q": "\"قطع الطريق\" OR \"قطع طريق\" OR \"يقطعون\" OR \"إعادة فتح\" OR \"قطع السير\" when:2h",
+      "hl": "ar",
+      "gl": "LB",
+      "ceid": "LB:ar",
+      "every": 4
+    },
     {
       "q": "\"قطع الطريق\" OR \"قطع السير\" OR \"الطرقات المقطوعة\" OR \"يقطعون\" لبنان when:1d",
       "hl": "ar",
@@ -110,7 +119,8 @@
     {
       "name": "Lebanon24: Lebanon",
       "url": "https://www.lebanon24.com/Rss/News/1/%D9%84%D8%A8%D9%86%D8%A7%D9%86",
-      "trusted": true
+      "trusted": true,
+      "every": 5
     },
     {
       "name": "IMLebanon",
@@ -144,6 +154,34 @@
     {
       "name": "Libnanews",
       "url": "https://libnanews.com/feed/"
+    },
+    {
+      "name": "Janoubia",
+      "url": "https://janoubia.com/feed/",
+      "trusted": true,
+      "every": 3
+    },
+    {
+      "name": "Safir al-Chamal",
+      "url": "https://safiralchamal.com/feed/",
+      "every": 4
+    },
+    {
+      "name": "Beirut Time",
+      "url": "https://beiruttime-lb.com/feed/",
+      "every": 4
+    },
+    {
+      "name": "LBCI (trial address)",
+      "url": "https://www.lbcgroup.tv/Rss/latest-news/ar",
+      "trusted": true,
+      "every": 5
+    },
+    {
+      "name": "National News Agency (trial address)",
+      "url": "https://www.nna-leb.gov.lb/ar/rss",
+      "trusted": true,
+      "every": 5
     }
   ],
   "telegram": [
