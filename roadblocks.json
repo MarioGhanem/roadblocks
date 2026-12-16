@@ -1,19 +1,148 @@
 {
- "checked": "2026-12-16T09:07:27.280Z",
- "updated": "2026-12-16T09:07:27.280Z",
+ "checked": "2026-12-16T09:26:13.746Z",
+ "updated": "2026-12-16T09:26:13.746Z",
  "sources": [
+  "Bing News: Lebanon road blocked",
+  "Bing News: قطع الطريق",
+  "Google News: \"التحكم المروري\" site:elnashra.com when:",
+  "Bing News: الطرقات المقطوعة",
+  "Bing News: التحكم المروري",
+  "Beirut News Center",
   "Google News: Liban route OR autoroute coupée OR bloqu",
-  "Bing News (EN)",
-  "Bing News (AR)",
-  "Google News: \"إعادة فتح\" طريق OR أوتوستراد لبنان when",
   "Google News: \"التحكم المروري\" when:1d",
-  "Google News: قطع الطريق OR \"قطع السير\" OR \"الطرق المق",
+  "Google News: \"إعادة فتح\" طريق OR أوتوستراد لبنان when",
+  "Google News: \"التحكم المروري\" OR \"قطع السير\" site:leb",
+  "Google News: طرقات مقطوعة الثلوج OR \"سالكة\" لبنان whe",
   "Google News: Lebanon road OR highway blocked OR close",
-  "Telegram @LebUpdate",
-  "Telegram @LebanonOSINT"
+  "Google News: قطع الطريق OR \"قطع السير\" OR \"الطرق المق",
+  "Libnanews",
+  "Telegram @LebanonOSINT",
+  "IMLebanon",
+  "Telegram @LebUpdate"
  ],
  "failed": [],
- "active": [],
+ "active": [
+  {
+   "id": "arz",
+   "name": {
+    "en": "The Cedars (Arz)",
+    "ar": "الأرز",
+    "fr": "Les Cèdres (Arz)"
+   },
+   "lat": 34.225,
+   "lng": 36.07,
+   "approx": true,
+   "region": "north",
+   "firstSeen": "2026-12-15T11:38:00.000Z",
+   "reports": [
+    {
+     "title": "العبور متعذّر بسبب الثلوج... إليكم الطرقات المقطوعة",
+     "source": "ليبانون ديبايت",
+     "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2259351a1f44dfb5fbe82c83a30f36&url=https%3a%2f%2fwww.lebanondebate.com%2farticle%2f912475-%25D8%25A7%25D9%2584%25D8%25B9%25D8%25A8%25D9%2588%25D8%25B1-%25D9%2585%25D8%25AA%25D8%25B9%25D8%25B0%25D8%25B1-%25D8%25A8%25D8%25B3%25D8%25A8%25D8%25A8-%25D8%25A7%25D9%2584%25D8%25AB%25D9%2584%25D9%2588%25D8%25AC-%25D8%25A5%25D9%2584%25D9%258A%25D9%2583%25D9%2585-%25D8%25A7%25D9%2584%25D8%25B7%25D8%25B1%25D9%2582%25D8%25A7%25D8%25AA-%25D8%25A7%25D9%2584%25D9%2585%25D9%2582%25D8%25B7%25D9%2588%25D8%25B9%25D8%25A9&c=12742006583168131204&mkt=en-us",
+     "time": "2026-12-15T21:47:00.000Z",
+     "pub": "lebanondebate.com",
+     "trusted": true,
+     "official": true
+    },
+    {
+     "title": "الثلوج تقطع خمس طرق جبلية في لبنان وطريق القبيّات–الهرمل سالكة بشروط",
+     "source": "بتوقيت بيروت",
+     "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b22593559994862a7d5ca705f030e34&url=https%3a%2f%2fbeiruttime-lb.com%2f%25D8%25A7%25D9%2584%25D8%25AB%25D9%2584%25D9%2588%25D8%25AC-%25D8%25AA%25D9%2582%25D8%25B7%25D8%25B9-%25D8%25AE%25D9%2585%25D8%25B3-%25D8%25B7%25D8%25B1%25D9%2582-%25D8%25AC%25D8%25A8%25D9%2584%25D9%258A%25D8%25A9-%25D9%2581%25D9%258A-%25D9%2584%25D8%25A8%25D9%2586%25D8%25A7%25D9%2586-%25D9%2588%25D8%25B7%25D8%25B1%25D9%258A%2f&c=16583338197007122170&mkt=en-us",
+     "time": "2026-12-15T11:38:00.000Z",
+     "pub": "beiruttime-lb.com",
+     "trusted": false,
+     "official": false
+    }
+   ],
+   "verified": true,
+   "lastSeen": "2026-12-15T21:47:00.000Z",
+   "status": "closed",
+   "nature": "weather",
+   "dir": null,
+   "both": false,
+   "sources": 2,
+   "official": true,
+   "confirmedBy": "official",
+   "expires": "2026-12-16T21:47:00.000Z"
+  },
+  {
+   "id": "hadath-baalbek~mnaitra",
+   "name": {
+    "en": "Hadath Baalbek – Mnaitra road",
+    "ar": "طريق حدث بعلبك – المنيطرة",
+    "fr": "Route Hadath Baalbeck – Mnaitra"
+   },
+   "lat": 34.0575,
+   "lng": 35.9525,
+   "approx": true,
+   "region": "bekaa",
+   "firstSeen": "2026-12-15T11:38:00.000Z",
+   "reports": [
+    {
+     "title": "العبور متعذّر بسبب الثلوج... إليكم الطرقات المقطوعة",
+     "source": "ليبانون ديبايت",
+     "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2259351a1f44dfb5fbe82c83a30f36&url=https%3a%2f%2fwww.lebanondebate.com%2farticle%2f912475-%25D8%25A7%25D9%2584%25D8%25B9%25D8%25A8%25D9%2588%25D8%25B1-%25D9%2585%25D8%25AA%25D8%25B9%25D8%25B0%25D8%25B1-%25D8%25A8%25D8%25B3%25D8%25A8%25D8%25A8-%25D8%25A7%25D9%2584%25D8%25AB%25D9%2584%25D9%2588%25D8%25AC-%25D8%25A5%25D9%2584%25D9%258A%25D9%2583%25D9%2585-%25D8%25A7%25D9%2584%25D8%25B7%25D8%25B1%25D9%2582%25D8%25A7%25D8%25AA-%25D8%25A7%25D9%2584%25D9%2585%25D9%2582%25D8%25B7%25D9%2588%25D8%25B9%25D8%25A9&c=12742006583168131204&mkt=en-us",
+     "time": "2026-12-15T21:47:00.000Z",
+     "pub": "lebanondebate.com",
+     "trusted": true,
+     "official": true
+    },
+    {
+     "title": "الثلوج تقطع خمس طرق جبلية في لبنان وطريق القبيّات–الهرمل سالكة بشروط",
+     "source": "بتوقيت بيروت",
+     "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b22593559994862a7d5ca705f030e34&url=https%3a%2f%2fbeiruttime-lb.com%2f%25D8%25A7%25D9%2584%25D8%25AB%25D9%2584%25D9%2588%25D8%25AC-%25D8%25AA%25D9%2582%25D8%25B7%25D8%25B9-%25D8%25AE%25D9%2585%25D8%25B3-%25D8%25B7%25D8%25B1%25D9%2582-%25D8%25AC%25D8%25A8%25D9%2584%25D9%258A%25D8%25A9-%25D9%2581%25D9%258A-%25D9%2584%25D8%25A8%25D9%2586%25D8%25A7%25D9%2586-%25D9%2588%25D8%25B7%25D8%25B1%25D9%258A%2f&c=16583338197007122170&mkt=en-us",
+     "time": "2026-12-15T11:38:00.000Z",
+     "pub": "beiruttime-lb.com",
+     "trusted": false,
+     "official": false
+    }
+   ],
+   "verified": true,
+   "lastSeen": "2026-12-15T21:47:00.000Z",
+   "status": "closed",
+   "nature": "weather",
+   "dir": null,
+   "both": false,
+   "sources": 2,
+   "official": true,
+   "confirmedBy": "official",
+   "expires": "2026-12-16T21:47:00.000Z"
+  },
+  {
+   "id": "kfardebian",
+   "name": {
+    "en": "Kfardebian",
+    "ar": "كفرذبيان",
+    "fr": "Kfardebian"
+   },
+   "lat": 33.995,
+   "lng": 35.77,
+   "approx": true,
+   "region": "keserwan",
+   "firstSeen": "2026-12-15T21:47:00.000Z",
+   "reports": [
+    {
+     "title": "العبور متعذّر بسبب الثلوج... إليكم الطرقات المقطوعة",
+     "source": "ليبانون ديبايت",
+     "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2259351a1f44dfb5fbe82c83a30f36&url=https%3a%2f%2fwww.lebanondebate.com%2farticle%2f912475-%25D8%25A7%25D9%2584%25D8%25B9%25D8%25A8%25D9%2588%25D8%25B1-%25D9%2585%25D8%25AA%25D8%25B9%25D8%25B0%25D8%25B1-%25D8%25A8%25D8%25B3%25D8%25A8%25D8%25A8-%25D8%25A7%25D9%2584%25D8%25AB%25D9%2584%25D9%2588%25D8%25AC-%25D8%25A5%25D9%2584%25D9%258A%25D9%2583%25D9%2585-%25D8%25A7%25D9%2584%25D8%25B7%25D8%25B1%25D9%2582%25D8%25A7%25D8%25AA-%25D8%25A7%25D9%2584%25D9%2585%25D9%2582%25D8%25B7%25D9%2588%25D8%25B9%25D8%25A9&c=12742006583168131204&mkt=en-us",
+     "time": "2026-12-15T21:47:00.000Z",
+     "pub": "lebanondebate.com",
+     "trusted": true,
+     "official": true
+    }
+   ],
+   "verified": true,
+   "lastSeen": "2026-12-15T21:47:00.000Z",
+   "status": "closed",
+   "nature": "weather",
+   "dir": null,
+   "both": false,
+   "sources": 1,
+   "official": true,
+   "confirmedBy": "official",
+   "expires": "2026-12-16T21:47:00.000Z"
+  }
+ ],
  "pending": [],
  "cleared": [],
  "unlocated": []
