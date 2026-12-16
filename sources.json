@@ -49,6 +49,7 @@
   },
   "articlesPerRun": 12,
   "articleMaxAgeHours": 6,
+  "listMaxAgeHours": 24,
   "googleNews": [
     {
       "q": "قطع الطريق OR \"قطع السير\" OR \"الطرق المقطوعة\" OR \"الطرقات المقطوعة\" لبنان when:1d",
@@ -128,13 +129,6 @@
     {
       "name": "Libnanews",
       "url": "https://libnanews.com/feed/"
-    }
-  ],
-  "sitemaps": [
-    {
-      "name": "LBCI",
-      "url": "https://www.lbcgroup.tv/newssitemap.xml",
-      "trusted": true
     }
   ],
   "telegram": [

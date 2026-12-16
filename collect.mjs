@@ -50,6 +50,7 @@ const RX = {
   dirWord: /^(?:باتجاه|نحو|الي|towards?|vers|direction)$/,
   notHere: /^(?:قضيه|ملف|متفجرات|جريمه|انفجار|case|afaire|explosives)$/,
   official: /التحكم المروري|قوي الامن الداخلي|trafic management cent|\btmc\b|غرفه التحكم/,
+  roundup: /(?:الساعات|ساعه) (?:\S+ ){0,3}(?:الماضيه|المنصرمه|الاخيره)|ال ?24 ساعه|\b(?:past|last) 24 hours\b|\b24 dernieres heures\b|\bdernieres 24 heures\b/,
   denial: /(?:^| )(?:لا صحه|غير صحيح|غير صحيحه|شايعه|شايعات|اشاعه|اشاعات|نفي|نفت|ينفي|تنفي|مفبرك|مفبركه|خبر كاذب|اخبار كاذبه)(?= |$)|\b(?:fake|hoax|rumou?rs?|denie[sd]|false|untrue|debunk\w*|dementi\w*|rumeurs?|fause|faux|infox)\b/,
   libya: /ليبيا|\blibya\b|\blibye\b/,
   lebanon: /لبنان|بيروت|\blebanon\b|\blebanese\b|\bliban\b|\blibanais\w*|\bbeirut\b|\bbeyrouth\b/,
@@ -131,15 +132,17 @@ export function analyse(text, idx) {
   if (!res.gate) return res;
   const lebanon = RX.lebanon.test(whole);
   res.lebanon = lebanon;
+  res.roundup = RX.roundup.test(whole);                    // a "last 24 hours" summary, not a fresh report
+  const short = whole.length < 400;                        // a headline or short post: one subject, one reason
   res.denial = RX.denial.test(whole);                      // "no truth to reports that the road is blocked"
   const libya = RX.libya.test(whole);
   if (libya && !lebanon) { res.gate = false; return res; }
 
   // Sentences keep their closing delimiter, so a colon that opens a list can be recognised.
   const sentences = String(text).split(/(?<=[!?؟…;؛\n•●▪|]|\.(?!\d)|:(?!\d))/u).map(s => s.trim()).filter(Boolean);
-  let carry = null, listMode = false, pending = null;
+  let carry = null, carryNature = 'other', listMode = false, pending = null;
   const seen = new Map();
-  const emit = (ev) => { if (!seen.has(ev.placeId)) seen.set(ev.placeId, ev); };
+  const emit = (ev) => { if (ev.status === 'restricted' && ev.nature === 'other') ev.nature = 'weather'; if (!seen.has(ev.placeId)) seen.set(ev.placeId, ev); };
   const modified = (st, cl) => st === 'open' && cl.restricted ? 'restricted' : st === 'closed' && cl.partial ? 'partial' : st;
 
   for (const sRaw of sentences) {
@@ -168,12 +171,14 @@ export function analyse(text, idx) {
     const sentHasPoint = cls.some(cl => cl.hits.some(h => h.p.kind === 'point'));
     const sentKw = cls.some(cl => cl.kws.length);
     const sentAll = RX.all.test(sNorm);
+    const own = classify(sNorm);                                   // the reason stated in this very sentence
+    const natureOf = (inherited) => own !== 'other' ? own : inherited && carryNature !== 'other' ? carryNature : short ? res.nature : 'other';
     if (cls.some(cl => cl.kws.some(k => k.st === 'closed'))) res.saysClosed = true;
-    if (!listMode) carry = null;                                   // an ordinary sentence starts clean
+    if (!listMode) { carry = null; carryNature = 'other'; }        // an ordinary sentence starts clean
     // "Abdeh - Mhamra - Bebnine: roads blocked" – the places came before the colon, the statement after it
     if (pending && sentKw && !cls.some(cl => cl.hits.length)) {
       const k = cls.find(cl => cl.kws.length);
-      for (const h of pending.hits) emit({ placeId: h.p.id, status: modified(k.kws[0].st, k), dir: null, both: k.both });
+      for (const h of pending.hits) emit({ placeId: h.p.id, status: modified(k.kws[0].st, k), dir: null, both: k.both, nature: natureOf(false) });
     }
     pending = null;
     let prevSt = null;
@@ -184,18 +189,21 @@ export function analyse(text, idx) {
       const paired = [];
       for (let k = 0; k < hits.length; k++) {
         const x = hits[k], y = hits[k + 1];
-        if (y && x.p.kind === 'area' && y.p.kind === 'area' && y.start - x.end <= 1 && km(x.p, y.p) <= 40) {
+        const town = (h) => h.p.kind === 'area' || h.p.kind === 'city';
+        if (y && town(x) && town(y) && y.start - x.end <= 1 && km(x.p, y.p) <= 40) {
           paired.push({ p: { id: [x.p.id, y.p.id].sort().join('~'), kind: 'pair', ends: [x.p.id, y.p.id] }, start: x.start, end: y.end }); k++;
         } else paired.push(x);
       }
       hits = paired;
       const hasPoint = hits.some(h => h.p.kind === 'point');
       const loose = hits.filter(h => h.p.kind === 'area');
-      if (hasPoint || (!cl.kws.length && !prevSt && sentHasPoint)) hits = hits.filter(h => h.p.kind !== 'area');   // the exact spot beats the town ("Salim Salam bridge in Beirut")
+      if (hasPoint || (!cl.kws.length && !prevSt && sentHasPoint)) hits = hits.filter(h => h.p.kind !== 'area' && h.p.kind !== 'city');   // the exact spot beats the town ("Salim Salam bridge in Beirut")
       else if (loose.length >= 2 && cl.kws.some(k => k.st === 'closed')) hits = hits.filter(h => h.p.kind !== 'area'); // "Tripoli–Beirut highway": no single spot
+      let inherited = false;
       const put = (h, st) => {
-        if (st === 'open' && h.p.kind === 'area' && sentAll) { res.regionOpen.push(h.p.region); return; }
-        if (!header) emit({ placeId: h.p.id, status: st, dir: cl.dir, both: cl.both, ends: h.p.ends });   // "Tripoli:" is a heading
+        if (st === 'open' && (h.p.kind === 'area' || h.p.kind === 'city') && sentAll) { res.regionOpen.push(h.p.region); return; }
+        if (h.p.kind === 'city') return;                                          // "roads blocked in Beirut" names no road: no pin
+        if (!header) emit({ placeId: h.p.id, status: st, dir: cl.dir, both: cl.both, ends: h.p.ends, nature: natureOf(inherited) });   // "Tripoli:" is a heading
       };
       if (cl.kws.length) {
         for (const h of hits) {
@@ -209,12 +217,12 @@ export function analyse(text, idx) {
         let st = null;
         if (prevSt && cl.continuation) st = prevSt;                               // "... , and the X highway"
         else if (!prevSt && sentKw && cl.n <= 14) { const nx = cls.slice(i + 1).find(x => x.kws.length); if (nx) st = modified(nx.kws[0].st, nx); } // "A, B and C are open"
-        else if (!sentKw && carry && cl.continuation) st = carry;                 // a line of a list
+        else if (!sentKw && carry && cl.continuation) { st = carry; inherited = true; }   // a line of a list
         if (st) for (const h of hits) put(h, st);
       }
     });
 
-    if (sentKw) carry = prevSt;
+    if (sentKw) { carry = prevSt; carryNature = own !== 'other' ? own : short ? res.nature : 'other'; }
     if (header && !sentKw) {
       const hs = cls.flatMap(cl => cl.hits);
       const pts = hs.filter(h => h.p.kind === 'point');
@@ -347,15 +355,15 @@ async function gather(cfg) {
  */
 const shortKey = (u) => { let h = 5381; for (const c of String(u)) h = ((h << 5) + h + c.charCodeAt(0)) >>> 0; return h.toString(36); };
 async function readArticles(items, idx, cfg, done, now) {
-  const limit = cfg.articlesPerRun ?? 12, maxAge = (cfg.articleMaxAgeHours ?? 6) * HOUR;
+  const limit = cfg.articlesPerRun ?? 12, maxAge = (cfg.articleMaxAgeHours ?? 6) * HOUR, maxAgeList = (cfg.listMaxAgeHours ?? 24) * HOUR;
   const want = [], seen = new Set();
   for (const it of [...items].sort((a, b) => b.time - a.time)) {
-    if (!it.url || now - it.time > maxAge || seen.has(it.url)) continue;
+    if (!it.url || now - it.time > maxAgeList || seen.has(it.url)) continue;
     const h = host(it.url);
     if (!h || /(^|\.)(google|bing|msn)\.com$|(^|\.)t\.me$/.test(h)) continue;      // no direct link to the story
     const a = analyse(it.text, idx);
     const listLike = a.official || a.nature === 'weather';                     // Traffic Management Center and snow reports are lists: read them whole
-    if (!a.gate || a.denial || (a.events.length && !listLike)) continue;
+    if (!a.gate || a.denial || (a.events.length && !listLike) || (!listLike && now - it.time > maxAge)) continue;
     it.listLike = listLike;
     seen.add(it.url);
     if (done.has(shortKey(it.url))) continue;
@@ -387,6 +395,7 @@ const DEFAULT_TTL = { protest: 6, accident: 3, security: 8, weather: 24, roadwor
  * Until then it waits in "pending". A road is taken off the map only on a trusted publisher's word.
  * Reports that call the news a rumour or deny it remove the entry instead of creating one.
  */
+export const STATE_VERSION = 4;       // raised when the reading rules change, so entries made under older rules are rebuilt from the sources
 export function update(prev, items, places, cfg, now) {
   const idx = prepPlaces(places);
   const byId = new Map(places.map(p => [p.id, p]));
@@ -426,6 +435,8 @@ export function update(prev, items, places, cfg, now) {
     if (trusted) for (const region of a.regionOpen) for (const b of [...all.values()]) if (b.region === region && older(b, it.time)) reopen(b, report);
 
     for (const ev of a.events) {
+      const nature = ev.nature || a.nature;
+      if (a.roundup && ev.status !== 'open' && nature !== 'weather') continue;   // a 24-hour summary must not revive yesterday's protest or accident
       let p = byId.get(ev.placeId);
       if (!p && ev.placeId.includes('~')) {                       // a stretch between two towns: pin the midpoint
         const [x, y] = (ev.ends || ev.placeId.split('~')).map(i => byId.get(i));
@@ -436,12 +447,12 @@ export function update(prev, items, places, cfg, now) {
       const cur = all.get(p.id);
       if (ev.status === 'open') { if (cur && older(cur, it.time) && (trusted || !cur.verified)) reopen(cur, report); continue; }
       if (cleared.some(c => c.id === p.id && Date.parse(c.clearedAt) >= it.time)) continue;      // older than the reopening
-      const b = cur || { id: p.id, name: p.name, lat: p.lat, lng: p.lng, approx: p.kind === 'area', region: p.region, firstSeen: report.time, reports: [], verified: false };
+      const b = cur || { id: p.id, name: p.name, lat: p.lat, lng: p.lng, approx: p.kind !== 'point', region: p.region, firstSeen: report.time, reports: [], verified: false };
       if (cur && ev.ends) b.name = p.name;                        // name the stretch in the order the report gives
       if (Date.parse(b.firstSeen) > it.time) b.firstSeen = report.time;
       if (!b.lastSeen || Date.parse(b.lastSeen) <= it.time) {
         b.lastSeen = report.time; b.status = ev.status;
-        if (a.nature !== 'other' || !b.nature) b.nature = a.nature;
+        if (nature !== 'other' || !b.nature) b.nature = nature;
         b.dir = ev.dir ? byId.get(ev.dir)?.name || null : null;
         b.both = !!ev.both;
       }
@@ -462,7 +473,7 @@ export function update(prev, items, places, cfg, now) {
   // a town pin is dropped when the same report set already shows the exact stretch that starts or ends there
   for (const b of [...all.values()]) if (b.id.includes('~')) for (const end of b.id.split('~')) {
     const single = all.get(end);
-    if (single && single.approx && single.nature === b.nature && Date.parse(single.lastSeen) <= Date.parse(b.lastSeen)) all.delete(end);
+    if (single && single.approx && single.nature === b.nature && (Date.parse(single.lastSeen) <= Date.parse(b.lastSeen) || (!single.verified && b.verified))) all.delete(end);
   }
   // cross-check, then expiry
   for (const [id, b] of all) {
@@ -514,14 +525,14 @@ async function main() {
   if (!places.length) throw new Error('places.json is missing or empty');
 
   const { items, ok, failed } = await gather(cfg);
-  const done = new Set(prev.read || []);
+  const done = new Set(prev.v === STATE_VERSION ? prev.read || [] : []);
   const art = await readArticles(items, prepPlaces(places), cfg, done, now);
-  let state = update(prev, items, places, cfg, now);
+  let state = update(prev.v === STATE_VERSION ? prev : {}, items, places, cfg, now);   // entries made under older rules are rebuilt
   state = applyManual(state, manual, places, now);
 
   const material = (s) => JSON.stringify([s.active?.map(b => [b.id, b.status, b.nature, b.lastSeen, b.reports?.length]), s.pending?.map(b => [b.id, b.lastSeen, b.reports?.length]), s.cleared?.map(c => c.id), s.unlocated?.map(u => u.title)]);
   const changed = material(state) !== material(prev) || art.wanted > 0;
-  const stale = !prev.checked || !prev.stats || now - Date.parse(prev.checked) > 13 * 60e3;   // also write on a quiet run, so the site can show when the last check happened
+  const stale = !prev.checked || prev.v !== STATE_VERSION || now - Date.parse(prev.checked) > 13 * 60e3;   // also write on a quiet run, so the site can show when the last check happened
   console.log(`sources ok: ${ok.length}, failed: ${failed.length}, items read: ${items.length}, confirmed: ${state.active.length}, awaiting confirmation: ${state.pending.length}, cleared: ${state.cleared.length}, unlocated: ${state.unlocated.length}`);
   for (const s of ok) console.log('  ok:', s.items, 'items ←', s.name);
   for (const f of failed) console.log('  failed:', f.name, '→', f.error);
@@ -529,7 +540,7 @@ async function main() {
   if (!ok.length) { console.log('No source could be read; the data file is left as it is.'); return; }
   if (!changed && !stale && !process.env.FORCE_WRITE) { console.log('Nothing new; file left as it is.'); return; }
 
-  const out = { checked: new Date(now).toISOString(), updated: changed || !prev.updated ? new Date(now).toISOString() : prev.updated,
+  const out = { v: STATE_VERSION, checked: new Date(now).toISOString(), updated: changed || !prev.updated ? new Date(now).toISOString() : prev.updated,
     sources: ok.map(s => s.name), failed: failed.map(f => f.name), ...state,
     stats: { items: items.length, perSource: ok.map(s => [s.name, s.items]), failedWhy: failed.map(f => [f.name, f.error]), articlesRead: art.read, articlesWanted: art.wanted },
     read: [...done].slice(-300) };
