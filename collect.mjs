@@ -185,7 +185,7 @@ export function analyse(text, idx) {
       for (let k = 0; k < hits.length; k++) {
         const x = hits[k], y = hits[k + 1];
         if (y && x.p.kind === 'area' && y.p.kind === 'area' && y.start - x.end <= 1 && km(x.p, y.p) <= 40) {
-          paired.push({ p: { id: [x.p.id, y.p.id].sort().join('~'), kind: 'pair' }, start: x.start, end: y.end }); k++;
+          paired.push({ p: { id: [x.p.id, y.p.id].sort().join('~'), kind: 'pair', ends: [x.p.id, y.p.id] }, start: x.start, end: y.end }); k++;
         } else paired.push(x);
       }
       hits = paired;
@@ -195,7 +195,7 @@ export function analyse(text, idx) {
       else if (loose.length >= 2 && cl.kws.some(k => k.st === 'closed')) hits = hits.filter(h => h.p.kind !== 'area'); // "Tripoli–Beirut highway": no single spot
       const put = (h, st) => {
         if (st === 'open' && h.p.kind === 'area' && sentAll) { res.regionOpen.push(h.p.region); return; }
-        if (!header) emit({ placeId: h.p.id, status: st, dir: cl.dir, both: cl.both });   // "Tripoli:" is a heading
+        if (!header) emit({ placeId: h.p.id, status: st, dir: cl.dir, both: cl.both, ends: h.p.ends });   // "Tripoli:" is a heading
       };
       if (cl.kws.length) {
         for (const h of hits) {
@@ -260,7 +260,7 @@ export function parseFeed(xml, label) {
     if (bm) { try { real = decodeURIComponent(bm[1]); } catch {} }
     const h = su ? host(decode(su[1])) : host(real);
     const pub = h && !/(^|\.)(google|bing|msn)\.com$/.test(h) ? h : norm(source || label);
-    items.push({ title, text, url: link, time, source: source || label, pub });
+    items.push({ title, text, url: /^https?:\/\//i.test(real) ? real : link, time, source: source || label, pub });
   }
   return items;
 }
@@ -354,7 +354,9 @@ async function readArticles(items, idx, cfg, done, now) {
     const h = host(it.url);
     if (!h || /(^|\.)(google|bing|msn)\.com$|(^|\.)t\.me$/.test(h)) continue;      // no direct link to the story
     const a = analyse(it.text, idx);
-    if (!a.gate || a.denial || a.events.length) continue;
+    const listLike = a.official || a.nature === 'weather';                     // Traffic Management Center and snow reports are lists: read them whole
+    if (!a.gate || a.denial || (a.events.length && !listLike)) continue;
+    it.listLike = listLike;
     seen.add(it.url);
     if (done.has(shortKey(it.url))) continue;
     want.push(it);
@@ -365,7 +367,8 @@ async function readArticles(items, idx, cfg, done, now) {
     try {
       const body = articleText(await get(it.url));
       done.add(shortKey(it.url));
-      if (body.length > 80) { it.text = it.title + '.\n' + body; it.fromArticle = true; read++; }
+      // other stories: only the opening paragraphs, where the news is; later paragraphs often recall older events
+      if (body.length > 80) { it.text = it.title + '.\n' + (it.listLike ? body : body.slice(0, 1500)); it.fromArticle = true; read++; }
     } catch {}
   }));
   return { wanted: want.length, read };
@@ -425,7 +428,7 @@ export function update(prev, items, places, cfg, now) {
     for (const ev of a.events) {
       let p = byId.get(ev.placeId);
       if (!p && ev.placeId.includes('~')) {                       // a stretch between two towns: pin the midpoint
-        const [x, y] = ev.placeId.split('~').map(i => byId.get(i));
+        const [x, y] = (ev.ends || ev.placeId.split('~')).map(i => byId.get(i));
         if (x && y) p = { id: ev.placeId, kind: 'area', region: x.region, lat: +((x.lat + y.lat) / 2).toFixed(4), lng: +((x.lng + y.lng) / 2).toFixed(4),
           name: { en: x.name.en + ' – ' + y.name.en + ' road', ar: 'طريق ' + x.name.ar + ' – ' + y.name.ar, fr: 'Route ' + x.name.fr + ' – ' + y.name.fr } };
       }
@@ -434,6 +437,7 @@ export function update(prev, items, places, cfg, now) {
       if (ev.status === 'open') { if (cur && older(cur, it.time) && (trusted || !cur.verified)) reopen(cur, report); continue; }
       if (cleared.some(c => c.id === p.id && Date.parse(c.clearedAt) >= it.time)) continue;      // older than the reopening
       const b = cur || { id: p.id, name: p.name, lat: p.lat, lng: p.lng, approx: p.kind === 'area', region: p.region, firstSeen: report.time, reports: [], verified: false };
+      if (cur && ev.ends) b.name = p.name;                        // name the stretch in the order the report gives
       if (Date.parse(b.firstSeen) > it.time) b.firstSeen = report.time;
       if (!b.lastSeen || Date.parse(b.lastSeen) <= it.time) {
         b.lastSeen = report.time; b.status = ev.status;
@@ -455,6 +459,11 @@ export function update(prev, items, places, cfg, now) {
     if (!a.events.length && !a.regionOpen.length && a.saysClosed && trusted && (a.lebanon || a.official)) unlocated.set(key(report), { ...report, nature: a.nature });
   }
 
+  // a town pin is dropped when the same report set already shows the exact stretch that starts or ends there
+  for (const b of [...all.values()]) if (b.id.includes('~')) for (const end of b.id.split('~')) {
+    const single = all.get(end);
+    if (single && single.approx && single.nature === b.nature && Date.parse(single.lastSeen) <= Date.parse(b.lastSeen)) all.delete(end);
+  }
   // cross-check, then expiry
   for (const [id, b] of all) {
     check(b);
@@ -512,7 +521,7 @@ async function main() {
 
   const material = (s) => JSON.stringify([s.active?.map(b => [b.id, b.status, b.nature, b.lastSeen, b.reports?.length]), s.pending?.map(b => [b.id, b.lastSeen, b.reports?.length]), s.cleared?.map(c => c.id), s.unlocated?.map(u => u.title)]);
   const changed = material(state) !== material(prev) || art.wanted > 0;
-  const stale = !prev.checked || now - Date.parse(prev.checked) > 13 * 60e3;   // also write on a quiet run, so the site can show when the last check happened
+  const stale = !prev.checked || !prev.stats || now - Date.parse(prev.checked) > 13 * 60e3;   // also write on a quiet run, so the site can show when the last check happened
   console.log(`sources ok: ${ok.length}, failed: ${failed.length}, items read: ${items.length}, confirmed: ${state.active.length}, awaiting confirmation: ${state.pending.length}, cleared: ${state.cleared.length}, unlocated: ${state.unlocated.length}`);
   for (const s of ok) console.log('  ok:', s.items, 'items ←', s.name);
   for (const f of failed) console.log('  failed:', f.name, '→', f.error);
