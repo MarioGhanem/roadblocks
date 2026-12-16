@@ -44,7 +44,7 @@ const RX = {
   restricted: /دفع رباعي|الدفع الرباعي|سلاسل|جنازير|\bchains?\b|\b4x4\b|\bsuvs?\b|four whel|\bchaines\b|\bequiped\b/,
   partial: /جزيي|جزييا|مسرب واحد|\bpartialy\b|\bpartial\b|\bpartielement\b|\bone lane\b/,
   both: /بالاتجاهين|في الاتجاهين|both directions|deux sens/,
-  all: /(?:^| )(?:جميع|كل|كافه)(?= )|\bal\b|\btoutes?\b|\btous\b/,
+  all: /(?:^| )(?:جميع|كل|كافه) (?:ال)?(?:طرق|طرقات|مسالك|مداخل)(?= |$)|\bal (?:the )?(?:roads|routes|highways|entrances)\b|\btoutes les (?:routes|voies)\b|\btous les axes\b/,
   listHead: /التاليه|الاتيه|كالاتي|كالتالي|\bfolowing\b|\bsuivantes?\b/,
   cont: /^(?:و|كما|كذلك|ايضا|and|also|as wel as|et|ainsi que|aussi)(?= |$)|^و\S/,
   dirWord: /^(?:باتجاه|نحو|الي|towards?|vers|direction)$/,
@@ -180,12 +180,19 @@ export function analyse(text, idx) {
 
     cls.forEach((cl, i) => {
       let hits = cl.hits;
-      const areas = hits.filter(h => h.p.kind === 'area');
-      let pair = null;                                                            // "Tarchich–Zahle road": a stretch between two towns
-      if (areas.length === 2 && hits.length === 2 && areas[1].start - areas[0].end <= 1 && km(areas[0].p, areas[1].p) <= 30) pair = areas;
-      if (pair) hits = [{ p: { id: [pair[0].p.id, pair[1].p.id].sort().join('~'), kind: 'pair' }, start: pair[0].start, end: pair[1].end }];
-      else if (sentHasPoint) hits = hits.filter(h => h.p.kind === 'point');     // the exact spot beats the town
-      else if (areas.length >= 2 && cl.kws.some(k => k.st === 'closed')) hits = []; // "Tripoli–Beirut highway": no single spot
+      // "Tarchich–Zahle road": two towns written side by side name the stretch between them
+      const paired = [];
+      for (let k = 0; k < hits.length; k++) {
+        const x = hits[k], y = hits[k + 1];
+        if (y && x.p.kind === 'area' && y.p.kind === 'area' && y.start - x.end <= 1 && km(x.p, y.p) <= 40) {
+          paired.push({ p: { id: [x.p.id, y.p.id].sort().join('~'), kind: 'pair' }, start: x.start, end: y.end }); k++;
+        } else paired.push(x);
+      }
+      hits = paired;
+      const hasPoint = hits.some(h => h.p.kind === 'point');
+      const loose = hits.filter(h => h.p.kind === 'area');
+      if (hasPoint || (!cl.kws.length && !prevSt && sentHasPoint)) hits = hits.filter(h => h.p.kind !== 'area');   // the exact spot beats the town ("Salim Salam bridge in Beirut")
+      else if (loose.length >= 2 && cl.kws.some(k => k.st === 'closed')) hits = hits.filter(h => h.p.kind !== 'area'); // "Tripoli–Beirut highway": no single spot
       const put = (h, st) => {
         if (st === 'open' && h.p.kind === 'area' && sentAll) { res.regionOpen.push(h.p.region); return; }
         if (!header) emit({ placeId: h.p.id, status: st, dir: cl.dir, both: cl.both });   // "Tripoli:" is a heading
@@ -258,6 +265,38 @@ export function parseFeed(xml, label) {
   return items;
 }
 
+/** Google-News style sitemaps (e.g. lbcgroup.tv/newssitemap.xml): latest articles with title, date and direct link. */
+export function parseSitemap(xml, label) {
+  const items = [];
+  for (const m of xml.matchAll(/<url>[\s\S]*?<\/url>/gi)) {
+    const x = m[0], url = stripTags(tag(x, 'loc'));
+    const time = Date.parse(stripTags(tag(x, 'news:publication_date') || tag(x, 'lastmod')));
+    let title = stripTags(tag(x, 'news:title'));
+    if (!title) { try { title = decodeURIComponent(url.split('/').filter(Boolean).pop() || '').replace(/[-_+]+/g, ' ').trim(); } catch {} }   // the address usually carries the headline
+    if (!title || title.length < 8 || !url || !Number.isFinite(time)) continue;
+    items.push({ title, text: title, url, time, source: stripTags(tag(x, 'news:name')) || label, pub: host(url) || norm(label) });
+  }
+  return items;
+}
+
+/** The readable text of an article page: paragraphs and headings of the story, without menus, scripts or "related news" links. */
+export function articleText(html) {
+  let h = String(html).replace(/<!--[\s\S]*?-->/g, ' ').replace(/<(script|style|noscript|svg|nav|header|footer|aside|form|iframe|figure)\b[\s\S]*?<\/\1>/gi, ' ');
+  const arts = [...h.matchAll(/<article\b[\s\S]*?<\/article>/gi)].map(m => m[0]).sort((a, b) => b.length - a.length);
+  const scoped = arts.length && arts[0].length > 400;
+  if (scoped) h = arts[0];
+  const out = [];
+  const rx = scoped ? /<(p|li|h1|h2|h3|blockquote)\b[^>]*>([\s\S]*?)<\/\1>/gi : /<(p|h1|h2|blockquote)\b[^>]*>([\s\S]*?)<\/\1>/gi;
+  for (const m of h.matchAll(rx)) {
+    const inner = m[2], text = stripTags(inner);
+    if (text.length < 3) continue;
+    const linked = [...inner.matchAll(/<a\b[^>]*>([\s\S]*?)<\/a>/gi)].reduce((n, a) => n + stripTags(a[1]).length, 0);
+    if (linked > 0.6 * text.length) continue;                   // a link to another story, not this story's text
+    out.push(text);
+  }
+  return out.join('\n').slice(0, 7000);
+}
+
 export function parseTelegram(html, channel) {
   const items = [];
   for (const blk of html.split('tgme_widget_message_wrap').slice(1)) {
@@ -290,14 +329,46 @@ async function gather(cfg) {
     jobs.push({ name: 'Google News: ' + g.q.slice(0, 40), run: async () => parseFeed(await get(u), 'Google News') });
   }
   for (const r of cfg.rss || []) jobs.push({ name: r.name || r.url, run: async () => parseFeed(await get(r.url), r.name || new URL(r.url).hostname).map(i => r.trusted ? { ...i, trusted: true } : i) });
+  for (const r of cfg.sitemaps || []) jobs.push({ name: r.name || r.url, run: async () => parseSitemap(await get(r.url), r.name || new URL(r.url).hostname).map(i => r.trusted ? { ...i, trusted: true } : i) });
   for (const c of cfg.telegram || []) { const ch = typeof c === 'string' ? c : c.channel;
     jobs.push({ name: 'Telegram @' + ch, run: async () => parseTelegram(await get('https://t.me/s/' + ch), ch).map(i => c.trusted ? { ...i, trusted: true } : i) }); }
   const items = [], ok = [], failed = [];
   await Promise.all(jobs.map(async j => {
-    try { const got = await j.run(); items.push(...got); ok.push({ name: j.name, items: got.length }); }
+    try { const got = await j.run(); items.push(...got.map(i => ({ ...i, feed: j.name }))); ok.push({ name: j.name, items: got.length }); }
     catch (e) { failed.push({ name: j.name, error: String(e.message || e) }); }
   }));
   return { items, ok, failed };
+}
+
+/**
+ * Many reports name the roads only inside the article ("the closed roads are: ..."), not in the headline.
+ * For recent items that are about road blockages but whose headline pins nothing, the article itself is read.
+ * `done` holds short keys of articles already read in earlier runs, so each one is fetched once.
+ */
+const shortKey = (u) => { let h = 5381; for (const c of String(u)) h = ((h << 5) + h + c.charCodeAt(0)) >>> 0; return h.toString(36); };
+async function readArticles(items, idx, cfg, done, now) {
+  const limit = cfg.articlesPerRun ?? 12, maxAge = (cfg.articleMaxAgeHours ?? 6) * HOUR;
+  const want = [], seen = new Set();
+  for (const it of [...items].sort((a, b) => b.time - a.time)) {
+    if (!it.url || now - it.time > maxAge || seen.has(it.url)) continue;
+    const h = host(it.url);
+    if (!h || /(^|\.)(google|bing|msn)\.com$|(^|\.)t\.me$/.test(h)) continue;      // no direct link to the story
+    const a = analyse(it.text, idx);
+    if (!a.gate || a.denial || a.events.length) continue;
+    seen.add(it.url);
+    if (done.has(shortKey(it.url))) continue;
+    want.push(it);
+    if (want.length >= limit) break;
+  }
+  let read = 0;
+  await Promise.all(want.map(async (it) => {
+    try {
+      const body = articleText(await get(it.url));
+      done.add(shortKey(it.url));
+      if (body.length > 80) { it.text = it.title + '.\n' + body; it.fromArticle = true; read++; }
+    } catch {}
+  }));
+  return { wanted: want.length, read };
 }
 
 // ───────────────────────── state ─────────────────────────
@@ -434,19 +505,25 @@ async function main() {
   if (!places.length) throw new Error('places.json is missing or empty');
 
   const { items, ok, failed } = await gather(cfg);
+  const done = new Set(prev.read || []);
+  const art = await readArticles(items, prepPlaces(places), cfg, done, now);
   let state = update(prev, items, places, cfg, now);
   state = applyManual(state, manual, places, now);
 
   const material = (s) => JSON.stringify([s.active?.map(b => [b.id, b.status, b.nature, b.lastSeen, b.reports?.length]), s.pending?.map(b => [b.id, b.lastSeen, b.reports?.length]), s.cleared?.map(c => c.id), s.unlocated?.map(u => u.title)]);
-  const changed = material(state) !== material(prev);
+  const changed = material(state) !== material(prev) || art.wanted > 0;
   const stale = !prev.checked || now - Date.parse(prev.checked) > 13 * 60e3;   // also write on a quiet run, so the site can show when the last check happened
   console.log(`sources ok: ${ok.length}, failed: ${failed.length}, items read: ${items.length}, confirmed: ${state.active.length}, awaiting confirmation: ${state.pending.length}, cleared: ${state.cleared.length}, unlocated: ${state.unlocated.length}`);
+  for (const s of ok) console.log('  ok:', s.items, 'items ←', s.name);
   for (const f of failed) console.log('  failed:', f.name, '→', f.error);
+  console.log(`articles opened: ${art.read} of ${art.wanted} wanted`);
   if (!ok.length) { console.log('No source could be read; the data file is left as it is.'); return; }
   if (!changed && !stale && !process.env.FORCE_WRITE) { console.log('Nothing new; file left as it is.'); return; }
 
   const out = { checked: new Date(now).toISOString(), updated: changed || !prev.updated ? new Date(now).toISOString() : prev.updated,
-    sources: ok.map(s => s.name), failed: failed.map(f => f.name), ...state };
+    sources: ok.map(s => s.name), failed: failed.map(f => f.name), ...state,
+    stats: { items: items.length, perSource: ok.map(s => [s.name, s.items]), failedWhy: failed.map(f => [f.name, f.error]), articlesRead: art.read, articlesWanted: art.wanted },
+    read: [...done].slice(-300) };
   await writeFile(path.join(ROOT, 'roadblocks.json'), JSON.stringify(out, null, 1) + '\n');
   console.log('Wrote roadblocks.json');
 }
