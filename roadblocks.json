@@ -1,38 +1,37 @@
 {
  "v": 6,
- "checked": "2026-12-16T13:00:06.658Z",
- "updated": "2026-12-16T13:00:06.658Z",
+ "checked": "2026-12-16T13:51:52.983Z",
+ "updated": "2026-12-16T13:51:52.983Z",
  "sources": [
-  "Bing News: Lebanon road blocked",
   "Bing News: التحكم المروري",
   "Bing News: قطع الطريق",
   "Bing News: محتجون يقطعون",
+  "Lebanon24: breaking",
+  "Lebanon24: Lebanon",
+  "Bing News: Lebanon road blocked",
   "Bing News: الطرقات المقطوعة",
   "Beirut News Center",
-  "Libnanews",
-  "Telegram @lbcilebanon_channel",
   "Google News: \"قطع الطريق\" OR \"قطع السير\" OR \"الطرقات ",
+  "Libnanews",
   "Telegram @mtvlebanonews",
+  "Telegram @lbcilebanon_channel",
   "Telegram @alakhbar_news",
-  "Telegram @LebUpdate",
-  "Telegram @annaharnewspaper",
-  "Telegram @LebanonOSINT",
-  "Lebanon24: Lebanon",
-  "Telegram @lebanon_24",
-  "Lebanon24: breaking",
-  "Telegram @beirutelhora",
-  "IMLebanon",
-  "Telegram @LIBANON_NEWS",
   "Telegram @lebanondebate",
+  "Telegram @beirutelhora",
+  "Telegram @LebUpdate",
+  "Telegram @LIBANON_NEWS",
+  "Telegram @annaharnewspaper",
+  "Telegram @lebanon_24",
+  "Telegram @LebanonOSINT",
+  "IMLebanon",
   "Google News: \"التحكم المروري\" when:1d",
   "Google News: \"التحكم المروري\" OR \"قطع السير\" OR \"قطع ",
   "Google News: \"التحكم المروري\" OR \"قطع السير\" OR \"قطع ",
+  "Google News: \"إعادة فتح\" OR \"سالكة\" طريق OR أوتوستراد",
   "Google News: Lebanon road OR highway OR bridge blocke",
   "Google News: Liban route OR autoroute coupée OR bloqu"
  ],
- "failed": [
-  "Google News: \"إعادة فتح\" OR \"سالكة\" طريق OR أوتوستراد"
- ],
+ "failed": [],
  "active": [
   {
    "id": "hermel~qobayat",
@@ -353,95 +352,13 @@
    "sources": 1,
    "official": false,
    "expires": "2026-12-16T14:11:02.000Z"
-  },
-  {
-   "id": "ring",
-   "name": {
-    "en": "Ring Bridge (Fouad Chehab)",
-    "ar": "جسر الرينغ",
-    "fr": "Pont du Ring (Fouad Chéhab)"
-   },
-   "lat": 33.8937,
-   "lng": 35.5052,
-   "approx": false,
-   "region": "beirut",
-   "firstSeen": "2026-12-15T16:20:28.000Z",
-   "reports": [
-    {
-     "title": "🌲 - 🇱🇧 Sources told Al Joumhouria that weakening Hezbollah militarily and politically will not automatically restore the state's sovereignty, particularly gi",
-     "source": "Telegram @LebanonOSINT",
-     "url": "https://t.me/LebanonOSINT/9117",
-     "time": "2026-12-16T10:30:53.000Z",
-     "pub": "t.me/lebanonosint",
-     "trusted": false,
-     "official": false
-    },
-    {
-     "title": "قطع طريق جسر الرينغ - بيروت",
-     "source": "Lebanon ON",
-     "url": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE5NWV9OZnZlXzhJMl9sZ1JCdGdFYkVQMXpBdTR4RU00ZjJnRTItekJOanZmM2NPWVZuaE15enpQQnVId2lRVTY4RUxVaUg2UQ?oc=5",
-     "time": "2026-12-16T10:01:03.000Z",
-     "pub": "lebanonon.com",
-     "trusted": false,
-     "official": false
-    },
-    {
-     "title": "مناصرو حزب الله يقطعون جسر الرينغ وطريق سليم سلام",
-     "source": "الديار",
-     "url": "https://news.google.com/rss/articles/CBMitgJBVV95cUxOMmpHdlFtcHo3Rm5TMXpRcUdBeC1Ndm9KX0xhMkw1Z21iVUt0d0NDNnlSVk5wNEVNRzl3Vjd0OUpQeThub0luajVzY3pzNE5qWnItcUZDOEcxWC1tNmVyM3gwajRvNG9HU0JLaG9XTUV0Q1M0QmxhNGFMUFlvek04a2hsYjc4b242T2tfNXpBR1BWWEVSTnVlb29MMG5ITTZFUVU5N2dhZW9CV2dQMTl4UjBCX240QVZPSGtZcERhd2FVX241UzRJUE5tc09lS0xhX09xaktaNmM4S3JfNklLbmZnMzNtelk0OHBFUTk1XzJpbm56WHg0N21nNWxjRjlFQm85LVdqZ1BQRi1JSmMzSFBKak9faDVuVjVjamg3bGNmMURXM3RkbTdmcTlhWG16UGRaeVRB?oc=5",
-     "time": "2026-12-15T22:50:10.000Z",
-     "pub": "addiyar.com",
-     "trusted": true,
-     "official": false
-    },
-    {
-     "title": "مراسل \"ليبانون ديبايت\": مناصرو حزب الله يقطعون جسر الرينغ",
-     "source": "Lebanon Debate",
-     "url": "https://news.google.com/rss/articles/CBMi1gNBVV95cUxQT08zWFVKMHdPWFg2SHNjMmR3cGFjRHE1R0Z0Wm1yT2JsVWp3ekplQ09nbXBiRFIwWXJwQU1iOVJrZDJ5YXloNE1UQjFsNFNpc2FwS2NMRDFTV3luSzVlR0tLdFUyMXV2dU1NU1p3dUFCdVU4WjlJbGFBN1FJYkhrV1BHVV9Bb3hBM0tmSF9Pazhud0FkdFVmLTc3YVZBNEFBV3dXSC1VRU83RDFZZlYtTWNSWXBDOUNHUi1CMl9aODhJeXlqay1NU19xME1DWWRxUjk5WEhSN1lGZTZxZVVtTkVsNU5ISmpmVks5WmdSMjF4MHd6RDFyUzg2Zld0a0dyT0JWUXdWUjBnbTg5d0NHN09KclVQSERxZmN0ODViTHgzNnRvZ3VWck5PMnlKeDZ5NzI5UzJ6cEhzRXJ0Uk1ZZTFmRXBCSUp0S1VfTjlIUk1qRzV5Z3lSaW5qQktpbVp1QmdIQ1haeTkwN2RPTV90dHBXREttRkc2emdrNU1KWndxSlFQbTZOSnAyVlExVlFtODRmb29kU2VLZURRaGxILWduckxRY012ZXZhcnVSckotSFhvRVlvYkVkWVE4cUQtdHpLWGp1UlpTRmxVOXNhMTNfOFBYZw?oc=5",
-     "time": "2026-12-15T17:43:20.000Z",
-     "pub": "lebanondebate.com",
-     "trusted": true,
-     "official": false
-    },
-    {
-     "title": "قطع الطريق عند جسري الرينغ وسليم سلام",
-     "source": "LBCI Lebanon",
-     "url": "https://news.google.com/rss/articles/CBMi4AJBVV95cUxOQWIxc2hHczJxclQxaTdkRk9FNkZ5NGhFbGlsLTVjRmpaaFRQRk9uVy1mdjZWZm8xaUtTOHZNYWtkdldVZVJoeHhuNEtXQjJfWDVkUG1vU09aNFRndjJMa2NvTV8tNjJDNG1NTVljTkhXZmFwOGpkS01LWW05dGtGV1Z6Z28yREtBbVFZUmg4VERpa3Y1cEVOUTJyTTV0Z1dTaUlGSTNYN2k1Yklhc2RNRlh0MmVYZFFOMVNGSXpzcDhQc0FFZ2ZVSzdEWXZsdG1sSV9DTWIwV1haaUdoNW5pb1kyR3hTLWlicnNvNHJRTkJrVTZrdkFHUXZETkNEWnhiYXl2ckptYVBqcTlaT0FGbVY4ekVwYk5CVWRSdTJrb2JqWmdWaHZkT21DVnJXdEZfalloN0xFcTQyNkgyd3QtWFowTDNEaF9Ud1lmQjBWRmVzNmZVa2JjLWxQQmZfRV83?oc=5",
-     "time": "2026-12-15T17:21:23.000Z",
-     "pub": "lbcgroup.tv",
-     "trusted": true,
-     "official": false
-    },
-    {
-     "title": "\"لبنان24\": قطع الطريق عند جسر الرينغ",
-     "source": "Lebanon24: breaking",
-     "url": "https://www.lebanon24.com/news/lebanon-news/1607277/lebanon24?src=rss-feeds&utm_campaign=Softimpact-Rss-Feeds&utm_source=SI-Rss-Feeds-Documents&utm_term=Softimpact-Rss-Feeds-Documents&utm_medium=SI-Rss-Feeds-1607277",
-     "time": "2026-12-15T16:20:28.000Z",
-     "pub": "lebanon24.com",
-     "trusted": true,
-     "official": false
-    }
-   ],
-   "verified": false,
-   "lastSeen": "2026-12-16T10:30:53.000Z",
-   "status": "closed",
-   "nature": "other",
-   "dir": null,
-   "both": false,
-   "sources": 2,
-   "official": false,
-   "expires": "2026-12-16T13:30:53.000Z"
   }
  ],
  "cleared": [],
  "unlocated": [],
  "stats": {
-  "items": 1488,
+  "items": 1501,
   "perSource": [
-   [
-    "Bing News: Lebanon road blocked",
-    0
-   ],
    [
     "Bing News: التحكم المروري",
     12
@@ -455,6 +372,18 @@
     3
    ],
    [
+    "Lebanon24: breaking",
+    500
+   ],
+   [
+    "Lebanon24: Lebanon",
+    500
+   ],
+   [
+    "Bing News: Lebanon road blocked",
+    12
+   ],
+   [
     "Bing News: الطرقات المقطوعة",
     7
    ],
@@ -463,59 +392,23 @@
     30
    ],
    [
-    "Libnanews",
-    3
-   ],
-   [
-    "Telegram @lbcilebanon_channel",
-    5
-   ],
-   [
     "Google News: \"قطع الطريق\" OR \"قطع السير\" OR \"الطرقات ",
     47
+   ],
+   [
+    "Libnanews",
+    4
    ],
    [
     "Telegram @mtvlebanonews",
     20
    ],
    [
+    "Telegram @lbcilebanon_channel",
+    5
+   ],
+   [
     "Telegram @alakhbar_news",
-    20
-   ],
-   [
-    "Telegram @LebUpdate",
-    20
-   ],
-   [
-    "Telegram @annaharnewspaper",
-    20
-   ],
-   [
-    "Telegram @LebanonOSINT",
-    19
-   ],
-   [
-    "Lebanon24: Lebanon",
-    500
-   ],
-   [
-    "Telegram @lebanon_24",
-    20
-   ],
-   [
-    "Lebanon24: breaking",
-    500
-   ],
-   [
-    "Telegram @beirutelhora",
-    20
-   ],
-   [
-    "IMLebanon",
-    6
-   ],
-   [
-    "Telegram @LIBANON_NEWS",
     20
    ],
    [
@@ -523,34 +416,61 @@
     20
    ],
    [
+    "Telegram @beirutelhora",
+    20
+   ],
+   [
+    "Telegram @LebUpdate",
+    20
+   ],
+   [
+    "Telegram @LIBANON_NEWS",
+    20
+   ],
+   [
+    "Telegram @annaharnewspaper",
+    20
+   ],
+   [
+    "Telegram @lebanon_24",
+    20
+   ],
+   [
+    "Telegram @LebanonOSINT",
+    19
+   ],
+   [
+    "IMLebanon",
+    6
+   ],
+   [
     "Google News: \"التحكم المروري\" when:1d",
-    28
+    24
    ],
    [
     "Google News: \"التحكم المروري\" OR \"قطع السير\" OR \"قطع ",
-    25
+    20
    ],
    [
     "Google News: \"التحكم المروري\" OR \"قطع السير\" OR \"قطع ",
     100
    ],
    [
+    "Google News: \"إعادة فتح\" OR \"سالكة\" طريق OR أوتوستراد",
+    11
+   ],
+   [
     "Google News: Lebanon road OR highway OR bridge blocke",
-    25
+    24
    ],
    [
     "Google News: Liban route OR autoroute coupée OR bloqu",
-    6
+    5
    ]
   ],
-  "failedWhy": [
-   [
-    "Google News: \"إعادة فتح\" OR \"سالكة\" طريق OR أوتوستراد",
-    "HTTP 429"
-   ]
-  ],
+  "failedWhy": [],
   "articlesRead": 1,
-  "articlesWanted": 5
+  "articlesWanted": 6
  },
  "read": [
   "so9kwb",
@@ -564,6 +484,7 @@
   "1vut151",
   "106kda2",
   "116o00y",
-  "qrx7f2"
+  "qrx7f2",
+  "9bqgs0"
  ]
 }
