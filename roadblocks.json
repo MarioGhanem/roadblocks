@@ -1,28 +1,28 @@
 {
  "v": 6,
- "checked": "2026-12-16T13:51:52.983Z",
- "updated": "2026-12-16T13:51:52.983Z",
+ "checked": "2026-12-16T13:54:34.257Z",
+ "updated": "2026-12-16T13:54:34.257Z",
  "sources": [
+  "Bing News: الطرقات المقطوعة",
+  "Bing News: Lebanon road blocked",
   "Bing News: التحكم المروري",
   "Bing News: قطع الطريق",
   "Bing News: محتجون يقطعون",
-  "Lebanon24: breaking",
-  "Lebanon24: Lebanon",
-  "Bing News: Lebanon road blocked",
-  "Bing News: الطرقات المقطوعة",
   "Beirut News Center",
-  "Google News: \"قطع الطريق\" OR \"قطع السير\" OR \"الطرقات ",
   "Libnanews",
-  "Telegram @mtvlebanonews",
+  "Google News: \"قطع الطريق\" OR \"قطع السير\" OR \"الطرقات ",
   "Telegram @lbcilebanon_channel",
-  "Telegram @alakhbar_news",
-  "Telegram @lebanondebate",
   "Telegram @beirutelhora",
-  "Telegram @LebUpdate",
+  "Telegram @mtvlebanonews",
   "Telegram @LIBANON_NEWS",
-  "Telegram @annaharnewspaper",
+  "Telegram @lebanondebate",
+  "Telegram @alakhbar_news",
   "Telegram @lebanon_24",
   "Telegram @LebanonOSINT",
+  "Telegram @LebUpdate",
+  "Telegram @annaharnewspaper",
+  "Lebanon24: Lebanon",
+  "Lebanon24: breaking",
   "IMLebanon",
   "Google News: \"التحكم المروري\" when:1d",
   "Google News: \"التحكم المروري\" OR \"قطع السير\" OR \"قطع ",
@@ -360,6 +360,14 @@
   "items": 1501,
   "perSource": [
    [
+    "Bing News: الطرقات المقطوعة",
+    7
+   ],
+   [
+    "Bing News: Lebanon road blocked",
+    12
+   ],
+   [
     "Bing News: التحكم المروري",
     12
    ],
@@ -372,55 +380,27 @@
     3
    ],
    [
-    "Lebanon24: breaking",
-    500
-   ],
-   [
-    "Lebanon24: Lebanon",
-    500
-   ],
-   [
-    "Bing News: Lebanon road blocked",
-    12
-   ],
-   [
-    "Bing News: الطرقات المقطوعة",
-    7
-   ],
-   [
     "Beirut News Center",
     30
-   ],
-   [
-    "Google News: \"قطع الطريق\" OR \"قطع السير\" OR \"الطرقات ",
-    47
    ],
    [
     "Libnanews",
     4
    ],
    [
-    "Telegram @mtvlebanonews",
-    20
+    "Google News: \"قطع الطريق\" OR \"قطع السير\" OR \"الطرقات ",
+    47
    ],
    [
     "Telegram @lbcilebanon_channel",
     5
    ],
    [
-    "Telegram @alakhbar_news",
-    20
-   ],
-   [
-    "Telegram @lebanondebate",
-    20
-   ],
-   [
     "Telegram @beirutelhora",
     20
    ],
    [
-    "Telegram @LebUpdate",
+    "Telegram @mtvlebanonews",
     20
    ],
    [
@@ -428,7 +408,11 @@
     20
    ],
    [
-    "Telegram @annaharnewspaper",
+    "Telegram @lebanondebate",
+    20
+   ],
+   [
+    "Telegram @alakhbar_news",
     20
    ],
    [
@@ -438,6 +422,22 @@
    [
     "Telegram @LebanonOSINT",
     19
+   ],
+   [
+    "Telegram @LebUpdate",
+    20
+   ],
+   [
+    "Telegram @annaharnewspaper",
+    20
+   ],
+   [
+    "Lebanon24: Lebanon",
+    500
+   ],
+   [
+    "Lebanon24: breaking",
+    500
    ],
    [
     "IMLebanon",
@@ -469,8 +469,8 @@
    ]
   ],
   "failedWhy": [],
-  "articlesRead": 1,
-  "articlesWanted": 6
+  "articlesRead": 0,
+  "articlesWanted": 5
  },
  "read": [
   "so9kwb",
