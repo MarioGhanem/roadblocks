@@ -1,7 +1,17 @@
 {
- "checked": null,
- "updated": null,
- "sources": [],
+ "checked": "2026-12-16T09:07:27.280Z",
+ "updated": "2026-12-16T09:07:27.280Z",
+ "sources": [
+  "Google News: Liban route OR autoroute coupée OR bloqu",
+  "Bing News (EN)",
+  "Bing News (AR)",
+  "Google News: \"إعادة فتح\" طريق OR أوتوستراد لبنان when",
+  "Google News: \"التحكم المروري\" when:1d",
+  "Google News: قطع الطريق OR \"قطع السير\" OR \"الطرق المق",
+  "Google News: Lebanon road OR highway blocked OR close",
+  "Telegram @LebUpdate",
+  "Telegram @LebanonOSINT"
+ ],
  "failed": [],
  "active": [],
  "pending": [],
