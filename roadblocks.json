@@ -1,29 +1,29 @@
 {
  "v": 5,
- "checked": "2026-12-16T10:01:56.316Z",
- "updated": "2026-12-16T10:01:56.316Z",
+ "checked": "2026-12-16T10:06:48.713Z",
+ "updated": "2026-12-16T10:06:48.713Z",
  "sources": [
-  "Bing News: التحكم المروري",
-  "Bing News: قطع الطريق",
   "Bing News: الطرقات المقطوعة",
+  "Bing News: قطع الطريق",
   "Bing News: محتجون يقطعون",
-  "Beirut News Center",
   "Bing News: Lebanon road blocked",
-  "Google News: \"قطع الطريق\" OR \"قطع السير\" OR \"الطرقات ",
-  "Lebanon24: Lebanon",
-  "Lebanon24: breaking",
+  "Bing News: التحكم المروري",
+  "Beirut News Center",
   "Libnanews",
-  "Telegram @mtvlebanonews",
+  "Google News: \"قطع الطريق\" OR \"قطع السير\" OR \"الطرقات ",
   "Telegram @lbcilebanon_channel",
-  "Telegram @LIBANON_NEWS",
-  "Telegram @beirutelhora",
-  "Telegram @LebUpdate",
-  "Telegram @LebanonOSINT",
+  "Telegram @mtvlebanonews",
   "Telegram @alakhbar_news",
   "Telegram @lebanondebate",
+  "Telegram @LIBANON_NEWS",
+  "Telegram @LebUpdate",
+  "Telegram @LebanonOSINT",
+  "Telegram @beirutelhora",
   "Telegram @lebanon_24",
-  "Telegram @annaharnewspaper",
+  "Lebanon24: breaking",
+  "Lebanon24: Lebanon",
   "IMLebanon",
+  "Telegram @annaharnewspaper",
   "Google News: \"التحكم المروري\" when:1d",
   "Google News: \"التحكم المروري\" OR \"قطع السير\" OR \"قطع ",
   "Google News: \"التحكم المروري\" OR \"قطع السير\" OR \"قطع ",
@@ -46,7 +46,7 @@
    "lng": 35.5052,
    "approx": false,
    "region": "beirut",
-   "firstSeen": "2026-12-15T22:50:10.000Z",
+   "firstSeen": "2026-12-15T16:20:28.000Z",
    "reports": [
     {
      "title": "قطع طريق جسر الرينغ - بيروت",
@@ -65,6 +65,33 @@
      "pub": "addiyar.com",
      "trusted": true,
      "official": false
+    },
+    {
+     "title": "مراسل \"ليبانون ديبايت\": مناصرو حزب الله يقطعون جسر الرينغ",
+     "source": "Lebanon Debate",
+     "url": "https://news.google.com/rss/articles/CBMi1gNBVV95cUxQT08zWFVKMHdPWFg2SHNjMmR3cGFjRHE1R0Z0Wm1yT2JsVWp3ekplQ09nbXBiRFIwWXJwQU1iOVJrZDJ5YXloNE1UQjFsNFNpc2FwS2NMRDFTV3luSzVlR0tLdFUyMXV2dU1NU1p3dUFCdVU4WjlJbGFBN1FJYkhrV1BHVV9Bb3hBM0tmSF9Pazhud0FkdFVmLTc3YVZBNEFBV3dXSC1VRU83RDFZZlYtTWNSWXBDOUNHUi1CMl9aODhJeXlqay1NU19xME1DWWRxUjk5WEhSN1lGZTZxZVVtTkVsNU5ISmpmVks5WmdSMjF4MHd6RDFyUzg2Zld0a0dyT0JWUXdWUjBnbTg5d0NHN09KclVQSERxZmN0ODViTHgzNnRvZ3VWck5PMnlKeDZ5NzI5UzJ6cEhzRXJ0Uk1ZZTFmRXBCSUp0S1VfTjlIUk1qRzV5Z3lSaW5qQktpbVp1QmdIQ1haeTkwN2RPTV90dHBXREttRkc2emdrNU1KWndxSlFQbTZOSnAyVlExVlFtODRmb29kU2VLZURRaGxILWduckxRY012ZXZhcnVSckotSFhvRVlvYkVkWVE4cUQtdHpLWGp1UlpTRmxVOXNhMTNfOFBYZw?oc=5",
+     "time": "2026-12-15T17:43:20.000Z",
+     "pub": "lebanondebate.com",
+     "trusted": true,
+     "official": false
+    },
+    {
+     "title": "قطع الطريق عند جسري الرينغ وسليم سلام",
+     "source": "LBCI Lebanon",
+     "url": "https://news.google.com/rss/articles/CBMi4AJBVV95cUxOQWIxc2hHczJxclQxaTdkRk9FNkZ5NGhFbGlsLTVjRmpaaFRQRk9uVy1mdjZWZm8xaUtTOHZNYWtkdldVZVJoeHhuNEtXQjJfWDVkUG1vU09aNFRndjJMa2NvTV8tNjJDNG1NTVljTkhXZmFwOGpkS01LWW05dGtGV1Z6Z28yREtBbVFZUmg4VERpa3Y1cEVOUTJyTTV0Z1dTaUlGSTNYN2k1Yklhc2RNRlh0MmVYZFFOMVNGSXpzcDhQc0FFZ2ZVSzdEWXZsdG1sSV9DTWIwV1haaUdoNW5pb1kyR3hTLWlicnNvNHJRTkJrVTZrdkFHUXZETkNEWnhiYXl2ckptYVBqcTlaT0FGbVY4ekVwYk5CVWRSdTJrb2JqWmdWaHZkT21DVnJXdEZfalloN0xFcTQyNkgyd3QtWFowTDNEaF9Ud1lmQjBWRmVzNmZVa2JjLWxQQmZfRV83?oc=5",
+     "time": "2026-12-15T17:21:23.000Z",
+     "pub": "lbcgroup.tv",
+     "trusted": true,
+     "official": false
+    },
+    {
+     "title": "\"لبنان24\": قطع الطريق عند جسر الرينغ",
+     "source": "Lebanon24: breaking",
+     "url": "https://www.lebanon24.com/news/lebanon-news/1607277/lebanon24?src=rss-feeds&utm_campaign=Softimpact-Rss-Feeds&utm_source=SI-Rss-Feeds-Documents&utm_term=Softimpact-Rss-Feeds-Documents&utm_medium=SI-Rss-Feeds-1607277",
+     "time": "2026-12-15T16:20:28.000Z",
+     "pub": "lebanon24.com",
+     "trusted": true,
+     "official": false
     }
    ],
    "verified": true,
@@ -73,7 +100,7 @@
    "nature": "protest",
    "dir": null,
    "both": false,
-   "sources": 2,
+   "sources": 5,
    "official": false,
    "confirmedBy": "sources",
    "expires": "2026-12-16T16:01:03.000Z"
@@ -366,7 +393,7 @@
    "pub": "annahar.com",
    "trusted": true,
    "official": true,
-   "nature": "weather"
+   "nature": "protest"
   },
   {
    "title": "جميعهم، كما أن يمنع قطع الطرق صوناً لحرية التنقّل، لا الاكتفاء فحسب بتأمين سلامة المحتجين، رغم أن هدفه تجنّب أيّ صدام أو أيّ دماء، لكنّ عدد الجرحى واسع في صفوف ",
@@ -380,62 +407,58 @@
   }
  ],
  "stats": {
-  "items": 1529,
+  "items": 1537,
   "perSource": [
    [
-    "Bing News: التحكم المروري",
-    12
+    "Bing News: الطرقات المقطوعة",
+    6
    ],
    [
     "Bing News: قطع الطريق",
     12
    ],
    [
-    "Bing News: الطرقات المقطوعة",
-    6
-   ],
-   [
     "Bing News: محتجون يقطعون",
     4
+   ],
+   [
+    "Bing News: Lebanon road blocked",
+    11
+   ],
+   [
+    "Bing News: التحكم المروري",
+    12
    ],
    [
     "Beirut News Center",
     30
    ],
    [
-    "Bing News: Lebanon road blocked",
-    3
-   ],
-   [
-    "Google News: \"قطع الطريق\" OR \"قطع السير\" OR \"الطرقات ",
-    45
-   ],
-   [
-    "Lebanon24: Lebanon",
-    500
-   ],
-   [
-    "Lebanon24: breaking",
-    500
-   ],
-   [
     "Libnanews",
     1
    ],
    [
-    "Telegram @mtvlebanonews",
-    20
+    "Google News: \"قطع الطريق\" OR \"قطع السير\" OR \"الطرقات ",
+    46
    ],
    [
     "Telegram @lbcilebanon_channel",
     5
    ],
    [
-    "Telegram @LIBANON_NEWS",
+    "Telegram @mtvlebanonews",
     20
    ],
    [
-    "Telegram @beirutelhora",
+    "Telegram @alakhbar_news",
+    20
+   ],
+   [
+    "Telegram @lebanondebate",
+    20
+   ],
+   [
+    "Telegram @LIBANON_NEWS",
     20
    ],
    [
@@ -447,11 +470,7 @@
     19
    ],
    [
-    "Telegram @alakhbar_news",
-    20
-   ],
-   [
-    "Telegram @lebanondebate",
+    "Telegram @beirutelhora",
     20
    ],
    [
@@ -459,16 +478,24 @@
     20
    ],
    [
-    "Telegram @annaharnewspaper",
-    20
+    "Lebanon24: breaking",
+    500
+   ],
+   [
+    "Lebanon24: Lebanon",
+    500
    ],
    [
     "IMLebanon",
     6
    ],
    [
+    "Telegram @annaharnewspaper",
+    20
+   ],
+   [
     "Google News: \"التحكم المروري\" when:1d",
-    31
+    30
    ],
    [
     "Google News: \"التحكم المروري\" OR \"قطع السير\" OR \"قطع ",
@@ -497,8 +524,8 @@
     "HTTP 403"
    ]
   ],
-  "articlesRead": 7,
-  "articlesWanted": 12
+  "articlesRead": 1,
+  "articlesWanted": 8
  },
  "read": [
   "9qsqtm",
@@ -509,6 +536,11 @@
   "9bqgqd",
   "1wxblam",
   "r771q7",
-  "so9kwb"
+  "so9kwb",
+  "ztqt2y",
+  "116o00y",
+  "1vab4ql",
+  "1vut151",
+  "im78wd"
  ]
 }
