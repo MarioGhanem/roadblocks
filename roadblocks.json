@@ -1,30 +1,30 @@
 {
  "v": 6,
- "checked": "2026-12-16T11:25:13.335Z",
- "updated": "2026-12-16T11:25:13.335Z",
+ "checked": "2026-12-16T12:09:43.156Z",
+ "updated": "2026-12-16T12:09:43.156Z",
  "sources": [
-  "Beirut News Center",
-  "Bing News: Lebanon road blocked",
-  "Bing News: التحكم المروري",
   "Bing News: محتجون يقطعون",
-  "Lebanon24: Lebanon",
   "Bing News: الطرقات المقطوعة",
-  "Lebanon24: breaking",
+  "Bing News: التحكم المروري",
   "Bing News: قطع الطريق",
+  "Bing News: Lebanon road blocked",
+  "Beirut News Center",
+  "Lebanon24: breaking",
   "Google News: \"قطع الطريق\" OR \"قطع السير\" OR \"الطرقات ",
   "Libnanews",
-  "Telegram @mtvlebanonews",
   "Telegram @lbcilebanon_channel",
   "Telegram @LIBANON_NEWS",
-  "Telegram @annaharnewspaper",
-  "Telegram @LebUpdate",
-  "Telegram @lebanondebate",
   "Telegram @lebanon_24",
+  "Telegram @LebUpdate",
+  "Telegram @annaharnewspaper",
   "Telegram @alakhbar_news",
-  "Telegram @beirutelhora",
   "Telegram @LebanonOSINT",
   "IMLebanon",
+  "Lebanon24: Lebanon",
+  "Telegram @lebanondebate",
   "Google News: \"التحكم المروري\" when:1d",
+  "Telegram @beirutelhora",
+  "Telegram @mtvlebanonews",
   "Google News: \"التحكم المروري\" OR \"قطع السير\" OR \"قطع ",
   "Google News: \"التحكم المروري\" OR \"قطع السير\" OR \"قطع ",
   "Google News: \"إعادة فتح\" OR \"سالكة\" طريق OR أوتوستراد",
@@ -322,7 +322,7 @@
    "lng": 35.483,
    "approx": false,
    "region": "beirut",
-   "firstSeen": "2026-12-16T11:11:02.000Z",
+   "firstSeen": "2026-12-15T12:09:53.000Z",
    "reports": [
     {
      "title": "🌲 - 🇱🇧 Garbage is piling up across the streets of Beirut.",
@@ -332,6 +332,15 @@
      "pub": "t.me/lebanonosint",
      "trusted": false,
      "official": false
+    },
+    {
+     "title": "التحكم المروري: قطع السير جزئيا في محلة المدورة من الاوزاعي باتجاه خلدة",
+     "source": "VDL NEWS",
+     "url": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE5fZzZZOUxBWDhqR2FoRlFiRS1xZTFWbGRodVpZWlpVLTM3LXJEdXgzeFRJdmwyRXhfaVJfbm1QOUhDbUxOMDNTaEJnOA?oc=5",
+     "time": "2026-12-15T12:09:53.000Z",
+     "pub": "vdlnews.com",
+     "trusted": true,
+     "official": true
     }
    ],
    "verified": false,
@@ -426,51 +435,43 @@
  "cleared": [],
  "unlocated": [],
  "stats": {
-  "items": 1529,
+  "items": 1518,
   "perSource": [
    [
-    "Beirut News Center",
-    30
+    "Bing News: محتجون يقطعون",
+    4
    ],
    [
-    "Bing News: Lebanon road blocked",
-    11
+    "Bing News: الطرقات المقطوعة",
+    8
    ],
    [
     "Bing News: التحكم المروري",
     12
    ],
    [
-    "Bing News: محتجون يقطعون",
-    4
+    "Bing News: قطع الطريق",
+    12
    ],
    [
-    "Lebanon24: Lebanon",
-    500
+    "Bing News: Lebanon road blocked",
+    11
    ],
    [
-    "Bing News: الطرقات المقطوعة",
-    7
+    "Beirut News Center",
+    30
    ],
    [
     "Lebanon24: breaking",
     500
    ],
    [
-    "Bing News: قطع الطريق",
-    12
-   ],
-   [
     "Google News: \"قطع الطريق\" OR \"قطع السير\" OR \"الطرقات ",
-    48
+    46
    ],
    [
     "Libnanews",
-    1
-   ],
-   [
-    "Telegram @mtvlebanonews",
-    20
+    0
    ],
    [
     "Telegram @lbcilebanon_channel",
@@ -481,7 +482,7 @@
     20
    ],
    [
-    "Telegram @annaharnewspaper",
+    "Telegram @lebanon_24",
     20
    ],
    [
@@ -489,19 +490,11 @@
     20
    ],
    [
-    "Telegram @lebanondebate",
-    20
-   ],
-   [
-    "Telegram @lebanon_24",
+    "Telegram @annaharnewspaper",
     20
    ],
    [
     "Telegram @alakhbar_news",
-    20
-   ],
-   [
-    "Telegram @beirutelhora",
     20
    ],
    [
@@ -513,12 +506,28 @@
     6
    ],
    [
+    "Lebanon24: Lebanon",
+    500
+   ],
+   [
+    "Telegram @lebanondebate",
+    20
+   ],
+   [
     "Google News: \"التحكم المروري\" when:1d",
-    29
+    33
+   ],
+   [
+    "Telegram @beirutelhora",
+    20
+   ],
+   [
+    "Telegram @mtvlebanonews",
+    20
    ],
    [
     "Google News: \"التحكم المروري\" OR \"قطع السير\" OR \"قطع ",
-    38
+    27
    ],
    [
     "Google News: \"التحكم المروري\" OR \"قطع السير\" OR \"قطع ",
@@ -530,16 +539,16 @@
    ],
    [
     "Google News: Lebanon road OR highway OR bridge blocke",
-    29
+    28
    ],
    [
     "Google News: Liban route OR autoroute coupée OR bloqu",
-    8
+    7
    ]
   ],
   "failedWhy": [],
-  "articlesRead": 1,
-  "articlesWanted": 5
+  "articlesRead": 0,
+  "articlesWanted": 3
  },
  "read": [
   "so9kwb",
