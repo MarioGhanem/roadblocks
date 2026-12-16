@@ -407,12 +407,12 @@ const DEFAULT_TTL = { protest: 6, accident: 3, security: 8, weather: 24, roadwor
  * Until then it waits in "pending". A road is taken off the map only on a trusted publisher's word.
  * Reports that call the news a rumour or deny it remove the entry instead of creating one.
  */
-export const STATE_VERSION = 5;       // raised when the reading rules change, so entries made under older rules are rebuilt from the sources
+export const STATE_VERSION = 6;       // raised when the reading rules change, so entries made under older rules are rebuilt from the sources
 export function update(prev, items, places, cfg, now) {
   const idx = prepPlaces(places);
   const byId = new Map(places.map(p => [p.id, p]));
   const ttl = { ...DEFAULT_TTL, ...(cfg.ttlHours || {}) };
-  const rule = { minSources: 2, pendingHours: 3, ...(cfg.verification || {}) };
+  const rule = { minSources: 2, pendingHours: 3, windowHours: 3, ...(cfg.verification || {}) };
   const maxAge = (cfg.maxAgeHours || 24) * HOUR;
   const trustedDomains = (cfg.trustedDomains || []).map(d => d.toLowerCase());
   const inList = (h) => !!h && trustedDomains.some(d => h === d || h.endsWith('.' + d));
@@ -421,11 +421,15 @@ export function update(prev, items, places, cfg, now) {
   let cleared = (prev.cleared || []).map(c => ({ ...c }));
   const unlocated = new Map((prev.unlocated || []).map(u => [key(u), u]));
   const older = (b, t) => Date.parse(b.lastSeen) < t;
+  const lifeOf = (b) => (b.verified ? (ttl[b.nature] ?? ttl.other) : Math.min(rule.pendingHours, ttl[b.nature] ?? ttl.other)) * HOUR;
   const check = (b) => {                                         // the cross-check itself
-    const pubs = new Set(b.reports.map(r => r.pub)), trustedPubs = new Set(b.reports.filter(r => r.trusted).map(r => r.pub));
-    b.sources = pubs.size; b.official = b.reports.some(r => r.official);
+    // only reports close in time to the newest one count: last night's story cannot vouch for this morning's
+    const newest = Math.max(...b.reports.map(r => Date.parse(r.time)));
+    const recent = b.reports.filter(r => newest - Date.parse(r.time) <= rule.windowHours * HOUR);
+    const pubs = new Set(recent.map(r => r.pub)), trustedPubs = new Set(recent.filter(r => r.trusted).map(r => r.pub));
+    b.sources = pubs.size; b.official = b.official || recent.some(r => r.official);
     if (b.verified) return;
-    if (b.official) { b.verified = true; b.confirmedBy = 'official'; }
+    if (recent.some(r => r.official)) { b.verified = true; b.confirmedBy = 'official'; }
     else if (pubs.size >= rule.minSources && trustedPubs.size >= 1) { b.verified = true; b.confirmedBy = 'sources'; }
   };
   const reopen = (b, report) => { all.delete(b.id); if (b.verified) cleared.push({ id: b.id, name: b.name, lat: b.lat, lng: b.lng, clearedAt: report.time, report }); };
@@ -460,8 +464,9 @@ export function update(prev, items, places, cfg, now) {
       const cur = all.get(p.id);
       if (ev.status === 'open') { if (cur && older(cur, it.time) && (trusted || !cur.verified)) reopen(cur, report); continue; }
       if (cleared.some(c => c.id === p.id && Date.parse(c.clearedAt) >= it.time)) continue;      // older than the reopening
-      const b = cur || { id: p.id, name: p.name, lat: p.lat, lng: p.lng, approx: p.kind !== 'point', region: p.region, firstSeen: report.time, reports: [], verified: false };
-      if (cur && ev.ends) b.name = p.name;                        // name the stretch in the order the report gives
+      const lapsed = cur && it.time - Date.parse(cur.lastSeen) > lifeOf(cur);     // the earlier blockage had run out: this is a new one
+      const b = (!lapsed && cur) || { id: p.id, name: p.name, lat: p.lat, lng: p.lng, approx: p.kind !== 'point', region: p.region, firstSeen: report.time, reports: [], verified: false };
+      if (cur && !lapsed && ev.ends) b.name = p.name;                        // name the stretch in the order the report gives
       if (Date.parse(b.firstSeen) > it.time) b.firstSeen = report.time;
       if (!b.lastSeen || Date.parse(b.lastSeen) <= it.time) {
         b.lastSeen = report.time; b.status = ev.status;
@@ -480,7 +485,10 @@ export function update(prev, items, places, cfg, now) {
       all.set(p.id, b);
       cleared = cleared.filter(c => c.id !== p.id);
     }
-    if (!a.events.length && !a.regionOpen.length && a.saysClosed && trusted && (a.lebanon || a.official)) unlocated.set(key(report), { ...report, nature: a.nature });
+    if (!a.events.length && !a.regionOpen.length && trusted && !it.source.startsWith('Telegram')) {
+      const h = analyse(it.title, idx);
+      if (h.gate && h.saysClosed && !h.denial && (a.lebanon || a.official)) unlocated.set(key(report), { ...report, nature: h.nature });
+    }
   }
 
   // a town pin is dropped when the same report set already shows the exact stretch that starts or ends there
@@ -491,7 +499,7 @@ export function update(prev, items, places, cfg, now) {
   // cross-check, then expiry
   for (const [id, b] of all) {
     check(b);
-    const life = (b.verified ? (ttl[b.nature] ?? ttl.other) : Math.min(rule.pendingHours, ttl[b.nature] ?? ttl.other)) * HOUR;
+    const life = lifeOf(b);
     if (now - Date.parse(b.lastSeen) > life) all.delete(id);
     else b.expires = new Date(Date.parse(b.lastSeen) + life).toISOString();
   }
