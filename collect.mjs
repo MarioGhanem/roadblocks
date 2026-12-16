@@ -35,7 +35,7 @@ const RX = {
   closed: new RegExp(
     P + '(?:قطع|قطعت|قطعوا|يقطعون|يقطع|تقطع|قاطعين|مقطوع|مقطوعه|مقطوعا|اقفال|اقفل|اقفلت|اقفلوا|مقفل|مقفله|اغلاق|اغلق|اغلقت|اغلقوا|مغلق|مغلقه)(?= |$)' +
     '|اطارات مشتعله|اشعال (?:ال)?اطارات|حرق (?:ال)?اطارات|احراق (?:ال)?اطارات|اضرموا (?:النار|النيران)' +
-    '|\\b(?:blocked|blocking|blocks?|blockade|roadblocks?|cut of|cuts of|closed|closure|closes|shut down|sealed of|impasable|burning tires|burning tyres)\\b' +
+    '|\\b(?:blocked|blocking|blocks?|blockade|roadblocks?|cut of|cuts of|closed|closure|closes|shut down|sealed of|impasable|burning tires|burning tyres|(?:burned|burnt|burn|burns|set fire to|torched) (?:\\w+ ){0,2}(?:tires|tyres|garbage|trash|rubish|dumpsters|bins))\\b' +
     '|\\b(?:coupe|coupes|coupent|coupure|bloque|bloques|bloquent|blocage|ferme|fermes|fermeture|barage|barages|pneus brules|pneus enflames)\\b', 'g'),
   open: new RegExp(
     P + '(?:سالك|سالكه|سالكا)(?= |$)|اعاده فتح\\S*|اعيد فتح\\S*|اعاد فتح\\S*|(?:^| )[وف]?(?:فتح|فتحت) (?:ال)?(?:طريق|طرق|طرقات|سير|اوتوستراد|جسر|نفق)|عوده (?:حركه )?السير|عادت حركه السير' +
@@ -48,6 +48,8 @@ const RX = {
   listHead: /التاليه|الاتيه|كالاتي|كالتالي|\bfolowing\b|\bsuivantes?\b/,
   cont: /^(?:و|كما|كذلك|ايضا|and|also|as wel as|et|ainsi que|aussi)(?= |$)|^و\S/,
   dirWord: /^(?:باتجاه|نحو|الي|towards?|vers|direction)$/,
+  leading: /^(?:الموديه|المودي|الموصله|الموصل|leading|menant|menent)$/,
+  quiet: /(?:^| )[وفبل]?(?:ال)?(?:تجمع|تجمعا|تجمعات|وقفه|مسيره|انتشار|زحمه|ازدحام)(?= |$)|حركه المرور|حركه السير|\b(?:gathered|gathering|rally|ralied|deployed|deployment|trafic jam|congestion|rasemblement)\b/,
   notHere: /^(?:قضيه|ملف|متفجرات|جريمه|انفجار|case|afaire|explosives)$/,
   official: /التحكم المروري|قوي الامن الداخلي|trafic management cent|\btmc\b|غرفه التحكم/,
   roundup: /(?:الساعات|ساعه) (?:\S+ ){0,3}(?:الماضيه|المنصرمه|الاخيره)|ال ?24 ساعه|\b(?:past|last) 24 hours\b|\b24 dernieres heures\b|\bdernieres 24 heures\b/,
@@ -117,7 +119,7 @@ function findPlaces(clause, idx) {
   }
   return hits.sort((a, b) => a.start - b.start);
 }
-const ABROAD = new Set(['verdun', 'palma', 'cola', 'hamra', 'saida', 'tripoli', 'tyre', 'dora', 'chevrolet', 'safra', 'barja', 'halat', 'ring', 'mathaf', 'sodeco', 'karantina', 'airport-road', 'airport-bridge', 'kuwaiti-embassy', 'martyrs-square']);
+const ABROAD = new Set(['bdl', 'grand-serail', 'interior-ministry', 'sports-city', 'basta', 'costa-brava', 'verdun', 'palma', 'cola', 'hamra', 'saida', 'tripoli', 'tyre', 'dora', 'chevrolet', 'safra', 'barja', 'halat', 'ring', 'mathaf', 'sodeco', 'karantina', 'airport-road', 'airport-bridge', 'kuwaiti-embassy', 'martyrs-square']);
 const km = (a, b) => { const x = (b.lng - a.lng) * Math.cos((a.lat + b.lat) / 2 * Math.PI / 180), y = b.lat - a.lat; return Math.sqrt(x * x + y * y) * 111.2; };
 const wordsBefore = (hay, pos, k) => hay.slice(0, pos).trim().split(' ').slice(-k);
 
@@ -127,6 +129,7 @@ const wordsBefore = (hay, pos, k) => hay.slice(0, pos).trim().split(' ').slice(-
  * events: [{ placeId, status: closed|partial|restricted|open, dir?, both? }]
  */
 export function analyse(text, idx) {
+  text = String(text || '').replace(/https?:\/\/\S+/gi, ' ');     // web addresses carry no news and their colon would be read as a list heading
   const whole = norm(text);
   const res = { gate: GATE.test(whole), nature: classify(whole), official: RX.official.test(whole), events: [], regionOpen: [], saysClosed: false };
   if (!res.gate) return res;
@@ -162,7 +165,7 @@ export function analyse(text, idx) {
       const hits = findPlaces(c, idx).filter(h => {
         if (libya && h.p.id === 'tripoli') return false;
         const prev = wordsBefore(hay, h.start, 3);
-        if (prev.length && RX.dirWord.test(prev[prev.length - 1])) { dir = dir || h.p.id; return false; }
+        if (prev.length && RX.dirWord.test(prev[prev.length - 1]) && !(prev.length > 1 && RX.leading.test(prev[prev.length - 2]))) { dir = dir || h.p.id; return false; }
         return !prev.some(w => RX.notHere.test(w));
       });
       return { c, kws, hits, dir, both: RX.both.test(c), restricted: RX.restricted.test(c), partial: RX.partial.test(c), n: tokens(c),
@@ -190,15 +193,12 @@ export function analyse(text, idx) {
       for (let k = 0; k < hits.length; k++) {
         const x = hits[k], y = hits[k + 1];
         const town = (h) => h.p.kind === 'area' || h.p.kind === 'city';
+        if (y && x.p.id === y.p.id && y.start - x.end <= 1) { paired.push({ p: x.p, start: x.start, end: y.end }); k++; continue; }   // "Wardieh – Clemenceau": one place, two names
         if (y && town(x) && town(y) && y.start - x.end <= 1 && km(x.p, y.p) <= 40) {
           paired.push({ p: { id: [x.p.id, y.p.id].sort().join('~'), kind: 'pair', ends: [x.p.id, y.p.id] }, start: x.start, end: y.end }); k++;
         } else paired.push(x);
       }
       hits = paired;
-      const hasPoint = hits.some(h => h.p.kind === 'point');
-      const loose = hits.filter(h => h.p.kind === 'area');
-      if (hasPoint || (!cl.kws.length && !prevSt && sentHasPoint)) hits = hits.filter(h => h.p.kind !== 'area' && h.p.kind !== 'city');   // the exact spot beats the town ("Salim Salam bridge in Beirut")
-      else if (loose.length >= 2 && cl.kws.some(k => k.st === 'closed')) hits = hits.filter(h => h.p.kind !== 'area'); // "Tripoli–Beirut highway": no single spot
       let inherited = false;
       const put = (h, st) => {
         if (st === 'open' && (h.p.kind === 'area' || h.p.kind === 'city') && sentAll) { res.regionOpen.push(h.p.region); return; }
@@ -215,7 +215,7 @@ export function analyse(text, idx) {
         prevSt = modified(cl.kws[cl.kws.length - 1].st, cl);
       } else if (hits.length) {
         let st = null;
-        if (prevSt && cl.continuation) st = prevSt;                               // "... , and the X highway"
+        if (prevSt && (cl.continuation || cl.n <= 14) && !RX.quiet.test(cl.c)) st = prevSt;   // "... , and the X highway"
         else if (!prevSt && sentKw && cl.n <= 14) { const nx = cls.slice(i + 1).find(x => x.kws.length); if (nx) st = modified(nx.kws[0].st, nx); } // "A, B and C are open"
         else if (!sentKw && carry && cl.continuation) { st = carry; inherited = true; }   // a line of a list
         if (st) for (const h of hits) put(h, st);
@@ -315,7 +315,12 @@ export function parseTelegram(html, channel) {
     const text = stripTags(t[1]);
     const time = Date.parse(d[1]);
     if (!text || !Number.isFinite(time)) continue;
-    items.push({ title: text.split('\n')[0].slice(0, 160), text, url: l ? l[1] : 'https://t.me/s/' + channel, time, source: 'Telegram @' + channel, pub: 't.me/' + channel.toLowerCase() });
+    // a post that links to the story on a news site: the site is the publisher, and the story can be opened
+    const ext = [...t[1].matchAll(/href="(https?:\/\/[^"]+)"/g)].map(m => decode(m[1])).find(u => { const h = host(u); return h && !/(^|\.)(t\.me|telegram\.(me|org)|whatsapp\.com|wa\.me|facebook\.com|twitter\.com|x\.com|instagram\.com|youtube\.com|youtu\.be)$/.test(h); });
+    const post = l ? l[1] : 'https://t.me/s/' + channel;
+    const clean = text.replace(/https?:\/\/\S+/gi, ' ').replace(/[ \t]+/g, ' ').trim();
+    if (!clean) continue;
+    items.push({ title: clean.split('\n')[0].slice(0, 160), text: clean, url: post, link: ext || null, linkHost: ext ? host(ext) : null, time, source: 'Telegram @' + channel, pub: 't.me/' + channel.toLowerCase() });
   }
   return items;
 }
@@ -341,10 +346,15 @@ async function gather(cfg) {
   for (const c of cfg.telegram || []) { const ch = typeof c === 'string' ? c : c.channel;
     jobs.push({ name: 'Telegram @' + ch, run: async () => parseTelegram(await get('https://t.me/s/' + ch), ch).map(i => c.trusted ? { ...i, trusted: true } : i) }); }
   const items = [], ok = [], failed = [];
-  await Promise.all(jobs.map(async j => {
+  const run = async (j) => {
     try { const got = await j.run(); items.push(...got.map(i => ({ ...i, feed: j.name }))); ok.push({ name: j.name, items: got.length }); }
     catch (e) { failed.push({ name: j.name, error: String(e.message || e) }); }
-  }));
+  };
+  const google = jobs.filter(j => j.name.startsWith('Google News')), others = jobs.filter(j => !j.name.startsWith('Google News'));
+  await Promise.all([
+    Promise.all(others.map(run)),
+    (async () => { for (const j of google) { await run(j); await new Promise(r => setTimeout(r, cfg.googlePauseMs ?? 1500)); } })(),   // Google refuses bursts of searches
+  ]);
   return { items, ok, failed };
 }
 
@@ -358,23 +368,25 @@ async function readArticles(items, idx, cfg, done, now) {
   const limit = cfg.articlesPerRun ?? 12, maxAge = (cfg.articleMaxAgeHours ?? 6) * HOUR, maxAgeList = (cfg.listMaxAgeHours ?? 24) * HOUR;
   const want = [], seen = new Set();
   for (const it of [...items].sort((a, b) => b.time - a.time)) {
-    if (!it.url || now - it.time > maxAgeList || seen.has(it.url)) continue;
-    const h = host(it.url);
+    const target = it.link || it.url;
+    if (!target || now - it.time > maxAgeList || seen.has(target)) continue;
+    const h = host(target);
     if (!h || /(^|\.)(google|bing|msn)\.com$|(^|\.)t\.me$/.test(h)) continue;      // no direct link to the story
     const a = analyse(it.text, idx);
     const listLike = a.official || a.nature === 'weather';                     // Traffic Management Center and snow reports are lists: read them whole
     if (!a.gate || a.denial || (a.events.length && !listLike) || (!listLike && now - it.time > maxAge)) continue;
     it.listLike = listLike;
-    seen.add(it.url);
-    if (done.has(shortKey(it.url))) continue;
+    seen.add(target);
+    if (done.has(shortKey(target))) continue;
+    it.target = target;
     want.push(it);
     if (want.length >= limit) break;
   }
   let read = 0;
   await Promise.all(want.map(async (it) => {
     try {
-      const body = articleText(await get(it.url));
-      done.add(shortKey(it.url));
+      const body = articleText(await get(it.target));
+      done.add(shortKey(it.target));
       // other stories: only the opening paragraphs, where the news is; later paragraphs often recall older events
       if (body.length > 80) { it.text = it.title + '.\n' + (it.listLike ? body : body.slice(0, 1500)); it.fromArticle = true; read++; }
     } catch {}
@@ -395,7 +407,7 @@ const DEFAULT_TTL = { protest: 6, accident: 3, security: 8, weather: 24, roadwor
  * Until then it waits in "pending". A road is taken off the map only on a trusted publisher's word.
  * Reports that call the news a rumour or deny it remove the entry instead of creating one.
  */
-export const STATE_VERSION = 4;       // raised when the reading rules change, so entries made under older rules are rebuilt from the sources
+export const STATE_VERSION = 5;       // raised when the reading rules change, so entries made under older rules are rebuilt from the sources
 export function update(prev, items, places, cfg, now) {
   const idx = prepPlaces(places);
   const byId = new Map(places.map(p => [p.id, p]));
@@ -403,7 +415,8 @@ export function update(prev, items, places, cfg, now) {
   const rule = { minSources: 2, pendingHours: 3, ...(cfg.verification || {}) };
   const maxAge = (cfg.maxAgeHours || 24) * HOUR;
   const trustedDomains = (cfg.trustedDomains || []).map(d => d.toLowerCase());
-  const isTrusted = (it) => it.trusted === true || (!!it.pub && trustedDomains.some(d => it.pub === d || it.pub.endsWith('.' + d)));
+  const inList = (h) => !!h && trustedDomains.some(d => h === d || h.endsWith('.' + d));
+  const isTrusted = (it) => it.trusted === true || inList(it.pub) || inList(it.linkHost);     // a Telegram post linking to a trusted outlet's story counts as that outlet
   const all = new Map([...(prev.active || []), ...(prev.pending || [])].filter(b => !b.manual).map(b => [b.id, structuredClone(b)]));
   let cleared = (prev.cleared || []).map(c => ({ ...c }));
   const unlocated = new Map((prev.unlocated || []).map(u => [key(u), u]));
@@ -420,13 +433,13 @@ export function update(prev, items, places, cfg, now) {
   const fresh = items.filter(i => now - i.time <= maxAge && i.time <= now + 10 * 60e3).sort((a, b) => a.time - b.time);
   const done = new Set();
   for (const it of fresh) {
-    const pub = it.pub || norm(it.source);
+    const pub = inList(it.linkHost) ? trustedDomains.find(d => it.linkHost === d || it.linkHost.endsWith('.' + d)) : it.pub || norm(it.source);
     const k = key(it) + '|' + pub;
     if (done.has(k)) continue; done.add(k);
     const a = analyse(it.text, idx);
     if (!a.gate) continue;
     const trusted = isTrusted(it);
-    const report = { title: it.title.slice(0, 220), source: it.source, url: it.url, time: new Date(it.time).toISOString(), pub, trusted, official: a.official && trusted };
+    const report = { title: it.title.slice(0, 220), source: it.source, url: it.link || it.url, time: new Date(it.time).toISOString(), pub, trusted, official: a.official && trusted };
 
     if (a.denial) {                                               // a denial or "rumour" notice: drop, never add
       for (const ev of a.events) { const b = all.get(ev.placeId); if (b && older(b, it.time) && (trusted || !b.verified)) all.delete(b.id); }

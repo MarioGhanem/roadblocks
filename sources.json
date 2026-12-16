@@ -1,5 +1,5 @@
 {
-  "_help": "Where the collector looks, and whom it trusts. A source that fails is skipped; roadblocks.json lists which worked. 'when:1d' limits Google News to the last day.",
+  "_help": "Where the collector looks, and whom it trusts. A source that fails is skipped; roadblocks.json lists which worked. 'when:1d' limits Google News to the last day. A Telegram entry marked trusted is an outlet's own channel; any Telegram post that links to a story on a trusted site also counts as that site.",
   "verification": {
     "_help": "A blockage is put on the map only when a trusted publisher relays the Traffic Management Center, or when at least minSources different publishers report it and one of them is trusted. Otherwise it waits (pendingHours) in the 'awaiting confirmation' list.",
     "minSources": 2,
@@ -35,7 +35,12 @@
     "aljazeera.net",
     "aljazeera.com",
     "bbc.com",
-    "bbc.co.uk"
+    "bbc.co.uk",
+    "ch23.com",
+    "janoubia.com",
+    "vdlnews.com",
+    "lbdb.co",
+    "sawtbeirut.com"
   ],
   "maxAgeHours": 24,
   "ttlHours": {
@@ -50,9 +55,10 @@
   "articlesPerRun": 12,
   "articleMaxAgeHours": 6,
   "listMaxAgeHours": 24,
+  "googlePauseMs": 1500,
   "googleNews": [
     {
-      "q": "قطع الطريق OR \"قطع السير\" OR \"الطرق المقطوعة\" OR \"الطرقات المقطوعة\" لبنان when:1d",
+      "q": "\"قطع الطريق\" OR \"قطع السير\" OR \"الطرقات المقطوعة\" OR \"يقطعون\" لبنان when:1d",
       "hl": "ar",
       "gl": "LB",
       "ceid": "LB:ar"
@@ -64,31 +70,25 @@
       "ceid": "LB:ar"
     },
     {
-      "q": "\"التحكم المروري\" site:elnashra.com when:1d",
+      "q": "\"التحكم المروري\" OR \"قطع السير\" OR \"قطع الطريق\" site:elnashra.com OR site:mtv.com.lb OR site:lbcgroup.tv when:1d",
       "hl": "ar",
       "gl": "LB",
       "ceid": "LB:ar"
     },
     {
-      "q": "\"التحكم المروري\" OR \"قطع السير\" site:lebanon24.com OR site:nna-leb.gov.lb OR site:lbcgroup.tv OR site:annahar.com OR site:imlebanon.org when:1d",
+      "q": "\"التحكم المروري\" OR \"قطع السير\" OR \"قطع الطريق\" site:lebanon24.com OR site:nna-leb.gov.lb OR site:annahar.com OR site:lebanondebate.com OR site:almodon.com when:1d",
       "hl": "ar",
       "gl": "LB",
       "ceid": "LB:ar"
     },
     {
-      "q": "طرقات مقطوعة الثلوج OR \"سالكة\" لبنان when:1d",
+      "q": "\"إعادة فتح\" OR \"سالكة\" طريق OR أوتوستراد لبنان when:1d",
       "hl": "ar",
       "gl": "LB",
       "ceid": "LB:ar"
     },
     {
-      "q": "\"إعادة فتح\" طريق OR أوتوستراد لبنان when:1d",
-      "hl": "ar",
-      "gl": "LB",
-      "ceid": "LB:ar"
-    },
-    {
-      "q": "Lebanon road OR highway blocked OR closed OR \"cut off\" OR reopened when:1d",
+      "q": "Lebanon road OR highway OR bridge blocked OR closed OR \"cut off\" OR reopened when:1d",
       "hl": "en",
       "gl": "US",
       "ceid": "US:en"
@@ -102,6 +102,26 @@
   ],
   "rss": [
     {
+      "name": "Lebanon24: breaking",
+      "url": "https://www.lebanon24.com/Rss/News/23/%D8%A3%D8%AE%D8%A8%D8%A7%D8%B1-%D8%B9%D8%A7%D8%AC%D9%84%D8%A9",
+      "trusted": true
+    },
+    {
+      "name": "Lebanon24: Lebanon",
+      "url": "https://www.lebanon24.com/Rss/News/1/%D9%84%D8%A8%D9%86%D8%A7%D9%86",
+      "trusted": true
+    },
+    {
+      "name": "IMLebanon",
+      "url": "https://www.imlebanon.org/feed/",
+      "trusted": true
+    },
+    {
+      "name": "IMLebanon: Traffic Management Center",
+      "url": "https://www.imlebanon.org/source/tmclebanon/feed/",
+      "trusted": true
+    },
+    {
       "name": "Bing News: التحكم المروري",
       "url": "https://www.bing.com/news/search?q=%D8%A7%D9%84%D8%AA%D8%AD%D9%83%D9%85+%D8%A7%D9%84%D9%85%D8%B1%D9%88%D8%B1%D9%8A+%D9%84%D8%A8%D9%86%D8%A7%D9%86&format=rss&qft=interval%3d%227%22"
     },
@@ -114,13 +134,12 @@
       "url": "https://www.bing.com/news/search?q=%D9%82%D8%B7%D8%B9+%D8%A7%D9%84%D8%B7%D8%B1%D9%8A%D9%82+%D9%84%D8%A8%D9%86%D8%A7%D9%86&format=rss&qft=interval%3d%227%22"
     },
     {
-      "name": "Bing News: Lebanon road blocked",
-      "url": "https://www.bing.com/news/search?q=Lebanon+road+blocked&format=rss&qft=interval%3d%227%22"
+      "name": "Bing News: محتجون يقطعون",
+      "url": "https://www.bing.com/news/search?q=%D9%85%D8%AD%D8%AA%D8%AC%D9%88%D9%86+%D9%8A%D9%82%D8%B7%D8%B9%D9%88%D9%86+%D8%B7%D8%B1%D9%8A%D9%82&format=rss&qft=interval%3d%227%22"
     },
     {
-      "name": "IMLebanon",
-      "url": "https://www.imlebanon.org/feed/",
-      "trusted": true
+      "name": "Bing News: Lebanon road blocked",
+      "url": "https://www.bing.com/news/search?q=Lebanon+road+blocked&format=rss&qft=interval%3d%227%22"
     },
     {
       "name": "Beirut News Center",
@@ -132,6 +151,23 @@
     }
   ],
   "telegram": [
+    {
+      "channel": "lebanondebate",
+      "trusted": true
+    },
+    {
+      "channel": "annaharnewspaper",
+      "trusted": true
+    },
+    {
+      "channel": "alakhbar_news",
+      "trusted": true
+    },
+    "lebanon_24",
+    "mtvlebanonews",
+    "lbcilebanon_channel",
+    "beirutelhora",
+    "LIBANON_NEWS",
     "LebUpdate",
     "LebanonOSINT"
   ]
