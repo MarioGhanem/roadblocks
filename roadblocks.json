@@ -1,27 +1,27 @@
 {
- "checked": "2026-12-16T09:35:29.393Z",
- "updated": "2026-12-16T09:35:29.393Z",
+ "v": 4,
+ "checked": "2026-12-16T09:41:09.860Z",
+ "updated": "2026-12-16T09:41:09.860Z",
  "sources": [
+  "Bing News: التحكم المروري",
+  "Bing News: قطع الطريق",
+  "Bing News: الطرقات المقطوعة",
+  "Bing News: Lebanon road blocked",
   "Beirut News Center",
   "Google News: \"التحكم المروري\" site:elnashra.com when:",
-  "Bing News: الطرقات المقطوعة",
-  "Bing News: التحكم المروري",
-  "Bing News: Lebanon road blocked",
-  "Bing News: قطع الطريق",
-  "Google News: \"إعادة فتح\" طريق OR أوتوستراد لبنان when",
-  "Google News: طرقات مقطوعة الثلوج OR \"سالكة\" لبنان whe",
   "Google News: Liban route OR autoroute coupée OR bloqu",
+  "Google News: \"إعادة فتح\" طريق OR أوتوستراد لبنان when",
   "Google News: \"التحكم المروري\" when:1d",
   "Libnanews",
   "Google News: \"التحكم المروري\" OR \"قطع السير\" site:leb",
-  "Google News: قطع الطريق OR \"قطع السير\" OR \"الطرق المق",
   "Google News: Lebanon road OR highway blocked OR close",
-  "IMLebanon",
   "Telegram @LebUpdate",
+  "IMLebanon",
   "Telegram @LebanonOSINT"
  ],
  "failed": [
-  "LBCI"
+  "Google News: قطع الطريق OR \"قطع السير\" OR \"الطرق المق",
+  "Google News: طرقات مقطوعة الثلوج OR \"سالكة\" لبنان whe"
  ],
  "active": [
   {
@@ -49,7 +49,7 @@
     {
      "title": "العبور متعذّر بسبب الثلوج... إليكم الطرقات المقطوعة",
      "source": "ليبانون ديبايت",
-     "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2259351a1f44dfb5fbe82c83a30f36&url=https%3a%2f%2fwww.lebanondebate.com%2farticle%2f912475-%25D8%25A7%25D9%2584%25D8%25B9%25D8%25A8%25D9%2588%25D8%25B1-%25D9%2585%25D8%25AA%25D8%25B9%25D8%25B0%25D8%25B1-%25D8%25A8%25D8%25B3%25D8%25A8%25D8%25A8-%25D8%25A7%25D9%2584%25D8%25AB%25D9%2584%25D9%2588%25D8%25AC-%25D8%25A5%25D9%2584%25D9%258A%25D9%2583%25D9%2585-%25D8%25A7%25D9%2584%25D8%25B7%25D8%25B1%25D9%2582%25D8%25A7%25D8%25AA-%25D8%25A7%25D9%2584%25D9%2585%25D9%2582%25D8%25B7%25D9%2588%25D8%25B9%25D8%25A9&c=12742006583168131204&mkt=en-us",
+     "url": "https://www.lebanondebate.com/article/912475-%D8%A7%D9%84%D8%B9%D8%A8%D9%88%D8%B1-%D9%85%D8%AA%D8%B9%D8%B0%D8%B1-%D8%A8%D8%B3%D8%A8%D8%A8-%D8%A7%D9%84%D8%AB%D9%84%D9%88%D8%AC-%D8%A5%D9%84%D9%8A%D9%83%D9%85-%D8%A7%D9%84%D8%B7%D8%B1%D9%82%D8%A7%D8%AA-%D8%A7%D9%84%D9%85%D9%82%D8%B7%D9%88%D8%B9%D8%A9",
      "time": "2026-12-15T21:47:00.000Z",
      "pub": "lebanondebate.com",
      "trusted": true,
@@ -58,7 +58,7 @@
     {
      "title": "الثلوج تقطع خمس طرق جبلية في لبنان وطريق القبيّات–الهرمل سالكة بشروط",
      "source": "بتوقيت بيروت",
-     "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b22593559994862a7d5ca705f030e34&url=https%3a%2f%2fbeiruttime-lb.com%2f%25D8%25A7%25D9%2584%25D8%25AB%25D9%2584%25D9%2588%25D8%25AC-%25D8%25AA%25D9%2582%25D8%25B7%25D8%25B9-%25D8%25AE%25D9%2585%25D8%25B3-%25D8%25B7%25D8%25B1%25D9%2582-%25D8%25AC%25D8%25A8%25D9%2584%25D9%258A%25D8%25A9-%25D9%2581%25D9%258A-%25D9%2584%25D8%25A8%25D9%2586%25D8%25A7%25D9%2586-%25D9%2588%25D8%25B7%25D8%25B1%25D9%258A%2f&c=16583338197007122170&mkt=en-us",
+     "url": "https://beiruttime-lb.com/%D8%A7%D9%84%D8%AB%D9%84%D9%88%D8%AC-%D8%AA%D9%82%D8%B7%D8%B9-%D8%AE%D9%85%D8%B3-%D8%B7%D8%B1%D9%82-%D8%AC%D8%A8%D9%84%D9%8A%D8%A9-%D9%81%D9%8A-%D9%84%D8%A8%D9%86%D8%A7%D9%86-%D9%88%D8%B7%D8%B1%D9%8A/",
      "time": "2026-12-15T11:38:00.000Z",
      "pub": "beiruttime-lb.com",
      "trusted": false,
@@ -77,17 +77,17 @@
    "expires": "2026-12-17T08:16:27.000Z"
   },
   {
-   "id": "kfardebian",
+   "id": "kefraya~maasser-chouf",
    "name": {
-    "en": "Kfardebian",
-    "ar": "كفرذبيان",
-    "fr": "Kfardebian"
+    "en": "Maasser el Chouf – Kefraya road",
+    "ar": "طريق معاصر الشوف – كفريا",
+    "fr": "Route Maasser ech-Chouf – Kefraya"
    },
-   "lat": 33.995,
-   "lng": 35.77,
+   "lat": 33.663,
+   "lng": 35.7025,
    "approx": true,
-   "region": "keserwan",
-   "firstSeen": "2026-12-15T21:47:00.000Z",
+   "region": "chouf",
+   "firstSeen": "2026-12-15T11:38:00.000Z",
    "reports": [
     {
      "title": "التحكم المروري في لبنان: 4 قتلى وطرقات مقطوعة وازدحام واسع",
@@ -101,107 +101,19 @@
     {
      "title": "العبور متعذّر بسبب الثلوج... إليكم الطرقات المقطوعة",
      "source": "ليبانون ديبايت",
-     "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2259351a1f44dfb5fbe82c83a30f36&url=https%3a%2f%2fwww.lebanondebate.com%2farticle%2f912475-%25D8%25A7%25D9%2584%25D8%25B9%25D8%25A8%25D9%2588%25D8%25B1-%25D9%2585%25D8%25AA%25D8%25B9%25D8%25B0%25D8%25B1-%25D8%25A8%25D8%25B3%25D8%25A8%25D8%25A8-%25D8%25A7%25D9%2584%25D8%25AB%25D9%2584%25D9%2588%25D8%25AC-%25D8%25A5%25D9%2584%25D9%258A%25D9%2583%25D9%2585-%25D8%25A7%25D9%2584%25D8%25B7%25D8%25B1%25D9%2582%25D8%25A7%25D8%25AA-%25D8%25A7%25D9%2584%25D9%2585%25D9%2582%25D8%25B7%25D9%2588%25D8%25B9%25D8%25A9&c=12742006583168131204&mkt=en-us",
+     "url": "https://www.lebanondebate.com/article/912475-%D8%A7%D9%84%D8%B9%D8%A8%D9%88%D8%B1-%D9%85%D8%AA%D8%B9%D8%B0%D8%B1-%D8%A8%D8%B3%D8%A8%D8%A8-%D8%A7%D9%84%D8%AB%D9%84%D9%88%D8%AC-%D8%A5%D9%84%D9%8A%D9%83%D9%85-%D8%A7%D9%84%D8%B7%D8%B1%D9%82%D8%A7%D8%AA-%D8%A7%D9%84%D9%85%D9%82%D8%B7%D9%88%D8%B9%D8%A9",
      "time": "2026-12-15T21:47:00.000Z",
      "pub": "lebanondebate.com",
      "trusted": true,
      "official": true
-    }
-   ],
-   "verified": true,
-   "lastSeen": "2026-12-16T08:16:27.000Z",
-   "status": "closed",
-   "nature": "weather",
-   "dir": null,
-   "both": false,
-   "sources": 2,
-   "official": true,
-   "confirmedBy": "official",
-   "expires": "2026-12-17T08:16:27.000Z"
-  },
-  {
-   "id": "beirut",
-   "name": {
-    "en": "Beirut",
-    "ar": "بيروت",
-    "fr": "Beyrouth"
-   },
-   "lat": 33.8886,
-   "lng": 35.4955,
-   "approx": true,
-   "region": "beirut",
-   "firstSeen": "2026-12-15T10:07:00.000Z",
-   "reports": [
+    },
     {
-     "title": "التحكم المروري في لبنان: 4 قتلى وطرقات مقطوعة وازدحام واسع",
-     "source": "Beirut News Center",
-     "url": "https://beirutnewscenter.com/local-news/94726/%D8%A7%D9%84%D8%AA%D8%AD%D9%83%D9%85-%D8%A7%D9%84%D9%85%D8%B1%D9%88%D8%B1%D9%8A-%D9%84%D8%A8%D9%86%D8%A7%D9%86-4-%D9%82%D8%AA%D9%84%D9%89-%D9%88%D8%B7%D8%B1%D9%82%D8%A7%D8%AA-%D9%85%D9%82%D8%B7%D9%88%D8%B9%D8%A9",
-     "time": "2026-12-16T08:16:27.000Z",
-     "pub": "beirutnewscenter.com",
+     "title": "الثلوج تقطع خمس طرق جبلية في لبنان وطريق القبيّات–الهرمل سالكة بشروط",
+     "source": "بتوقيت بيروت",
+     "url": "https://beiruttime-lb.com/%D8%A7%D9%84%D8%AB%D9%84%D9%88%D8%AC-%D8%AA%D9%82%D8%B7%D8%B9-%D8%AE%D9%85%D8%B3-%D8%B7%D8%B1%D9%82-%D8%AC%D8%A8%D9%84%D9%8A%D8%A9-%D9%81%D9%8A-%D9%84%D8%A8%D9%86%D8%A7%D9%86-%D9%88%D8%B7%D8%B1%D9%8A/",
+     "time": "2026-12-15T11:38:00.000Z",
+     "pub": "beiruttime-lb.com",
      "trusted": false,
-     "official": false
-    },
-    {
-     "title": "لبنان.. مناصرو حزب الله يقطعون الطرق ويحتجون في بيروت",
-     "source": "شبكة دال",
-     "url": "https://news.google.com/rss/articles/CBMivwJBVV95cUxPU1hRdzNZNWJCVDEyMWVNakxMQm5uMWpOTWJqNUpQV2hPN1pReUdxSVpnQU40T1dKdWxPeHkxdWhBWjcwdC1zSGUtUTVLRTdrd0czdHo4YVFoN21Idkw5X1FubnhHQ1Z0dUVVdmVuOHc4Q1FTRjN2NXljSDZwb296MXlvdjhHN0xNZU0zZFNHVXZtRFVvTU94SmtPblhDa3JoX000ZW5iLXhfTHV1Y05mT0dBaF9YSlp2bWZ3aVA5YjZSdE0zclFhREVGSzhaQWpUeHdrN0ZFaFFoNEk4SU9ncDIteHFHV3pVRjc0TWkwWjZncFJZYUtKTmhyNkUzLWxkdndlc0U1dUFfd0RiWlhpM0hXSEgzeUN0aHFHYm1raUt4NEhwdmZVYVB1U0VYR1pCQmJqbWpWQmpuOGFkUEJJ?oc=5",
-     "time": "2026-12-15T23:10:20.000Z",
-     "pub": "d-dall.com",
-     "trusted": false,
-     "official": false
-    },
-    {
-     "title": "Roadblocks in Beirut; Hezbollah calls major rally in Beirut Sunday, where Qassem expected to deliver speech",
-     "source": "L'Orient Today",
-     "url": "https://news.google.com/rss/articles/CBMiqwJBVV95cUxNUjRSOGdFYThwWU9sUWRZODI2bE5xdUEyaHRMNmNCRXR0d3ltdXdzcmx2RERUUU5pX0kwaDU1azNwWWRYTTdoYktILXkxNGlkdW1IR1hNWkIxRW1DZzIxdUIxbDVrakZwYzd6cUZYekg3c0Ftdk5XWEtwME5zYkxIUlBzRzRiLS0wdnlQc1RDbmZRWGxXem5ZemQ3bDNCdDVVYndIZF9SRXNGSzhBOVVOTGRGblptTndFMWxPNzNkcDhxdjQyWXRHRmRtSExOWjNFR3BXNFNwM3FrOTlzNzE3OWd4WlF5d2pqYmtnSjIzeFppelR1SEdEXzFOY29hakYycGlGS3lMYklDb1M5Q1pWVUVsLXhfbnpTVEVrT191WF9ic3dBTlRtSXJhOA?oc=5",
-     "time": "2026-12-15T18:30:46.000Z",
-     "pub": "today.lorientlejour.com",
-     "trusted": true,
-     "official": false
-    },
-    {
-     "title": "احتجاجات ليلية في اليوم الـ15 لتحركات \"الحزب\".. قطع طرق وزحمة سير في بيروت (فيديو)",
-     "source": "Lebanon 24",
-     "url": "https://news.google.com/rss/articles/CBMirgRBVV95cUxQbkJDcm5SMDRLbnpGdFdnTWNxdFhtVGFXVG4tLU1NMW81WnZNcmtndnJaamRxem52bFY5S3VESVVka3dGWmV5UzJLTTNzXzNXdFIyWHJ5TndXcWFCaHJnUzFjQkZNMXBhaW1xRjFlN0l2Y2JOeTJfTmdLQ0FlUmEwaDJxcWs5czNFdUNkaE5wbVhCTmNzRDhQZEtDYjFTbFlWcm5jUWxUNDJGRWZENWEwYS05NzN6TFpvVFM5ZkhpbGdpY1RBRjdPTVdOZ3ZHVGgwdVBjUjZhTDhrUmpDekpVSmtlbVJCV0YxcGREeDNGMkMzNE1aN3VPaF9LOVdLUHlJaWpHWEZTM1RYTk5DTjlvSkN6VUowMHZaU3Z1cXhVLVBDeEFiRmZ3ZEdZaXBZWnJCZzU4b0p3R3I5YnpscGFpUGJkVTVZa0FSdUhMZXIzWTRWVkpOUDl0Z0sxODZnaUNJU21DM002YVdvQl9DYnV1RDN2cmIzMzUyNGdydVA0QTZPRW1xWEFDVVBRdl90X3Y1ZHFhcEZLMGctS1VpN20xMkxfYzRtUTZ3ZkU3dUZLNGZhYzdpTTJyc2thMEhWUFlrWU1ISURXN1lBTlZJRFgyYkRuRGVFLVhnY1BhME83aUw2NHQzZWtCN2drbjdqdkxKRDAzb28tU1YwbGFQdmh6TkE5LWdTampVSVI2TVpIZjdZSUt5dmZpRGR6UXVER3JDUmFKLVEtUXczeVlIVnc?oc=5",
-     "time": "2026-12-15T17:41:10.000Z",
-     "pub": "lebanon24.com",
-     "trusted": true,
-     "official": false
-    },
-    {
-     "title": "Roads blocked in Beirut protest as government refers Hezbollah explosives case to court",
-     "source": "Al-Monitor",
-     "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQalZadHY5SWhqaEFvXzR3UmtIMDQ2M2xTczZuLWlaWmZTaXlPeUxvc2hwMzhvRGZvc0UtZldnYmo0bGRleDBUWDZ6ekFRUjdWdlpsWXVwMjRnYWlzMTBOenV4c2VuVE1McTk4VWFGQ1ByanJIdEhoaXhvcmF2UllYQ3lQQjlicW04azJUc1ZXLXpGaFVqdzVsNy12YjZDZVRHNWx5Z2J2eUl1ZE9BYTlNLXpn?oc=5",
-     "time": "2026-12-15T17:26:02.000Z",
-     "pub": "al-monitor.com",
-     "trusted": false,
-     "official": false
-    },
-    {
-     "title": "أنصار \"حزب الله\" يقطعون المزيد من طرق بيروت قبل تحرك احتجاجي أمام قصر العدل",
-     "source": "الشرق",
-     "url": "https://news.google.com/rss/articles/CBMitwNBVV95cUxPVUNNQ1g1SG5tS0JzbHh5bGdac1F4UGxsbmdUUWZrRGJ1VTQzTC1XaFhZS2lxVF92b2Nmc0NTNzk3ejFYSWtmQjhtbXVfbFU2b2tWZFZEUEs4d0FiUmpSUEF3RzEzYWswYjZXcF8xT3RtOHFSYjNGbHlZNzZzOUZlU3JOYTBsemRpaDhCTlpoNmVSSEFKYUFtRnZWYmhGaXkyalN5LWNHejl5V3ZENk5STjYwenpoWGlYMnhnOUt0MGVaajNLMlVhTzJLTXBaSmthb2pKbVlkalVzU0RuQjJrSlpfT2JzbDBBU1VpaTZ5d1pjUFc3MnY1ZEZESTUtZnppUndGUzllN1dmU3kyaERycWRhMmRaTmZ1ZlJFYUxNWk0tUlo5NklWNUVEQUVPemZhOVd1M25KalFLMFNPU25QYzBtNEZSczB6enY3VjlXLXRKZmc1ZkxQc1haZUVrSVJCOG9DUDNoZmY1dW14aS0xa3hQQkJLdTh6Umo3SHp5QWZobnJoYWh1U2RzY3lxU0tZX29DZTZGZzN2Z0Z1eGxXRGpYZEhyd1Vid3JFNzJqQlVkamF1d3Q0?oc=5",
-     "time": "2026-12-15T12:33:41.000Z",
-     "pub": "asharq.com",
-     "trusted": false,
-     "official": false
-    },
-    {
-     "title": "La fermeture de la route de Costa Brava étouffe Beyrouth sous les déchets",
-     "source": "Daily Beirut",
-     "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxOb2FuT3ZwcS02eUw5UEE4LU9lN01uNi1rZ0VINEhUTDhEN0llS3kwajFiQy0xdjBHMHlXejBYWE9RNzZjaTZyQXd1anFVdTlGbHN1TEh2M1F0UzFGR2NiWmVJTnc5YzMzbTNtbnc5QXUwMlR0NktwUWhtRWdUcDRrbjMwdnFfZTdyUm9fN1QxMV9NWE0?oc=5",
-     "time": "2026-12-15T11:28:25.000Z",
-     "pub": "dailybeirut.com",
-     "trusted": false,
-     "official": false
-    },
-    {
-     "title": "النفايات تتكدّس في بيروت بعد إقفال طريق الكوستابرافا.. والبلدية تناشد",
-     "source": "Lebanonfiles",
-     "url": "https://news.google.com/rss/articles/CBMiugNBVV95cUxQV2pOemFoc0hwaHBHTVFSNjVzOVUxWXFJZk1hMURLNUJXWlhaUEN2LU5ZSWNyWngwdllpUkhVMzhWZW12TWM4RUpqUDN0YXQtMXE4dFBwZmQ1VHVtOXhEVUtfVW00akRCTklydjlwelJudFRjaXNTbXlCY3lWUEpVb01rNHN6ZFNzc3l5SmxrWGhrQlpZZUxDZEROcWh5NU1sZDczZG82SzNGSmZRMTBfT255ald0bTBidGpQWGktZ2huZDdTYUtudEVvaEh5YVZSV1lyTmg3NW1ZeXJad0dPU2M3QkFmRWNvYzhhR29jM0NhV1U5a0gwczBiS3VVQ0VnVEMzVVZ3aEp1X0VnWmxuLWRLMlh0UGNvTk12eGUzaDhrZFdvNGVlMXlfemxGZVhKdGh6NmhDQzYyU01lV25qZGJvVUhKdFZLenEzLTF0T0xtM1pPbFp5X29yUkpNd2M4bXVaNnNJUnkyeWVmV3J3Vnd6c1hLc2JHZmJYb0hXcmVyVEZLTjM3eHd3TThGeE9uUklCWVA3dThjWW56bVE0a051YzdJZkFsVExWZFotZmxKVlM1UmJsRnd3?oc=5",
-     "time": "2026-12-15T10:29:00.000Z",
-     "pub": "lebanonfiles.com",
-     "trusted": true,
      "official": false
     }
    ],
@@ -211,99 +123,7 @@
    "nature": "weather",
    "dir": null,
    "both": false,
-   "sources": 8,
-   "official": false,
-   "confirmedBy": "sources",
-   "expires": "2026-12-17T08:16:27.000Z"
-  },
-  {
-   "id": "ouzai",
-   "name": {
-    "en": "Ouzai",
-    "ar": "الأوزاعي",
-    "fr": "Ouzaï"
-   },
-   "lat": 33.844,
-   "lng": 35.483,
-   "approx": false,
-   "region": "beirut",
-   "firstSeen": "2026-12-15T11:39:24.000Z",
-   "reports": [
-    {
-     "title": "التحكم المروري في لبنان: 4 قتلى وطرقات مقطوعة وازدحام واسع",
-     "source": "Beirut News Center",
-     "url": "https://beirutnewscenter.com/local-news/94726/%D8%A7%D9%84%D8%AA%D8%AD%D9%83%D9%85-%D8%A7%D9%84%D9%85%D8%B1%D9%88%D8%B1%D9%8A-%D9%84%D8%A8%D9%86%D8%A7%D9%86-4-%D9%82%D8%AA%D9%84%D9%89-%D9%88%D8%B7%D8%B1%D9%82%D8%A7%D8%AA-%D9%85%D9%82%D8%B7%D9%88%D8%B9%D8%A9",
-     "time": "2026-12-16T08:16:27.000Z",
-     "pub": "beirutnewscenter.com",
-     "trusted": false,
-     "official": false
-    },
-    {
-     "title": "التحكم المروري: قطع السير جزئيا في محلة المدورة من الاوزاعي باتجاه خلدة",
-     "source": "VDL NEWS",
-     "url": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE5fZzZZOUxBWDhqR2FoRlFiRS1xZTFWbGRodVpZWlpVLTM3LXJEdXgzeFRJdmwyRXhfaVJfbm1QOUhDbUxOMDNTaEJnOA?oc=5",
-     "time": "2026-12-15T12:09:53.000Z",
-     "pub": "vdlnews.com",
-     "trusted": false,
-     "official": false
-    },
-    {
-     "title": "\"التحكم المروري\": قطع السير جزئيًا في المدورة من الأوزاعي باتجاه خلدة",
-     "source": "Lebanon ON",
-     "url": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE1zMVVDX0pKdmtvcExtbWJsOVByLUNpU0tka2ZjNExvU2FnX2U3bVR1U1RJRHBMU3FhbHJMM2JCY3ZOclJEajFjTFNza2FEZw?oc=5",
-     "time": "2026-12-15T11:52:19.000Z",
-     "pub": "lebanonon.com",
-     "trusted": false,
-     "official": false
-    },
-    {
-     "title": "التحكم المروري: قطع السير جزئيًا محلة المدورة من الأوزاعي باتجاه خلدة",
-     "source": "Elnashra",
-     "url": "https://news.google.com/rss/articles/CBMitwNBVV95cUxQV25YSDh4Yy1BazNzQkhuNDM4azJ5eFVhLUxoUUcxMndoN3hXUmhWT3A4VU9hZVhNSFh6X2JEOC1fWUdpbGg3UGJZejNMbHdicVRWX1FQb0VQOExzQ1E5OC1TZU9HNVk0Q09Lb1l3c2VRMV9LMXhISGx3aWtOWWpsUFZoMFc1b204ZEp6UGtTSjkwUmlvRU91cC14aTdNR3hMa3kzZks5R0puWTVFWUxpWF9Jc1dOU3BDVGZsemxPVUo1VzJRV0pFM1pIMUNKTWtGRkVfRExNZmFCaUIyTVZkbEpjbm1oWkMyTGROVFk1blcwQlhVaFNaNVkyTnVKTjAyY0FBczY1NV9TYk9wUUd2TUxQTEQ3T0tKWFBOay1fM1ZHV0lsUXlMel9xQW9oMWpBTEd6em92Vms2SkxMQjlHc3ZZMlZiNVV0aXc3SHp5VHFWYzlIT3B2ZGJCYXpXVDIxMDVWLUg4M2NOUzhDeDNEeXZ2eFQwdUdSTklEUjBNODNXb20wb2VNaWtaRWwzUi12dlFPU09TbEpFMk5kYzZTTlp0YWZGWWV6ZjZMRF94aGdzQkxXS3ZJ?oc=5",
-     "time": "2026-12-15T11:45:27.000Z",
-     "pub": "elnashra.com",
-     "trusted": true,
-     "official": true
-    },
-    {
-     "title": "\"التحكم المروري\": قطع السير جزئيًا في المدورة من الأوزاعي باتجاه خلدة",
-     "source": "Lebanon Debate",
-     "url": "https://news.google.com/rss/articles/CBMingRBVV95cUxOZm1tekRxRHg4NDUyYmN5Sy02MklRTWNDWEJ1MEVSWXR4MGhfQzY2ZDlUNEZlalNpcm0tRVNHR2Z4VjA1ZnBSbzFFcVJoT0tmSXBCaXVHSC0tcTNReTgzUzJtMUl3Mk9ldDdhdlZ6MldHbEFhMk02czBpWXZLV05tQnZvb2hSa1pTWW9MM1dqbzFNZW1vVUhNLTlYUkZsRDlNX3F4ampuTi1OQ3JNM0wzTFdhdDhuMldDMV91VVpYbUYwT3A4S0FaeWhrNGpiNTh1MG1kQTEyenBSVHZRLUpJX3g3bWVFN2NDZkM0OUpvaUhXSzZlVDJUUkl5WHl3V1B1dnJ6dlM4SnBlM1lIbFRzTnhZV1hzZTZERVBETE5RUFVKVGxkSUhybWgtNW9LWVVqWHdDRDVWaVJRMG9xVjFKMDdNNTJPVGdsZ3BMNXBpVXlFeDNPeXlYelBLUnc4am9FdWY1c2l4UER6aV8zLTk1SF90YWZrM0x2WUpLSTVwT184ZVFaVVNoQVdlY1FXRDloQmMwdmpzWjZUTlo5R3prcjR4X0xnZi0zYzlFeU9hVlVxR1JySkNzMVJTSnB5bmt4amVsa1lZRW9UN2l3MDVKUHJEYk1PMTZXS1VubjhBRGpjMmVnRk10N0dRMVVqYjllN2htSUQtUm9NZVp4aWxBMXhLNURIeTNjRnRKSDhKZ0Q2aEdIdnk0V0oxeGdPdw?oc=5",
-     "time": "2026-12-15T11:42:00.000Z",
-     "pub": "lebanondebate.com",
-     "trusted": true,
-     "official": true
-    },
-    {
-     "title": "التحكم المروري: قطع السير جزئيا محلة المدورة من الأوزاعي باتجاه خلدة...",
-     "source": "LBCI Lebanon",
-     "url": "https://news.google.com/rss/articles/CBMitgRBVV95cUxOTWdvTzc0M1FWWVl1aWdiVUtZZ3B5amNMeW5nMURKM0gxa0RjWmRCeTVYWHh0RTdKZ1ZTVnBfS2pKcWRLS1c2OG9aMnJhZ2tOa3ppSDRXY3gxT3gzb05seGszdlBpdVVjQTRfOV90Q1NkRExVakd0V3RCSXdDM3F3MTJNdHZiRUJvZUtYZUppSGx0ZTVFXzl0dHZUWUJrV01IRVZqQnQ2RVJsSWZldmN4UTFRYjRWcjlfTFFYOXRkd1ZzaUNodUNlWVAzalNpRkQ1a2hDRV9jY0x6Yi1oUjhlTFVCbjJaQ09nSEZNRnZXRmxtRFd1UGJhcDdiZDNya2F4aW1jbEVIS0M3VE84R0wxUUZwZTAyaUJ6aFNQM190Wkhfand1TUZ1WDJpelJuV25sYlF4SHBXeEhjcmIyUHEyTnc0NWxDYl9ZWVIzRUdpN1ZJMGJ4RHZZRW1BM0t2RmEzaENPVUFKZV9WMnF6S3FzMnFTWWV3cmZnTVdaUVVtUmxMaE1RbnhpLWRxbldBa0pFU0p3R2FNLVhHWm0wOXBoQ3hOeGU4MFNJRHc0RDhfcVhQV05RZmY0NDFmNU93VUFmdFFZaXctSzRWZFVuY1J1S3czWE1TRjhveVNDMTcyWGZ2OUxEeWtRLWxqMGV2T3RYamtWS1J1cVhZUEhFSnNDc294ZDBTZlJGSmtsNGtlaERQaTJwM0VQajh5WDRzSWpObjg0UHlQaXUzbjZ1SjNETzl2aS01dw?oc=5",
-     "time": "2026-12-15T11:39:33.000Z",
-     "pub": "lbcgroup.tv",
-     "trusted": true,
-     "official": true
-    },
-    {
-     "title": "التحكم المروري: قطع السير جزئيا محلة المدورة من الاوزاعي باتجاه خلدة",
-     "source": "Lebanon 24",
-     "url": "https://news.google.com/rss/articles/CBMiuARBVV95cUxNazNkNzFxWU11Yl9BdjJqcExrV1RnUFB3SU81dGVwZkJfRFVBWC1ER3RxcEZPZmZfalFCeENPRGlERG0zdlNPQVlPNVRKZENiZm5TTFNaWEw3N1Y0WXhJWnRkRDhHYVcxZmc2WjRkb0dHUXY0VjdxWGhpa3J4NkJHQWRtMzJpeFc4OGNLZzViY1lleG5BVGtvR0JCMHg5eGFNQ0VIMExFWnlod29GTzRhMTB1TXB3YTlJM3B6bUdTTzVWSVpnOE9FMEE1S1p3QUUyaGVyWWFiQl9SSUZXTVhTOVd1ckk4NlprOHdoSDFoUjl1UVlMUDdFWndTSEo4ZFA0bWlvX2FNVVMwWldQVEJab0o3QVZTR2I0aktlZDEzbzRUQ0ZPN2k5VE53Nm9ycG82VHJsVmp4aWZYcTJmYXpkdXpnQVpieGYxM3NnSDRkbzQxc1A3eHczNkw0OU1kazE1OUVkYzMtREt4dy01Y2RvMlBpdGJHRXp4bGNFSHVmbnQ4d0NLQ19OeWY4MEN4X0Q1YUZBcUJ2bXJHSEw5WlV3TGtPdWRTSjlBUGFBQUhJVkdIb1hTVHpmMFpRWFQ2N21VTGIyUkU4MFl6RE52ZXVrUzJYbkZLbC1KZnJQTUkxalk5eEpHQ2JXOUhaNmJ6RGM5Yjd0VXk3cTU1Q1VjbVBTN3FNOGdpeG4xU2NuaWtJYzVuazJVSUVqeHlPaS05TkhicG9pblBaUEFFbEk1N2pPckNpUWVtX0Qz?oc=5",
-     "time": "2026-12-15T11:39:24.000Z",
-     "pub": "lebanon24.com",
-     "trusted": true,
-     "official": true
-    }
-   ],
-   "verified": true,
-   "lastSeen": "2026-12-16T08:16:27.000Z",
-   "status": "partial",
-   "nature": "weather",
-   "dir": {
-    "en": "Khaldeh",
-    "ar": "خلدة",
-    "fr": "Khaldé"
-   },
-   "both": false,
-   "sources": 7,
+   "sources": 3,
    "official": true,
    "confirmedBy": "official",
    "expires": "2026-12-17T08:16:27.000Z"
@@ -361,13 +181,13 @@
    "lat": 34.0575,
    "lng": 35.9525,
    "approx": true,
-   "region": "bekaa",
+   "region": "jbeil",
    "firstSeen": "2026-12-15T11:38:00.000Z",
    "reports": [
     {
      "title": "العبور متعذّر بسبب الثلوج... إليكم الطرقات المقطوعة",
      "source": "ليبانون ديبايت",
-     "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2259351a1f44dfb5fbe82c83a30f36&url=https%3a%2f%2fwww.lebanondebate.com%2farticle%2f912475-%25D8%25A7%25D9%2584%25D8%25B9%25D8%25A8%25D9%2588%25D8%25B1-%25D9%2585%25D8%25AA%25D8%25B9%25D8%25B0%25D8%25B1-%25D8%25A8%25D8%25B3%25D8%25A8%25D8%25A8-%25D8%25A7%25D9%2584%25D8%25AB%25D9%2584%25D9%2588%25D8%25AC-%25D8%25A5%25D9%2584%25D9%258A%25D9%2583%25D9%2585-%25D8%25A7%25D9%2584%25D8%25B7%25D8%25B1%25D9%2582%25D8%25A7%25D8%25AA-%25D8%25A7%25D9%2584%25D9%2585%25D9%2582%25D8%25B7%25D9%2588%25D8%25B9%25D8%25A9&c=12742006583168131204&mkt=en-us",
+     "url": "https://www.lebanondebate.com/article/912475-%D8%A7%D9%84%D8%B9%D8%A8%D9%88%D8%B1-%D9%85%D8%AA%D8%B9%D8%B0%D8%B1-%D8%A8%D8%B3%D8%A8%D8%A8-%D8%A7%D9%84%D8%AB%D9%84%D9%88%D8%AC-%D8%A5%D9%84%D9%8A%D9%83%D9%85-%D8%A7%D9%84%D8%B7%D8%B1%D9%82%D8%A7%D8%AA-%D8%A7%D9%84%D9%85%D9%82%D8%B7%D9%88%D8%B9%D8%A9",
      "time": "2026-12-15T21:47:00.000Z",
      "pub": "lebanondebate.com",
      "trusted": true,
@@ -376,7 +196,93 @@
     {
      "title": "الثلوج تقطع خمس طرق جبلية في لبنان وطريق القبيّات–الهرمل سالكة بشروط",
      "source": "بتوقيت بيروت",
-     "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b22593559994862a7d5ca705f030e34&url=https%3a%2f%2fbeiruttime-lb.com%2f%25D8%25A7%25D9%2584%25D8%25AB%25D9%2584%25D9%2588%25D8%25AC-%25D8%25AA%25D9%2582%25D8%25B7%25D8%25B9-%25D8%25AE%25D9%2585%25D8%25B3-%25D8%25B7%25D8%25B1%25D9%2582-%25D8%25AC%25D8%25A8%25D9%2584%25D9%258A%25D8%25A9-%25D9%2581%25D9%258A-%25D9%2584%25D8%25A8%25D9%2586%25D8%25A7%25D9%2586-%25D9%2588%25D8%25B7%25D8%25B1%25D9%258A%2f&c=16583338197007122170&mkt=en-us",
+     "url": "https://beiruttime-lb.com/%D8%A7%D9%84%D8%AB%D9%84%D9%88%D8%AC-%D8%AA%D9%82%D8%B7%D8%B9-%D8%AE%D9%85%D8%B3-%D8%B7%D8%B1%D9%82-%D8%AC%D8%A8%D9%84%D9%8A%D8%A9-%D9%81%D9%8A-%D9%84%D8%A8%D9%86%D8%A7%D9%86-%D9%88%D8%B7%D8%B1%D9%8A/",
+     "time": "2026-12-15T11:38:00.000Z",
+     "pub": "beiruttime-lb.com",
+     "trusted": false,
+     "official": false
+    }
+   ],
+   "verified": true,
+   "lastSeen": "2026-12-15T21:47:00.000Z",
+   "status": "closed",
+   "nature": "weather",
+   "dir": null,
+   "both": false,
+   "sources": 2,
+   "official": true,
+   "confirmedBy": "official",
+   "expires": "2026-12-16T21:47:00.000Z"
+  },
+  {
+   "id": "hadath-baalbek~kfardebian",
+   "name": {
+    "en": "Kfardebian – Hadath Baalbek road",
+    "ar": "طريق كفرذبيان – حدث بعلبك",
+    "fr": "Route Kfardebian – Hadath Baalbeck"
+   },
+   "lat": 34.0125,
+   "lng": 35.895,
+   "approx": true,
+   "region": "keserwan",
+   "firstSeen": "2026-12-15T11:38:00.000Z",
+   "reports": [
+    {
+     "title": "العبور متعذّر بسبب الثلوج... إليكم الطرقات المقطوعة",
+     "source": "ليبانون ديبايت",
+     "url": "https://www.lebanondebate.com/article/912475-%D8%A7%D9%84%D8%B9%D8%A8%D9%88%D8%B1-%D9%85%D8%AA%D8%B9%D8%B0%D8%B1-%D8%A8%D8%B3%D8%A8%D8%A8-%D8%A7%D9%84%D8%AB%D9%84%D9%88%D8%AC-%D8%A5%D9%84%D9%8A%D9%83%D9%85-%D8%A7%D9%84%D8%B7%D8%B1%D9%82%D8%A7%D8%AA-%D8%A7%D9%84%D9%85%D9%82%D8%B7%D9%88%D8%B9%D8%A9",
+     "time": "2026-12-15T21:47:00.000Z",
+     "pub": "lebanondebate.com",
+     "trusted": true,
+     "official": true
+    },
+    {
+     "title": "الثلوج تقطع خمس طرق جبلية في لبنان وطريق القبيّات–الهرمل سالكة بشروط",
+     "source": "بتوقيت بيروت",
+     "url": "https://beiruttime-lb.com/%D8%A7%D9%84%D8%AB%D9%84%D9%88%D8%AC-%D8%AA%D9%82%D8%B7%D8%B9-%D8%AE%D9%85%D8%B3-%D8%B7%D8%B1%D9%82-%D8%AC%D8%A8%D9%84%D9%8A%D8%A9-%D9%81%D9%8A-%D9%84%D8%A8%D9%86%D8%A7%D9%86-%D9%88%D8%B7%D8%B1%D9%8A/",
+     "time": "2026-12-15T11:38:00.000Z",
+     "pub": "beiruttime-lb.com",
+     "trusted": false,
+     "official": false
+    }
+   ],
+   "verified": true,
+   "lastSeen": "2026-12-15T21:47:00.000Z",
+   "status": "closed",
+   "nature": "weather",
+   "dir": null,
+   "both": false,
+   "sources": 2,
+   "official": true,
+   "confirmedBy": "official",
+   "expires": "2026-12-16T21:47:00.000Z"
+  },
+  {
+   "id": "hermel~sir-dinniyeh",
+   "name": {
+    "en": "Hermel – Sir el Dinniyeh road",
+    "ar": "طريق الهرمل – سير الضنية",
+    "fr": "Route Hermel – Sir ed-Denniyé"
+   },
+   "lat": 34.3891,
+   "lng": 36.2088,
+   "approx": true,
+   "region": "bekaa",
+   "firstSeen": "2026-12-15T11:38:00.000Z",
+   "reports": [
+    {
+     "title": "العبور متعذّر بسبب الثلوج... إليكم الطرقات المقطوعة",
+     "source": "ليبانون ديبايت",
+     "url": "https://www.lebanondebate.com/article/912475-%D8%A7%D9%84%D8%B9%D8%A8%D9%88%D8%B1-%D9%85%D8%AA%D8%B9%D8%B0%D8%B1-%D8%A8%D8%B3%D8%A8%D8%A8-%D8%A7%D9%84%D8%AB%D9%84%D9%88%D8%AC-%D8%A5%D9%84%D9%8A%D9%83%D9%85-%D8%A7%D9%84%D8%B7%D8%B1%D9%82%D8%A7%D8%AA-%D8%A7%D9%84%D9%85%D9%82%D8%B7%D9%88%D8%B9%D8%A9",
+     "time": "2026-12-15T21:47:00.000Z",
+     "pub": "lebanondebate.com",
+     "trusted": true,
+     "official": true
+    },
+    {
+     "title": "الثلوج تقطع خمس طرق جبلية في لبنان وطريق القبيّات–الهرمل سالكة بشروط",
+     "source": "بتوقيت بيروت",
+     "url": "https://beiruttime-lb.com/%D8%A7%D9%84%D8%AB%D9%84%D9%88%D8%AC-%D8%AA%D9%82%D8%B7%D8%B9-%D8%AE%D9%85%D8%B3-%D8%B7%D8%B1%D9%82-%D8%AC%D8%A8%D9%84%D9%8A%D8%A9-%D9%81%D9%8A-%D9%84%D8%A8%D9%86%D8%A7%D9%86-%D9%88%D8%B7%D8%B1%D9%8A/",
      "time": "2026-12-15T11:38:00.000Z",
      "pub": "beiruttime-lb.com",
      "trusted": false,
@@ -395,145 +301,28 @@
    "expires": "2026-12-16T21:47:00.000Z"
   }
  ],
- "pending": [
-  {
-   "id": "mnaitra",
-   "name": {
-    "en": "Mnaitra",
-    "ar": "المنيطرة",
-    "fr": "Mnaitra"
-   },
-   "lat": 34.085,
-   "lng": 35.885,
-   "approx": true,
-   "region": "jbeil",
-   "firstSeen": "2026-12-16T08:16:27.000Z",
-   "reports": [
-    {
-     "title": "التحكم المروري في لبنان: 4 قتلى وطرقات مقطوعة وازدحام واسع",
-     "source": "Beirut News Center",
-     "url": "https://beirutnewscenter.com/local-news/94726/%D8%A7%D9%84%D8%AA%D8%AD%D9%83%D9%85-%D8%A7%D9%84%D9%85%D8%B1%D9%88%D8%B1%D9%8A-%D9%84%D8%A8%D9%86%D8%A7%D9%86-4-%D9%82%D8%AA%D9%84%D9%89-%D9%88%D8%B7%D8%B1%D9%82%D8%A7%D8%AA-%D9%85%D9%82%D8%B7%D9%88%D8%B9%D8%A9",
-     "time": "2026-12-16T08:16:27.000Z",
-     "pub": "beirutnewscenter.com",
-     "trusted": false,
-     "official": false
-    }
-   ],
-   "verified": false,
-   "lastSeen": "2026-12-16T08:16:27.000Z",
-   "status": "closed",
-   "nature": "weather",
-   "dir": null,
-   "both": false,
-   "sources": 1,
-   "official": false,
-   "expires": "2026-12-16T11:16:27.000Z"
-  },
-  {
-   "id": "hadath-baalbek",
-   "name": {
-    "en": "Hadath Baalbek",
-    "ar": "حدث بعلبك",
-    "fr": "Hadath Baalbeck"
-   },
-   "lat": 34.03,
-   "lng": 36.02,
-   "approx": true,
-   "region": "bekaa",
-   "firstSeen": "2026-12-16T08:16:27.000Z",
-   "reports": [
-    {
-     "title": "التحكم المروري في لبنان: 4 قتلى وطرقات مقطوعة وازدحام واسع",
-     "source": "Beirut News Center",
-     "url": "https://beirutnewscenter.com/local-news/94726/%D8%A7%D9%84%D8%AA%D8%AD%D9%83%D9%85-%D8%A7%D9%84%D9%85%D8%B1%D9%88%D8%B1%D9%8A-%D9%84%D8%A8%D9%86%D8%A7%D9%86-4-%D9%82%D8%AA%D9%84%D9%89-%D9%88%D8%B7%D8%B1%D9%82%D8%A7%D8%AA-%D9%85%D9%82%D8%B7%D9%88%D8%B9%D8%A9",
-     "time": "2026-12-16T08:16:27.000Z",
-     "pub": "beirutnewscenter.com",
-     "trusted": false,
-     "official": false
-    }
-   ],
-   "verified": false,
-   "lastSeen": "2026-12-16T08:16:27.000Z",
-   "status": "closed",
-   "nature": "weather",
-   "dir": null,
-   "both": false,
-   "sources": 1,
-   "official": false,
-   "expires": "2026-12-16T11:16:27.000Z"
-  },
-  {
-   "id": "sir-dinniyeh",
-   "name": {
-    "en": "Sir el Dinniyeh",
-    "ar": "سير الضنية",
-    "fr": "Sir ed-Denniyé"
-   },
-   "lat": 34.384,
-   "lng": 36.033,
-   "approx": true,
-   "region": "north",
-   "firstSeen": "2026-12-16T08:16:27.000Z",
-   "reports": [
-    {
-     "title": "التحكم المروري في لبنان: 4 قتلى وطرقات مقطوعة وازدحام واسع",
-     "source": "Beirut News Center",
-     "url": "https://beirutnewscenter.com/local-news/94726/%D8%A7%D9%84%D8%AA%D8%AD%D9%83%D9%85-%D8%A7%D9%84%D9%85%D8%B1%D9%88%D8%B1%D9%8A-%D9%84%D8%A8%D9%86%D8%A7%D9%86-4-%D9%82%D8%AA%D9%84%D9%89-%D9%88%D8%B7%D8%B1%D9%82%D8%A7%D8%AA-%D9%85%D9%82%D8%B7%D9%88%D8%B9%D8%A9",
-     "time": "2026-12-16T08:16:27.000Z",
-     "pub": "beirutnewscenter.com",
-     "trusted": false,
-     "official": false
-    }
-   ],
-   "verified": false,
-   "lastSeen": "2026-12-16T08:16:27.000Z",
-   "status": "closed",
-   "nature": "weather",
-   "dir": null,
-   "both": false,
-   "sources": 1,
-   "official": false,
-   "expires": "2026-12-16T11:16:27.000Z"
-  },
-  {
-   "id": "kefraya~maasser-chouf",
-   "name": {
-    "en": "Maasser el Chouf – Kefraya road",
-    "ar": "طريق معاصر الشوف – كفريا",
-    "fr": "Route Maasser ech-Chouf – Kefraya"
-   },
-   "lat": 33.663,
-   "lng": 35.7025,
-   "approx": true,
-   "region": "chouf",
-   "firstSeen": "2026-12-16T08:16:27.000Z",
-   "reports": [
-    {
-     "title": "التحكم المروري في لبنان: 4 قتلى وطرقات مقطوعة وازدحام واسع",
-     "source": "Beirut News Center",
-     "url": "https://beirutnewscenter.com/local-news/94726/%D8%A7%D9%84%D8%AA%D8%AD%D9%83%D9%85-%D8%A7%D9%84%D9%85%D8%B1%D9%88%D8%B1%D9%8A-%D9%84%D8%A8%D9%86%D8%A7%D9%86-4-%D9%82%D8%AA%D9%84%D9%89-%D9%88%D8%B7%D8%B1%D9%82%D8%A7%D8%AA-%D9%85%D9%82%D8%B7%D9%88%D8%B9%D8%A9",
-     "time": "2026-12-16T08:16:27.000Z",
-     "pub": "beirutnewscenter.com",
-     "trusted": false,
-     "official": false
-    }
-   ],
-   "verified": false,
-   "lastSeen": "2026-12-16T08:16:27.000Z",
-   "status": "closed",
-   "nature": "weather",
-   "dir": null,
-   "both": false,
-   "sources": 1,
-   "official": false,
-   "expires": "2026-12-16T11:16:27.000Z"
-  }
- ],
+ "pending": [],
  "cleared": [],
  "unlocated": [],
  "stats": {
-  "items": 332,
+  "items": 267,
   "perSource": [
+   [
+    "Bing News: التحكم المروري",
+    12
+   ],
+   [
+    "Bing News: قطع الطريق",
+    12
+   ],
+   [
+    "Bing News: الطرقات المقطوعة",
+    6
+   ],
+   [
+    "Bing News: Lebanon road blocked",
+    11
+   ],
    [
     "Beirut News Center",
     30
@@ -543,60 +332,36 @@
     5
    ],
    [
-    "Bing News: الطرقات المقطوعة",
-    6
-   ],
-   [
-    "Bing News: التحكم المروري",
-    12
-   ],
-   [
-    "Bing News: Lebanon road blocked",
-    11
-   ],
-   [
-    "Bing News: قطع الطريق",
-    12
+    "Google News: Liban route OR autoroute coupée OR bloqu",
+    9
    ],
    [
     "Google News: \"إعادة فتح\" طريق OR أوتوستراد لبنان when",
     17
    ],
    [
-    "Google News: طرقات مقطوعة الثلوج OR \"سالكة\" لبنان whe",
-    8
-   ],
-   [
-    "Google News: Liban route OR autoroute coupée OR bloqu",
-    9
-   ],
-   [
     "Google News: \"التحكم المروري\" when:1d",
-    32
+    31
    ],
    [
     "Libnanews",
-    4
+    3
    ],
    [
     "Google News: \"التحكم المروري\" OR \"قطع السير\" site:leb",
-    67
-   ],
-   [
-    "Google News: قطع الطريق OR \"قطع السير\" OR \"الطرق المق",
-    43
+    55
    ],
    [
     "Google News: Lebanon road OR highway blocked OR close",
     31
    ],
    [
-    "IMLebanon",
-    6
-   ],
-   [
     "Telegram @LebUpdate",
     20
+   ],
+   [
+    "IMLebanon",
+    6
    ],
    [
     "Telegram @LebanonOSINT",
@@ -605,15 +370,24 @@
   ],
   "failedWhy": [
    [
-    "LBCI",
-    "This operation was aborted"
+    "Google News: قطع الطريق OR \"قطع السير\" OR \"الطرق المق",
+    "HTTP 429"
+   ],
+   [
+    "Google News: طرقات مقطوعة الثلوج OR \"سالكة\" لبنان whe",
+    "HTTP 429"
    ]
   ],
-  "articlesRead": 1,
-  "articlesWanted": 2
+  "articlesRead": 5,
+  "articlesWanted": 10
  },
  "read": [
+  "dn1td0",
   "9qsqtm",
-  "1wxblam"
+  "ztqt2y",
+  "9bqgqd",
+  "1wxblam",
+  "so9kwb",
+  "116o00y"
  ]
 }
