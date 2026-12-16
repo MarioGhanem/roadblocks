@@ -1,5 +1,5 @@
 {
-  "_help": "Where the collector looks, and whom it trusts. A source that fails is skipped. 'when:1d' limits Google News to the last day.",
+  "_help": "Where the collector looks, and whom it trusts. A source that fails is skipped; roadblocks.json lists which worked. 'when:1d' limits Google News to the last day.",
   "verification": {
     "_help": "A blockage is put on the map only when a trusted publisher relays the Traffic Management Center, or when at least minSources different publishers report it and one of them is trusted. Otherwise it waits (pendingHours) in the 'awaiting confirmation' list.",
     "minSources": 2,
@@ -47,15 +47,35 @@
     "event": 8,
     "other": 6
   },
+  "articlesPerRun": 12,
+  "articleMaxAgeHours": 6,
   "googleNews": [
     {
-      "q": "قطع الطريق OR \"قطع السير\" OR \"الطرق المقطوعة\" لبنان when:1d",
+      "q": "قطع الطريق OR \"قطع السير\" OR \"الطرق المقطوعة\" OR \"الطرقات المقطوعة\" لبنان when:1d",
       "hl": "ar",
       "gl": "LB",
       "ceid": "LB:ar"
     },
     {
       "q": "\"التحكم المروري\" when:1d",
+      "hl": "ar",
+      "gl": "LB",
+      "ceid": "LB:ar"
+    },
+    {
+      "q": "\"التحكم المروري\" site:elnashra.com when:1d",
+      "hl": "ar",
+      "gl": "LB",
+      "ceid": "LB:ar"
+    },
+    {
+      "q": "\"التحكم المروري\" OR \"قطع السير\" site:lebanon24.com OR site:nna-leb.gov.lb OR site:lbcgroup.tv OR site:annahar.com OR site:imlebanon.org when:1d",
+      "hl": "ar",
+      "gl": "LB",
+      "ceid": "LB:ar"
+    },
+    {
+      "q": "طرقات مقطوعة الثلوج OR \"سالكة\" لبنان when:1d",
       "hl": "ar",
       "gl": "LB",
       "ceid": "LB:ar"
@@ -81,12 +101,40 @@
   ],
   "rss": [
     {
-      "name": "Bing News (AR)",
+      "name": "Bing News: التحكم المروري",
+      "url": "https://www.bing.com/news/search?q=%D8%A7%D9%84%D8%AA%D8%AD%D9%83%D9%85+%D8%A7%D9%84%D9%85%D8%B1%D9%88%D8%B1%D9%8A+%D9%84%D8%A8%D9%86%D8%A7%D9%86&format=rss&qft=interval%3d%227%22"
+    },
+    {
+      "name": "Bing News: الطرقات المقطوعة",
+      "url": "https://www.bing.com/news/search?q=%D8%A7%D9%84%D8%B7%D8%B1%D9%82%D8%A7%D8%AA+%D8%A7%D9%84%D9%85%D9%82%D8%B7%D9%88%D8%B9%D8%A9+%D9%84%D8%A8%D9%86%D8%A7%D9%86&format=rss&qft=interval%3d%227%22"
+    },
+    {
+      "name": "Bing News: قطع الطريق",
       "url": "https://www.bing.com/news/search?q=%D9%82%D8%B7%D8%B9+%D8%A7%D9%84%D8%B7%D8%B1%D9%8A%D9%82+%D9%84%D8%A8%D9%86%D8%A7%D9%86&format=rss&qft=interval%3d%227%22"
     },
     {
-      "name": "Bing News (EN)",
-      "url": "https://www.bing.com/news/search?q=Lebanon+road+blocked+protesters&format=rss&qft=interval%3d%227%22"
+      "name": "Bing News: Lebanon road blocked",
+      "url": "https://www.bing.com/news/search?q=Lebanon+road+blocked&format=rss&qft=interval%3d%227%22"
+    },
+    {
+      "name": "IMLebanon",
+      "url": "https://www.imlebanon.org/feed/",
+      "trusted": true
+    },
+    {
+      "name": "Beirut News Center",
+      "url": "https://beirutnewscenter.com/feed/"
+    },
+    {
+      "name": "Libnanews",
+      "url": "https://libnanews.com/feed/"
+    }
+  ],
+  "sitemaps": [
+    {
+      "name": "LBCI",
+      "url": "https://www.lbcgroup.tv/newssitemap.xml",
+      "trusted": true
     }
   ],
   "telegram": [
