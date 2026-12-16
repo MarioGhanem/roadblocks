@@ -15,13 +15,13 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Read the sources
-        run: node --version && node collector/collect.mjs
+        run: node --version && node collect.mjs
       - name: Publish new data
         run: |
-          if [ -n "$(git status --porcelain data/roadblocks.json)" ]; then
+          if [ -n "$(git status --porcelain roadblocks.json)" ]; then
             git config user.name "roadblocks-bot"
             git config user.email "roadblocks-bot@users.noreply.github.com"
-            git add data/roadblocks.json
+            git add roadblocks.json
             git commit -m "Roadblocks update $(date -u +'%Y-%m-%d %H:%M') UTC"
             git push
           else
