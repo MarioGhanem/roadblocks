@@ -8,10 +8,10 @@
 <meta name="theme-color" content="#18222D">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2318222D'/%3E%3Cpath d='M5 12h22v8H5z' fill='%23fff'/%3E%3Cpath d='M9 12l-4 8h4l4-8zm8 0l-4 8h4l4-8zm8 0l-4 8h4l2-4v-4z' fill='%23D63C2B'/%3E%3C/svg%3E">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<link rel="stylesheet" href="vendor/leaflet/leaflet.css">
+<link rel="stylesheet" href="leaflet.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=IBM+Plex+Sans+Condensed:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
@@ -262,12 +262,12 @@ html[dir=rtl] .field{padding:0 12px 0 6px}
 <datalist id="placelist"></datalist>
 <noscript><p style="position:fixed;inset:80px 16px auto;background:#fff;padding:16px;border-radius:12px;z-index:99">This map needs JavaScript.</p></noscript>
 
-<script src="vendor/leaflet/leaflet.js"></script>
+<script src="leaflet.js"></script>
 <script src="config.js"></script>
 <script>
 'use strict';
 /* ───────────── settings ───────────── */
-const CFG = Object.assign({ googleMapsKey: '', dataUrl: 'data/roadblocks.json', refreshSeconds: 60,
+const CFG = Object.assign({ googleMapsKey: '', dataUrl: 'roadblocks.json', refreshSeconds: 60,
   tileUrl: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png', tileAttribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>',
   routingUrl: 'https://valhalla1.openstreetmap.de' }, window.ROADBLOCKS_CONFIG || {});
 const DEMO = location.hash === '#demo';
@@ -384,9 +384,9 @@ for (const b of document.querySelectorAll('.langs button')) {
 /** Where to read the blockages. On a github.io address the file is read straight from the repository,
     so a fresh collector result shows up without waiting for the site itself to be republished. */
 function dataUrls() {
-  if (DEMO) return ['data/demo.json'];
+  if (DEMO) return ['demo.json'];
   const out = [], m = location.hostname.match(/^([a-z0-9-]+)\.github\.io$/i), repo = location.pathname.split('/').filter(Boolean)[0];
-  if (CFG.dataUrl === 'data/roadblocks.json' && m && repo && !/\.html?$/i.test(repo)) out.push(`https://raw.githubusercontent.com/${m[1]}/${repo}/${CFG.dataBranch || 'main'}/data/roadblocks.json`);
+  if (CFG.dataUrl === 'roadblocks.json' && m && repo && !/\.html?$/i.test(repo)) out.push(`https://raw.githubusercontent.com/${m[1]}/${repo}/${CFG.dataBranch || 'main'}/roadblocks.json`);
   out.push(CFG.dataUrl);
   return out;
 }
@@ -420,7 +420,7 @@ function shiftDemo(d) {                      // keep the examples looking recent
   for (const u of d.unlocated || []) mv(u, 'time');
 }
 async function loadPlaces() {
-  try { const r = await fetch('data/places.json'); S.places = await r.json(); } catch { S.places = []; }
+  try { const r = await fetch('places.json'); S.places = await r.json(); } catch { S.places = []; }
   $('placelist').innerHTML = S.places.map(p => `<option value="${esc(nm(p.name))}">`).join('');
 }
 

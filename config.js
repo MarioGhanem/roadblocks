@@ -1,7 +1,7 @@
 // Settings for the Lebanon roadblocks site. Everything works as delivered, with no key and no account.
 window.ROADBLOCKS_CONFIG = {
   // Where the site reads the blockages from. Leave as is when the site and the data live in the same place.
-  dataUrl: "data/roadblocks.json",
+  dataUrl: "roadblocks.json",
   // How often an open page checks for new data, in seconds.
   refreshSeconds: 60,
 

@@ -1,13 +1,13 @@
 #!/usr/bin/env node
 // Lebanon roadblocks collector.
 // Reads news feeds and public Telegram channels, picks out road-blockage reports,
-// pins them to known places and writes data/roadblocks.json for the website.
-// No dependencies: needs Node 20 or newer.  Run:  node collector/collect.mjs
+// pins them to known places and writes roadblocks.json for the website.
+// No dependencies: needs Node 20 or newer.  Run:  node collect.mjs
 import { readFile, writeFile } from 'node:fs/promises';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import path from 'node:path';
 
-const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const ROOT = path.dirname(fileURLToPath(import.meta.url));   // every file sits in one folder
 const HOUR = 3600e3;
 
 // ───────────────────────── text normalisation ─────────────────────────
@@ -404,7 +404,7 @@ export function update(prev, items, places, cfg, now) {
   };
 }
 
-/** Hand-entered entries from data/manual.json are laid over the automatic ones. */
+/** Hand-entered entries from manual.json are laid over the automatic ones. */
 export function applyManual(state, manual, places, now) {
   const byId = new Map(places.map(p => [p.id, p]));
   const hide = new Set(manual.hide || []);
@@ -427,11 +427,11 @@ const readJson = async (f, dflt) => { try { return JSON.parse(await readFile(pat
 
 async function main() {
   const now = Date.now();
-  const cfg = await readJson('collector/sources.json', {});
-  const places = await readJson('data/places.json', []);
-  const prev = await readJson('data/roadblocks.json', {});
-  const manual = await readJson('data/manual.json', {});
-  if (!places.length) throw new Error('data/places.json is missing or empty');
+  const cfg = await readJson('sources.json', {});
+  const places = await readJson('places.json', []);
+  const prev = await readJson('roadblocks.json', {});
+  const manual = await readJson('manual.json', {});
+  if (!places.length) throw new Error('places.json is missing or empty');
 
   const { items, ok, failed } = await gather(cfg);
   let state = update(prev, items, places, cfg, now);
@@ -447,8 +447,8 @@ async function main() {
 
   const out = { checked: new Date(now).toISOString(), updated: changed || !prev.updated ? new Date(now).toISOString() : prev.updated,
     sources: ok.map(s => s.name), failed: failed.map(f => f.name), ...state };
-  await writeFile(path.join(ROOT, 'data/roadblocks.json'), JSON.stringify(out, null, 1) + '\n');
-  console.log('Wrote data/roadblocks.json');
+  await writeFile(path.join(ROOT, 'roadblocks.json'), JSON.stringify(out, null, 1) + '\n');
+  console.log('Wrote roadblocks.json');
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
