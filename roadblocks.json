@@ -1,37 +1,38 @@
 {
  "v": 6,
- "checked": "2026-12-16T12:09:43.156Z",
- "updated": "2026-12-16T12:09:43.156Z",
+ "checked": "2026-12-16T13:00:06.658Z",
+ "updated": "2026-12-16T13:00:06.658Z",
  "sources": [
-  "Bing News: محتجون يقطعون",
-  "Bing News: الطرقات المقطوعة",
+  "Bing News: Lebanon road blocked",
   "Bing News: التحكم المروري",
   "Bing News: قطع الطريق",
-  "Bing News: Lebanon road blocked",
+  "Bing News: محتجون يقطعون",
+  "Bing News: الطرقات المقطوعة",
   "Beirut News Center",
-  "Lebanon24: breaking",
-  "Google News: \"قطع الطريق\" OR \"قطع السير\" OR \"الطرقات ",
   "Libnanews",
   "Telegram @lbcilebanon_channel",
-  "Telegram @LIBANON_NEWS",
-  "Telegram @lebanon_24",
+  "Google News: \"قطع الطريق\" OR \"قطع السير\" OR \"الطرقات ",
+  "Telegram @mtvlebanonews",
+  "Telegram @alakhbar_news",
   "Telegram @LebUpdate",
   "Telegram @annaharnewspaper",
-  "Telegram @alakhbar_news",
   "Telegram @LebanonOSINT",
-  "IMLebanon",
   "Lebanon24: Lebanon",
+  "Telegram @lebanon_24",
+  "Lebanon24: breaking",
+  "Telegram @beirutelhora",
+  "IMLebanon",
+  "Telegram @LIBANON_NEWS",
   "Telegram @lebanondebate",
   "Google News: \"التحكم المروري\" when:1d",
-  "Telegram @beirutelhora",
-  "Telegram @mtvlebanonews",
   "Google News: \"التحكم المروري\" OR \"قطع السير\" OR \"قطع ",
   "Google News: \"التحكم المروري\" OR \"قطع السير\" OR \"قطع ",
-  "Google News: \"إعادة فتح\" OR \"سالكة\" طريق OR أوتوستراد",
   "Google News: Lebanon road OR highway OR bridge blocke",
   "Google News: Liban route OR autoroute coupée OR bloqu"
  ],
- "failed": [],
+ "failed": [
+  "Google News: \"إعادة فتح\" OR \"سالكة\" طريق OR أوتوستراد"
+ ],
  "active": [
   {
    "id": "hermel~qobayat",
@@ -435,15 +436,11 @@
  "cleared": [],
  "unlocated": [],
  "stats": {
-  "items": 1518,
+  "items": 1488,
   "perSource": [
    [
-    "Bing News: محتجون يقطعون",
-    4
-   ],
-   [
-    "Bing News: الطرقات المقطوعة",
-    8
+    "Bing News: Lebanon road blocked",
+    0
    ],
    [
     "Bing News: التحكم المروري",
@@ -454,35 +451,35 @@
     12
    ],
    [
-    "Bing News: Lebanon road blocked",
-    11
+    "Bing News: محتجون يقطعون",
+    3
+   ],
+   [
+    "Bing News: الطرقات المقطوعة",
+    7
    ],
    [
     "Beirut News Center",
     30
    ],
    [
-    "Lebanon24: breaking",
-    500
-   ],
-   [
-    "Google News: \"قطع الطريق\" OR \"قطع السير\" OR \"الطرقات ",
-    46
-   ],
-   [
     "Libnanews",
-    0
+    3
    ],
    [
     "Telegram @lbcilebanon_channel",
     5
    ],
    [
-    "Telegram @LIBANON_NEWS",
+    "Google News: \"قطع الطريق\" OR \"قطع السير\" OR \"الطرقات ",
+    47
+   ],
+   [
+    "Telegram @mtvlebanonews",
     20
    ],
    [
-    "Telegram @lebanon_24",
+    "Telegram @alakhbar_news",
     20
    ],
    [
@@ -494,20 +491,32 @@
     20
    ],
    [
-    "Telegram @alakhbar_news",
+    "Telegram @LebanonOSINT",
+    19
+   ],
+   [
+    "Lebanon24: Lebanon",
+    500
+   ],
+   [
+    "Telegram @lebanon_24",
     20
    ],
    [
-    "Telegram @LebanonOSINT",
-    19
+    "Lebanon24: breaking",
+    500
+   ],
+   [
+    "Telegram @beirutelhora",
+    20
    ],
    [
     "IMLebanon",
     6
    ],
    [
-    "Lebanon24: Lebanon",
-    500
+    "Telegram @LIBANON_NEWS",
+    20
    ],
    [
     "Telegram @lebanondebate",
@@ -515,40 +524,33 @@
    ],
    [
     "Google News: \"التحكم المروري\" when:1d",
-    33
-   ],
-   [
-    "Telegram @beirutelhora",
-    20
-   ],
-   [
-    "Telegram @mtvlebanonews",
-    20
+    28
    ],
    [
     "Google News: \"التحكم المروري\" OR \"قطع السير\" OR \"قطع ",
-    27
+    25
    ],
    [
     "Google News: \"التحكم المروري\" OR \"قطع السير\" OR \"قطع ",
     100
    ],
    [
-    "Google News: \"إعادة فتح\" OR \"سالكة\" طريق OR أوتوستراد",
-    10
-   ],
-   [
     "Google News: Lebanon road OR highway OR bridge blocke",
-    28
+    25
    ],
    [
     "Google News: Liban route OR autoroute coupée OR bloqu",
-    7
+    6
    ]
   ],
-  "failedWhy": [],
-  "articlesRead": 0,
-  "articlesWanted": 3
+  "failedWhy": [
+   [
+    "Google News: \"إعادة فتح\" OR \"سالكة\" طريق OR أوتوستراد",
+    "HTTP 429"
+   ]
+  ],
+  "articlesRead": 1,
+  "articlesWanted": 5
  },
  "read": [
   "so9kwb",
@@ -561,6 +563,7 @@
   "r771q7",
   "1vut151",
   "106kda2",
-  "116o00y"
+  "116o00y",
+  "qrx7f2"
  ]
 }
