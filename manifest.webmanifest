@@ -1,0 +1,15 @@
+{
+  "name": "طرقات لبنان · Lebanon roadblocks",
+  "short_name": "Roadblocks LB",
+  "description": "Reported road blockages in Lebanon, with reasons and alternative routes.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#18222D",
+  "theme_color": "#18222D",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

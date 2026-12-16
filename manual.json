@@ -1,0 +1,5 @@
+{
+  "_help": "Optional hand-made entries. 'add' puts a blockage on the map yourself; 'hide' removes a wrong automatic one (use the place id from places.json). Example add: {\"placeId\":\"jal-el-dib\",\"nature\":\"protest\",\"status\":\"closed\",\"until\":\"2027-01-01T18:00:00+02:00\"}",
+  "add": [],
+  "hide": []
+}

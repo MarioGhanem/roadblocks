@@ -1,0 +1,96 @@
+{
+  "_help": "Where the collector looks, and whom it trusts. A source that fails is skipped. 'when:1d' limits Google News to the last day.",
+  "verification": {
+    "_help": "A blockage is put on the map only when a trusted publisher relays the Traffic Management Center, or when at least minSources different publishers report it and one of them is trusted. Otherwise it waits (pendingHours) in the 'awaiting confirmation' list.",
+    "minSources": 2,
+    "pendingHours": 3
+  },
+  "trustedDomains": [
+    "nna-leb.gov.lb",
+    "isf.gov.lb",
+    "lbcgroup.tv",
+    "annahar.com",
+    "lorientlejour.com",
+    "mtv.com.lb",
+    "aljadeed.tv",
+    "naharnet.com",
+    "elnashra.com",
+    "lebanon24.com",
+    "almodon.com",
+    "al-akhbar.com",
+    "nidaalwatan.com",
+    "almarkazia.com",
+    "lebanonfiles.com",
+    "imlebanon.org",
+    "otv.com.lb",
+    "addiyar.com",
+    "aliwaa.com.lb",
+    "thisisbeirut.com.lb",
+    "lebanondebate.com",
+    "bintjbeil.org",
+    "reuters.com",
+    "apnews.com",
+    "afp.com",
+    "france24.com",
+    "aljazeera.net",
+    "aljazeera.com",
+    "bbc.com",
+    "bbc.co.uk"
+  ],
+  "maxAgeHours": 24,
+  "ttlHours": {
+    "protest": 6,
+    "accident": 3,
+    "security": 8,
+    "weather": 24,
+    "roadworks": 48,
+    "event": 8,
+    "other": 6
+  },
+  "googleNews": [
+    {
+      "q": "قطع الطريق OR \"قطع السير\" OR \"الطرق المقطوعة\" لبنان when:1d",
+      "hl": "ar",
+      "gl": "LB",
+      "ceid": "LB:ar"
+    },
+    {
+      "q": "\"التحكم المروري\" when:1d",
+      "hl": "ar",
+      "gl": "LB",
+      "ceid": "LB:ar"
+    },
+    {
+      "q": "\"إعادة فتح\" طريق OR أوتوستراد لبنان when:1d",
+      "hl": "ar",
+      "gl": "LB",
+      "ceid": "LB:ar"
+    },
+    {
+      "q": "Lebanon road OR highway blocked OR closed OR \"cut off\" OR reopened when:1d",
+      "hl": "en",
+      "gl": "US",
+      "ceid": "US:en"
+    },
+    {
+      "q": "Liban route OR autoroute coupée OR bloquée OR fermée OR rouverte when:1d",
+      "hl": "fr",
+      "gl": "FR",
+      "ceid": "FR:fr"
+    }
+  ],
+  "rss": [
+    {
+      "name": "Bing News (AR)",
+      "url": "https://www.bing.com/news/search?q=%D9%82%D8%B7%D8%B9+%D8%A7%D9%84%D8%B7%D8%B1%D9%8A%D9%82+%D9%84%D8%A8%D9%86%D8%A7%D9%86&format=rss&qft=interval%3d%227%22"
+    },
+    {
+      "name": "Bing News (EN)",
+      "url": "https://www.bing.com/news/search?q=Lebanon+road+blocked+protesters&format=rss&qft=interval%3d%227%22"
+    }
+  ],
+  "telegram": [
+    "LebUpdate",
+    "LebanonOSINT"
+  ]
+}

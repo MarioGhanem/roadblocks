@@ -1,0 +1,31 @@
+# Runs the collector every 5 minutes (GitHub may start a run a few minutes late) and publishes
+# data/roadblocks.json when something changed, or at least every 15 minutes so the site can show the last check.
+name: Collect roadblocks
+on:
+  schedule:
+    - cron: '*/5 * * * *'
+  workflow_dispatch: {}
+permissions:
+  contents: write
+concurrency:
+  group: collect
+  cancel-in-progress: false
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Read the sources
+        run: node --version && node collector/collect.mjs
+      - name: Publish new data
+        run: |
+          if [ -n "$(git status --porcelain data/roadblocks.json)" ]; then
+            git config user.name "roadblocks-bot"
+            git config user.email "roadblocks-bot@users.noreply.github.com"
+            git add data/roadblocks.json
+            git commit -m "Roadblocks update $(date -u +'%Y-%m-%d %H:%M') UTC"
+            git push
+          else
+            echo "No change."
+          fi

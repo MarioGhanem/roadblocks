@@ -1,0 +1,895 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lebanon roadblocks</title>
+<meta name="description" content="Live map of reported road blockages in Lebanon, with the reason for each and alternative routes. خريطة الطرق المقطوعة في لبنان. Carte des routes coupées au Liban.">
+<meta name="theme-color" content="#18222D">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2318222D'/%3E%3Cpath d='M5 12h22v8H5z' fill='%23fff'/%3E%3Cpath d='M9 12l-4 8h4l4-8zm8 0l-4 8h4l4-8zm8 0l-4 8h4l2-4v-4z' fill='%23D63C2B'/%3E%3C/svg%3E">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="stylesheet" href="vendor/leaflet/leaflet.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=IBM+Plex+Sans+Condensed:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: the map is the page. A dark "asphalt" bar on top, one sheet of content (bottom on phones, side on wide screens). */
+:root{
+  --asphalt:#18222D; --lane:#F2C230;
+  --paper:#FFFFFF; --mist:#F1F4F6; --line:#DCE2E8; --ink:#17212B; --muted:#5B6976;
+  --closed:#D63C2B; --amber:#C27C00; --clear:#17876A; --route:#1D62CF;
+  --closed-bg:#FCEBE8; --amber-bg:#FBF1DC; --clear-bg:#E3F4EE; --route-bg:#E6EEFB;
+  --font:"IBM Plex Sans","IBM Plex Sans Arabic",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --display:"IBM Plex Sans Condensed","IBM Plex Sans Arabic","IBM Plex Sans",system-ui,sans-serif;
+  --bar:54px; --sheet:46vh; --panel:392px; --shadow:0 6px 24px rgba(15,25,35,.18);
+}
+@media (prefers-color-scheme:dark){:root{
+  --paper:#1B2530; --mist:#232F3B; --line:#33414F; --ink:#EEF2F5; --muted:#A3B0BC;
+  --closed:#FF6B5A; --amber:#F0B340; --clear:#4CC9A4; --route:#7FAEFF;
+  --closed-bg:#40211E; --amber-bg:#3D3118; --clear-bg:#173A31; --route-bg:#1D2F4D; color-scheme:dark;
+}}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{font-family:var(--font);color:var(--ink);background:var(--mist);font-size:15px;line-height:1.45;overflow:hidden;-webkit-text-size-adjust:100%}
+html[lang=ar] body{font-size:16px;line-height:1.6}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none;padding:0}
+a{color:var(--route)}
+:focus-visible{outline:3px solid var(--lane);outline-offset:2px;border-radius:6px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.ico{width:1.15em;height:1.15em;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+/* top bar */
+.bar{position:fixed;inset:0 0 auto 0;height:var(--bar);z-index:30;background:var(--asphalt);color:#fff;display:flex;align-items:center;gap:10px;padding:0 12px;
+  border-bottom:3px solid transparent;border-image:repeating-linear-gradient(90deg,var(--lane) 0 22px,transparent 22px 36px) 3}
+.brand{display:flex;align-items:center;gap:9px;min-width:0;flex:1}
+.brand svg{width:30px;height:30px;flex:none}
+.brand h1{font:600 18px/1.1 var(--display);margin:0;letter-spacing:.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brand small{display:block;font:400 11.5px/1.2 var(--font);color:#B9C4CE;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.langs{display:flex;background:#263442;border-radius:9px;padding:3px;flex:none}
+.langs button{color:#C9D3DC;font-weight:600;font-size:13px;min-width:36px;height:30px;border-radius:7px;padding:0 8px}
+.langs button[aria-pressed=true]{background:#fff;color:var(--asphalt)}
+.iconbtn{width:36px;height:36px;border-radius:9px;display:grid;place-items:center;color:#D6DEE5;flex:none}
+.iconbtn:hover{background:#263442}
+.iconbtn .ico{width:20px;height:20px}
+
+/* map */
+#map{position:fixed;inset:var(--bar) 0 0 0;background:#DDE5EA;z-index:0}
+.pinbox{background:none;border:0}
+.leaflet-container{font:inherit;background:#DDE5EA}
+.leaflet-control-attribution{font-size:11px;background:rgba(255,255,255,.85)!important;border-radius:0 0 8px 0;padding:1px 7px!important}
+.me.pick{background:#17212B;box-shadow:0 0 0 6px rgba(23,33,43,.2)}
+.pickhint{position:fixed;z-index:26;top:calc(var(--bar) + 44px);left:50%;transform:translateX(-50%);background:var(--asphalt);color:#fff;border-radius:22px;padding:9px 16px;font-weight:500;font-size:14px;box-shadow:var(--shadow);display:flex;gap:10px;align-items:center;max-width:calc(100% - 32px)}
+.pickhint[hidden]{display:none}
+.pickhint b{font-weight:600;opacity:.75}
+.mapmsg{position:absolute;inset:0;display:grid;place-items:start center;padding:28px 24px;text-align:center;color:#42505D}
+.mapmsg[hidden],.maptools[hidden],.maptools button[hidden]{display:none}
+.mapmsg div{max-width:340px;background:#fff;border-radius:14px;padding:18px 18px 16px;box-shadow:var(--shadow)}
+.mapmsg b{display:block;font:600 17px var(--display);margin-bottom:6px;color:#17212B}
+.mapmsg code{background:#EEF1F4;padding:1px 5px;border-radius:4px;font-size:13px}
+.maptools{position:fixed;top:calc(var(--bar) + 12px);inset-inline-end:12px;z-index:20;display:flex;flex-direction:column;align-items:flex-end;gap:8px}
+.maptools button{height:40px;min-width:40px;padding:0 11px;border-radius:11px;background:var(--paper);box-shadow:0 2px 8px rgba(15,25,35,.22);display:flex;align-items:center;gap:7px;font-weight:500;font-size:13.5px}
+.maptools button[aria-pressed=true]{background:var(--asphalt);color:#fff}
+
+/* pins */
+.pin{position:absolute;transform:translate(-50%,-50%);width:36px;height:36px;border-radius:50%;background:var(--pc,#D63C2B);color:#fff;display:grid;place-items:center;border:2.5px solid #fff;box-shadow:0 2px 7px rgba(0,0,0,.38);cursor:pointer}
+.pin .ico{width:19px;height:19px;stroke-width:2.2}
+.pin.partial,.pin.restricted{--pc:#D98E04}
+.pin.approx{border-style:dashed}
+.pin.sel{width:46px;height:46px;z-index:5;box-shadow:0 0 0 4px rgba(24,34,45,.25),0 3px 10px rgba(0,0,0,.45)}
+.pin.fresh::after{content:"";position:absolute;inset:-9px;border-radius:50%;border:2px solid var(--pc,#D63C2B);opacity:.55;animation:pulse 2.2s ease-out infinite}
+@keyframes pulse{from{transform:scale(.7);opacity:.7}to{transform:scale(1.25);opacity:0}}
+.pin.open{--pc:#17876A;width:28px;height:28px;border-width:2px}
+.pin.open .ico{width:15px;height:15px;stroke-width:2.6}
+.pin.cluster{width:44px;height:44px;font:600 17px/1 var(--display);font-variant-numeric:tabular-nums;box-shadow:0 0 0 5px rgba(214,60,43,.22),0 2px 7px rgba(0,0,0,.38)}
+.pin.cluster.partial{box-shadow:0 0 0 5px rgba(217,142,4,.25),0 2px 7px rgba(0,0,0,.38)}
+.me{position:absolute;transform:translate(-50%,-50%);width:16px;height:16px;border-radius:50%;background:#1D62CF;border:3px solid #fff;box-shadow:0 0 0 6px rgba(29,98,207,.22)}
+
+/* sheet */
+.sheet{position:fixed;z-index:25;inset:auto 0 0 0;height:var(--sheet);max-height:calc(100% - var(--bar) - 8px);background:var(--paper);border-radius:18px 18px 0 0;box-shadow:0 -6px 24px rgba(15,25,35,.2);display:flex;flex-direction:column;transition:height .22s ease;touch-action:none}
+.sheet.drag{transition:none}
+.grab{flex:none;height:22px;display:grid;place-items:center;cursor:grab;width:100%}
+.grab i{width:42px;height:5px;border-radius:3px;background:var(--line)}
+.tabs{flex:none;display:flex;gap:6px;padding:0 12px 10px}
+.tabs button{flex:1;height:40px;border-radius:11px;background:var(--mist);font-weight:600;display:flex;align-items:center;justify-content:center;gap:8px;color:var(--muted)}
+.tabs button[aria-selected=true]{background:var(--asphalt);color:#fff}
+.count{min-width:22px;height:22px;border-radius:11px;padding:0 6px;background:var(--closed);color:#fff;font-size:12.5px;display:inline-grid;place-items:center;font-variant-numeric:tabular-nums}
+.count.zero{background:var(--clear)}
+.body{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:0 12px 20px;touch-action:pan-y;-webkit-overflow-scrolling:touch}
+.status{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted);padding:2px 2px 10px}
+.status .dot{width:8px;height:8px;border-radius:50%;background:var(--clear);flex:none}
+.status.stale .dot{background:var(--amber)}
+.status button{margin-inline-start:auto;color:var(--route);font-weight:600;font-size:13px;padding:4px 6px}
+.note{border-radius:11px;padding:10px 12px;font-size:13.5px;margin:0 0 10px;display:flex;gap:9px;align-items:flex-start}
+.note .ico{margin-top:2px}
+.note.warn{background:var(--amber-bg);color:var(--ink)} .note.warn .ico{color:var(--amber)}
+.note.demo{background:var(--route-bg)} .note.demo .ico{color:var(--route)}
+.chips{display:flex;gap:6px;overflow-x:auto;padding:0 0 10px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chips button{flex:none;height:32px;padding:0 12px;border-radius:16px;border:1px solid var(--line);font-size:13.5px;font-weight:500;display:flex;align-items:center;gap:6px;white-space:nowrap}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.list{display:flex;flex-direction:column;gap:8px;margin:0;padding:0;list-style:none}
+.item{display:flex;gap:11px;align-items:flex-start;width:100%;text-align:start;padding:11px 12px;border:1px solid var(--line);border-radius:13px;background:var(--paper);border-inline-start:5px solid var(--closed)}
+.item.partial,.item.restricted{border-inline-start-color:var(--amber)}
+.item:hover{background:var(--mist)}
+.badge{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--closed-bg);color:var(--closed);flex:none}
+.partial .badge,.restricted .badge{background:var(--amber-bg);color:var(--amber)}
+.badge .ico{width:18px;height:18px}
+.item h3{margin:0;font:600 16.5px/1.25 var(--display)}
+html[lang=ar] .item h3,html[lang=ar] .detail h2{font-size:17px}
+.meta{font-size:13px;color:var(--muted);margin-top:2px}
+.tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
+.tag{font-size:12px;font-weight:600;border-radius:6px;padding:2px 7px;background:var(--mist);color:var(--muted);display:inline-flex;align-items:center;gap:4px}
+.tag.closed{background:var(--closed-bg);color:var(--closed)} .tag.partial,.tag.restricted{background:var(--amber-bg);color:var(--amber)}
+.tag.ok{background:var(--clear-bg);color:var(--clear)} .tag.dist{background:var(--route-bg);color:var(--route)}
+.mine{border:1.5px solid var(--line);border-radius:13px;padding:10px 12px;margin:0 0 10px;background:var(--paper)}
+.mine .meta{display:flex;align-items:center;gap:6px;margin:0 0 2px}
+.mine b{font:600 16px/1.3 var(--display);display:block}
+.mine .row{display:flex;gap:18px;margin-top:6px}
+.link{color:var(--route);font-weight:600;font-size:13.5px;padding:5px 0}
+.plain li[data-id]{cursor:pointer}
+.empty{text-align:center;padding:22px 16px 10px}
+.empty .ring{width:54px;height:54px;border-radius:50%;background:var(--clear-bg);color:var(--clear);display:grid;place-items:center;margin:0 auto 10px}
+.empty .ring .ico{width:28px;height:28px}
+.empty b{font:600 18px var(--display);display:block}
+.empty p{margin:4px 0 0;color:var(--muted);font-size:14px}
+h4.sec{font:600 12.5px var(--font);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:18px 2px 8px}
+html[lang=ar] h4.sec{letter-spacing:0;font-size:13.5px}
+.plain{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.plain li{font-size:13.5px;padding:8px 10px;border-radius:10px;background:var(--mist)}
+.plain li small{display:block;color:var(--muted);margin-top:2px}
+.foot{font-size:12.5px;color:var(--muted);margin:18px 2px 0;line-height:1.5}
+
+/* detail */
+.back{display:inline-flex;align-items:center;gap:6px;font-weight:600;color:var(--route);padding:4px 2px 10px}
+html[dir=rtl] .back .ico,html[dir=rtl] .flip{transform:scaleX(-1)}
+.detail h2{font:600 22px/1.2 var(--display);margin:0 0 6px}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:12px 0;font-size:14px}
+.kv dt{color:var(--muted)} .kv dd{margin:0;font-weight:500}
+.alt{border:1px solid var(--line);border-radius:12px;padding:11px 12px;margin:12px 0;font-size:14px;background:var(--route-bg)}
+.alt b{display:flex;align-items:center;gap:7px;margin-bottom:3px}
+.alt small{display:block;color:var(--muted);margin-top:5px}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.btn{min-height:44px;padding:6px 14px;border-radius:12px;font-weight:600;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;flex:1 1 auto;text-align:center}
+.btn.pri{background:var(--route);color:#fff} @media (prefers-color-scheme:dark){.btn.pri{color:#0D1620}}
+.btn.sec{border:1.5px solid var(--line);color:var(--ink);background:var(--paper)}
+.btn[disabled]{opacity:.55;cursor:default}
+.reports li a{font-weight:500;text-decoration:none;color:var(--ink)}
+.reports li a:hover{text-decoration:underline}
+
+/* route planner */
+.field{display:flex;align-items:center;gap:8px;border:1.5px solid var(--line);border-radius:12px;padding:0 6px 0 12px;height:48px;background:var(--paper)}
+html[dir=rtl] .field{padding:0 12px 0 6px}
+.field:focus-within{border-color:var(--route)}
+.field label{font-size:12.5px;font-weight:600;color:var(--muted);min-width:38px}
+.field input{flex:1;min-width:0;border:0;outline:0;background:none;height:100%;font-size:16px}
+.field button{width:36px;height:38px;flex:none;border-radius:9px;display:grid;place-items:center;color:var(--route)}
+.field button:hover{background:var(--mist)}
+.fields{display:flex;flex-direction:column;gap:8px;margin-bottom:10px}
+.routes{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+.rt{width:100%;text-align:start;border:1.5px solid var(--line);border-radius:13px;padding:11px 12px;background:var(--paper)}
+.rt[aria-pressed=true]{border-color:var(--route);box-shadow:0 0 0 2px var(--route-bg)}
+.rt .top{display:flex;align-items:baseline;gap:10px}
+.rt .dur{font:600 20px var(--display);font-variant-numeric:tabular-nums}
+.rt .km{color:var(--muted);font-size:13.5px;font-variant-numeric:tabular-nums}
+.rt .via{font-size:13.5px;color:var(--muted);margin-top:1px}
+.msg{font-size:14px;color:var(--muted);padding:8px 2px}
+.msg.err{color:var(--closed)}
+
+/* about */
+.modal{position:fixed;inset:0;z-index:50;background:rgba(10,16,22,.55);display:none;align-items:flex-end;justify-content:center}
+.modal.open{display:flex}
+.modal>div{background:var(--paper);width:min(520px,100%);max-height:86%;overflow:auto;border-radius:18px 18px 0 0;padding:20px 18px 24px}
+.modal h2{font:600 20px var(--display);margin:0 0 8px}
+.modal p{margin:0 0 10px;font-size:14.5px}
+.modal ul{margin:0 0 10px;padding-inline-start:20px;font-size:14px}
+.legend{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:10px 0 14px}
+.legend span{display:flex;align-items:center;gap:8px;font-size:13.5px}
+.legend i{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--closed);color:#fff;flex:none}
+.legend i.a{background:#D98E04}
+
+@media (max-width:480px){.brand h1{font-size:16.5px}.brand small{display:none}.langs button{min-width:32px;padding:0 6px}.bar{gap:6px}}
+@media (min-width:860px){
+  .sheet{inset:var(--bar) auto 0 0;height:auto!important;width:var(--panel);max-height:none;border-radius:0;box-shadow:4px 0 18px rgba(15,25,35,.14);touch-action:auto;padding-top:14px}
+  html[dir=rtl] .sheet{inset:var(--bar) 0 0 auto}
+  .grab{display:none}
+  #map{inset:var(--bar) 0 0 var(--panel)} html[dir=rtl] #map{inset:var(--bar) var(--panel) 0 0}
+  .modal{align-items:center} .modal>div{border-radius:18px}
+}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-protest" viewBox="0 0 24 24"><path d="M3 10.5v3a1 1 0 0 0 1 1h2.5L12 19V5L6.5 9.5H4a1 1 0 0 0-1 1z"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/></symbol>
+  <symbol id="i-accident" viewBox="0 0 24 24"><path d="M12 3.5 2.5 20h19L12 3.5z"/><path d="M12 10v4.5M12 17.2v.1"/></symbol>
+  <symbol id="i-weather" viewBox="0 0 24 24"><path d="M12 2v20M3.4 7l17.2 10M3.4 17 20.6 7M9.2 4.2 12 6.3l2.8-2.1M9.2 19.8 12 17.7l2.8 2.1"/></symbol>
+  <symbol id="i-security" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.6-3.3 7.9-8 9-4.7-1.1-8-4.4-8-9V6l8-3z"/><path d="M12 8.5v4M12 15.6v.1"/></symbol>
+  <symbol id="i-roadworks" viewBox="0 0 24 24"><path d="M10 4h4l4 14H6l4-14zM3.5 20.5h17M8.3 11.5h7.4"/></symbol>
+  <symbol id="i-event" viewBox="0 0 24 24"><path d="M5 21V4M5 4.5h12l-2.5 4 2.5 4H5"/></symbol>
+  <symbol id="i-other" viewBox="0 0 24 24"><path d="M3 8h18v6H3zM6.5 14v6M17.5 14v6M8 8l-3 6M13 8l-3 6M18 8l-3 6"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.6v.1"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+  <symbol id="i-route" viewBox="0 0 24 24"><circle cx="6" cy="18.5" r="2.5"/><circle cx="18" cy="5.5" r="2.5"/><path d="M8.5 18.5H15a3.5 3.5 0 0 0 0-7H9a3.5 3.5 0 0 1 0-7h6.5"/></symbol>
+  <symbol id="i-locate" viewBox="0 0 24 24"><circle cx="12" cy="12" r="6.5"/><circle cx="12" cy="12" r="1.6"/><path d="M12 2v3.5M12 18.5V22M2 12h3.5M18.5 12H22"/></symbol>
+  <symbol id="i-swap" viewBox="0 0 24 24"><path d="M7 4v15M7 19l-3.5-3.5M7 19l3.5-3.5M17 20V5M17 5l-3.5 3.5M17 5l3.5 3.5"/></symbol>
+  <symbol id="i-ext" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></symbol>
+  <symbol id="i-traffic" viewBox="0 0 24 24"><rect x="8" y="2.5" width="8" height="19" rx="3"/><path d="M12 6.8v.1M12 12v.1M12 17.2v.1"/></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24"><path d="M8 6.5h12M8 12h12M8 17.5h12M4 6.5v.1M4 12v.1M4 17.5v.1"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M4 9V5a1 1 0 0 1 1-1h4M15 4h4a1 1 0 0 1 1 1v4M20 15v4a1 1 0 0 1-1 1h-4M9 20H5a1 1 0 0 1-1-1v-4"/><circle cx="12" cy="12" r="2"/></symbol>
+  <symbol id="i-share" viewBox="0 0 24 24"><path d="M12 15V4M12 4 8 8M12 4l4 4M5 12v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.8L12 3.5z"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s6.5-5.6 6.5-11a6.5 6.5 0 0 0-13 0c0 5.4 6.5 11 6.5 11z"/><circle cx="12" cy="10" r="2.3"/></symbol>
+  <symbol id="i-warn" viewBox="0 0 24 24"><path d="M12 3.5 2.5 20h19L12 3.5z"/><path d="M12 10v4.5M12 17.2v.1"/></symbol>
+</svg>
+
+<header class="bar">
+  <div class="brand">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#263442"/><path d="M5 12h22v8H5z" fill="#fff"/><path d="M9 12l-4 8h4l4-8zm8 0l-4 8h4l4-8zm8 0l-4 8h4l2-4v-4z" fill="#D63C2B"/><path d="M8 20v5M24 20v5" stroke="#fff" stroke-width="2"/></svg>
+    <div style="min-width:0"><h1 id="t-title">Lebanon roadblocks</h1><small id="t-sub">Reported road blockages, live</small></div>
+  </div>
+  <div class="langs" role="group" aria-label="Language">
+    <button type="button" data-lang="ar" lang="ar">ع</button>
+    <button type="button" data-lang="en">EN</button>
+    <button type="button" data-lang="fr">FR</button>
+  </div>
+  <button class="iconbtn" id="aboutBtn" type="button" aria-label="About"><svg class="ico"><use href="#i-info"/></svg></button>
+</header>
+
+<div id="map"><div class="mapmsg" id="mapmsg" hidden><div></div></div></div>
+<div class="maptools" id="maptools" hidden>
+  <button type="button" id="trafficBtn" aria-pressed="false"><svg class="ico"><use href="#i-traffic"/></svg><span id="t-traffic">Traffic</span></button>
+  <button type="button" id="nearBtn" aria-label="Near me"><svg class="ico"><use href="#i-locate"/></svg></button>
+  <button type="button" id="homeBtn" aria-label="Whole country"><svg class="ico"><use href="#i-home"/></svg></button>
+</div>
+
+<button type="button" class="pickhint" id="pickhint" hidden><span></span><b>✕</b></button>
+
+<section class="sheet" id="sheet" aria-label="Blockages">
+  <button class="grab" id="grab" type="button" aria-label="Resize panel"><i></i></button>
+  <div class="tabs" role="tablist">
+    <button type="button" role="tab" id="tabList" aria-selected="true"><svg class="ico"><use href="#i-list"/></svg><span id="t-tab-list">Blockages</span><span class="count zero" id="count">0</span></button>
+    <button type="button" role="tab" id="tabRoute" aria-selected="false"><svg class="ico"><use href="#i-route"/></svg><span id="t-tab-route">Find a route</span></button>
+  </div>
+  <div class="body" id="body"></div>
+</section>
+
+<div class="modal" id="about" role="dialog" aria-modal="true" aria-labelledby="aboutTitle"><div id="aboutBody"></div></div>
+<datalist id="placelist"></datalist>
+<noscript><p style="position:fixed;inset:80px 16px auto;background:#fff;padding:16px;border-radius:12px;z-index:99">This map needs JavaScript.</p></noscript>
+
+<script src="vendor/leaflet/leaflet.js"></script>
+<script src="config.js"></script>
+<script>
+'use strict';
+/* ───────────── settings ───────────── */
+const CFG = Object.assign({ googleMapsKey: '', dataUrl: 'data/roadblocks.json', refreshSeconds: 60,
+  tileUrl: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png', tileAttribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>',
+  routingUrl: 'https://valhalla1.openstreetmap.de' }, window.ROADBLOCKS_CONFIG || {});
+const DEMO = location.hash === '#demo';
+const LB = { center: { lat: 33.9, lng: 35.86 }, bounds: { north: 34.72, south: 33.04, west: 35.05, east: 36.65 } };
+
+/* ───────────── words ───────────── */
+const I18N = {
+en: { title:'Lebanon roadblocks', sub:'Reported road blockages, live', tabList:'Blockages', tabRoute:'Find a route', traffic:'Traffic',
+  checked:'Checked {t}', never:'Waiting for the first update', neverSub:'The first check of news and social media has not run yet. Reports will appear here once it has.', whole:'Show all of Lebanon', pickMap:'Choose on the map', pickFrom:'Tap the map to set the start', pickTo:'Tap the map to set the destination', mapPoint:'Point on the map', needPlace:'Choose a place from the suggestions, use your location, or tap the pin button to choose a point on the map.', avoiding:'goes around the blockages', mapFailTitle:'Map not available', credits:'Map data © OpenStreetMap contributors. Route search by Valhalla on the FOSSGIS server. Both are free community services.', confirmed:'Confirmed by {n} sources', pending:'Awaiting confirmation', pendingNote:'Reported by one source only and not yet cross-checked. Not shown on the map.', away:'{n} km away', share:'Share', shareText:'{name}: {status} ({nature}), last report {t}.', nearMe:'Blockages near me', saveRoute:'Save as my route', savedRoute:'Saved. This route is checked against new blockages every time you open the site.', myRoute:'My route', remove:'Remove', show:'Show on map', reopened:'Reopened', reopenedNote:'A source reported this road open again {t}.', lOpen:'Reopened recently', refresh:'Refresh', stale:'The last update was {t}. Reports below may be out of date.',
+  demo:'Demo data. These blockages are examples, not real reports.', loadErr:'Could not load the latest reports. Check your connection and refresh.',
+  none:'No blockages reported right now', noneSub:'Nothing found in the latest news and social media check.', all:'All',
+  n_protest:'Protest', n_accident:'Accident', n_weather:'Snow or weather', n_security:'Security incident', n_roadworks:'Roadworks', n_event:'Event', n_other:'Blockage',
+  s_closed:'Closed', s_partial:'Partly closed', s_restricted:'4x4 or chains only', both:'both directions', toward:'towards {p}', approx:'Approximate location',
+  official:'Traffic Management Center', manual:'Added by the site team', sources:'{n} sources', source1:'1 source',
+  since:'First reported', last:'Last report', nature:'Reason', state:'Status', direction:'Direction',
+  back:'All blockages', altTitle:'Alternative route', altNote:'General guidance. Check the road before you go.',
+  planAround:'Route around this', openMaps:'Open in Google Maps', reports:'Reports', cleared:'Reopened recently', clearedAt:'reported open {t}',
+  unlocated:'Reported, place not pinned on the map', foot:'Collected and cross-checked automatically from news sites and public social media. Reports can still be late or wrong. Follow the security forces on the ground.',
+  from:'From', to:'To', fromPh:'Start, e.g. Jounieh', toPh:'Destination, e.g. Hamra', myLoc:'My location', useLoc:'Use my location', swap:'Swap start and destination',
+  go:'Show routes', finding:'Looking for routes…', needBoth:'Enter a start and a destination.', noRoute:'No route found. Check the place names and try again.',
+  routeErr:'Routes are not available right now.', locErr:'Your location is not available. Type your start instead.', needMap:'Route search needs the map, and the map could not load.',
+  clear:'Clear of reported blockages', passes:'Passes a blockage: {p}', allBlocked:'Every route found passes a reported blockage. Consider waiting or travelling later.',
+  min:'{n} min', hr:'{h} h {m} min', km:'{n} km', via:'via {p}', noHighway:'avoiding highways', routeHint:'Routes are checked against the blockages on the map.',
+  aboutTitle:'About this map', about1:'This map shows road blockages in Lebanon reported by news media and public social media channels: protests, accidents, snow, security incidents and roadworks.',
+  about2:'A program reads these sources every few minutes. A blockage is put on the map only once it is cross-checked: an established news outlet relays the Traffic Management Center, or at least two separate publishers report it and one of them is an established outlet. A report from a single source waits in a separate list. News described as a rumour or denied is dropped. A blockage is removed when an established outlet reports the road open, or after several hours without a new report.',
+  about3:'The cross-check is automatic; no person reviews the reports. A pin with a dashed edge marks an approximate place. Always follow instructions from the security forces.',
+  legend:'On the map', lClosed:'Closed', lPartial:'Partly closed or restricted', srcList:'Sources read in the last check', close:'Close',
+  setupTitle:'Map not set up yet', setup:'Add your Google Maps key in <code>config.js</code> to show the map. The list of blockages works without it.',
+  authFail:'Google Maps refused the key. Check the key, its allowed websites, and that Maps JavaScript API is enabled.', mapFail:'The map could not load. Check your connection and refresh.' },
+ar: { title:'طرقات لبنان', sub:'الطرق المقطوعة لحظة بلحظة', tabList:'الطرق المقطوعة', tabRoute:'ابحث عن طريق', traffic:'حركة السير',
+  checked:'آخر تحقق {t}', never:'بانتظار أول تحديث', neverSub:'لم يجرِ بعد أول تحقق من الأخبار ومواقع التواصل. ستظهر التقارير هنا فور حصوله.', whole:'أظهر كل لبنان', pickMap:'اختر على الخريطة', pickFrom:'اضغط على الخريطة لتحديد نقطة الانطلاق', pickTo:'اضغط على الخريطة لتحديد الوجهة', mapPoint:'نقطة على الخريطة', needPlace:'اختر مكاناً من الاقتراحات، أو استخدم موقعك، أو اضغط زر الدبوس لاختيار نقطة على الخريطة.', avoiding:'يتجنّب الطرق المقطوعة', mapFailTitle:'الخريطة غير متاحة', credits:'بيانات الخريطة © المساهمون في OpenStreetMap. البحث عن الطرق عبر Valhalla على خادم FOSSGIS. كلاهما خدمة مجتمعية مجانية.', confirmed:'مؤكَّد من {n} مصادر', pending:'بانتظار التأكيد', pendingNote:'ورد من مصدر واحد فقط ولم يُتحقَّق منه بعد. لا يظهر على الخريطة.', away:'على بُعد {n} كلم', share:'مشاركة', shareText:'{name}: {status} ({nature})، آخر تقرير {t}.', nearMe:'الطرق المقطوعة قربي', saveRoute:'احفظه كطريقي', savedRoute:'تم الحفظ. يُقارَن هذا الطريق بالطرق المقطوعة الجديدة كلما فتحت الموقع.', myRoute:'طريقي', remove:'إزالة', show:'أظهره على الخريطة', reopened:'أعيد فتحها', reopenedNote:'أفاد مصدر بإعادة فتح هذه الطريق {t}.', lOpen:'أعيد فتحها مؤخراً', refresh:'تحديث', stale:'آخر تحديث كان {t}. قد تكون المعلومات أدناه قديمة.',
+  demo:'بيانات تجريبية. هذه أمثلة وليست تقارير حقيقية.', loadErr:'تعذّر تحميل آخر التقارير. تحقّق من الاتصال وحدّث الصفحة.',
+  none:'لا طرق مقطوعة حالياً', noneSub:'لم يرد شيء في آخر تحقق من الأخبار ومواقع التواصل.', all:'الكل',
+  n_protest:'احتجاج', n_accident:'حادث سير', n_weather:'ثلوج أو طقس', n_security:'حادث أمني', n_roadworks:'أشغال', n_event:'مناسبة', n_other:'قطع طريق',
+  s_closed:'مقطوعة', s_partial:'مقطوعة جزئياً', s_restricted:'للدفع الرباعي أو السلاسل فقط', both:'بالاتجاهين', toward:'باتجاه {p}', approx:'الموقع تقريبي',
+  official:'غرفة التحكم المروري', manual:'أضافها فريق الموقع', sources:'{n} مصادر', source1:'مصدر واحد',
+  since:'أول تقرير', last:'آخر تقرير', nature:'السبب', state:'الحالة', direction:'الاتجاه',
+  back:'كل الطرق المقطوعة', altTitle:'طريق بديل', altNote:'إرشاد عام. تأكّد من حال الطريق قبل الانطلاق.',
+  planAround:'ابحث عن طريق بديل', openMaps:'افتح في خرائط Google', reports:'التقارير', cleared:'أعيد فتحها مؤخراً', clearedAt:'أفيد بفتحها {t}',
+  unlocated:'تقارير لم يُحدَّد موقعها على الخريطة', foot:'تُجمع المعلومات ويُتحقَّق منها تلقائياً من المواقع الإخبارية وقنوات التواصل العامة. قد تتأخر التقارير أو تخطئ مع ذلك. التزم بتعليمات القوى الأمنية على الأرض.',
+  from:'من', to:'إلى', fromPh:'نقطة الانطلاق، مثلاً جونية', toPh:'الوجهة، مثلاً الحمرا', myLoc:'موقعي', useLoc:'استخدم موقعي', swap:'بدّل الانطلاق والوجهة',
+  go:'أظهر الطرق', finding:'جارٍ البحث عن طرق…', needBoth:'أدخل نقطة الانطلاق والوجهة.', noRoute:'لم يُعثر على طريق. تحقّق من أسماء الأماكن وحاول مجدداً.',
+  routeErr:'البحث عن الطرق غير متاح حالياً.', locErr:'تعذّر تحديد موقعك. اكتب نقطة الانطلاق.', needMap:'البحث عن الطرق يحتاج إلى الخريطة، وقد تعذّر تحميلها.',
+  clear:'خالٍ من الطرق المقطوعة المبلّغ عنها', passes:'يمرّ بطريق مقطوعة: {p}', allBlocked:'كل الطرق التي وُجدت تمرّ بطريق مقطوعة. يُستحسن الانتظار أو تأجيل الرحلة.',
+  min:'{n} د', hr:'{h} س {m} د', km:'{n} كلم', via:'عبر {p}', noHighway:'من دون الأوتوستراد', routeHint:'تُقارَن الطرق بالطرق المقطوعة الظاهرة على الخريطة.',
+  aboutTitle:'عن هذه الخريطة', about1:'تعرض هذه الخريطة الطرق المقطوعة في لبنان بحسب ما تنشره وسائل الإعلام وقنوات التواصل العامة: احتجاجات، حوادث سير، ثلوج، حوادث أمنية وأشغال.',
+  about2:'يقرأ برنامج هذه المصادر كل بضع دقائق. لا تظهر الطريق المقطوعة على الخريطة إلا بعد التحقق منها: أن تنقل وسيلة إعلامية معروفة عن غرفة التحكم المروري، أو أن ينشر الخبر ناشران مختلفان على الأقل أحدهما وسيلة إعلامية معروفة. الخبر الوارد من مصدر واحد ينتظر في لائحة منفصلة. الأخبار التي تُنفى أو توصف بالشائعة تُستبعد. تُزال الطريق عن الخريطة عند إفادة وسيلة إعلامية معروفة بفتحها، أو بعد ساعات من دون تقرير جديد.',
+  about3:'التحقق آلي ولا يراجع أحد التقارير يدوياً. العلامة ذات الإطار المتقطّع تعني موقعاً تقريبياً. التزم دائماً بتعليمات القوى الأمنية.',
+  legend:'على الخريطة', lClosed:'مقطوعة', lPartial:'مقطوعة جزئياً أو مقيّدة', srcList:'المصادر في آخر تحقق', close:'إغلاق',
+  setupTitle:'الخريطة غير مفعّلة بعد', setup:'أضف مفتاح خرائط Google في <code>config.js</code> لإظهار الخريطة. لائحة الطرق المقطوعة تعمل من دونه.',
+  authFail:'رفضت خرائط Google المفتاح. تحقّق من المفتاح والمواقع المسموح بها ومن تفعيل Maps JavaScript API.', mapFail:'تعذّر تحميل الخريطة. تحقّق من الاتصال وحدّث الصفحة.' },
+fr: { title:'Routes du Liban', sub:'Les routes bloquées, en direct', tabList:'Routes coupées', tabRoute:'Trouver un itinéraire', traffic:'Trafic',
+  checked:'Vérifié {t}', never:'En attente de la première mise à jour', neverSub:'La première vérification des médias et réseaux sociaux n\'a pas encore eu lieu. Les signalements apparaîtront ici ensuite.', whole:'Afficher tout le Liban', pickMap:'Choisir sur la carte', pickFrom:'Touchez la carte pour placer le départ', pickTo:'Touchez la carte pour placer la destination', mapPoint:'Point sur la carte', needPlace:'Choisissez un lieu parmi les suggestions, utilisez votre position, ou touchez le bouton repère pour choisir un point sur la carte.', avoiding:'contourne les blocages', mapFailTitle:'Carte indisponible', credits:'Données cartographiques © les contributeurs d\'OpenStreetMap. Itinéraires par Valhalla sur le serveur FOSSGIS. Deux services communautaires gratuits.', confirmed:'Confirmé par {n} sources', pending:'En attente de confirmation', pendingNote:'Signalé par une seule source et pas encore recoupé. Non affiché sur la carte.', away:'à {n} km', share:'Partager', shareText:'{name} : {status} ({nature}), dernier signalement {t}.', nearMe:'Blocages près de moi', saveRoute:'Enregistrer comme mon trajet', savedRoute:'Enregistré. Ce trajet est comparé aux nouveaux blocages à chaque ouverture du site.', myRoute:'Mon trajet', remove:'Supprimer', show:'Afficher sur la carte', reopened:'Rouverte', reopenedNote:'Une source a signalé la réouverture de cette route {t}.', lOpen:'Rouverte récemment', refresh:'Actualiser', stale:'La dernière mise à jour date d\'{t}. Les informations peuvent être dépassées.',
+  demo:'Données de démonstration. Ces blocages sont des exemples, pas de vrais signalements.', loadErr:'Impossible de charger les derniers signalements. Vérifiez la connexion et actualisez.',
+  none:'Aucune route coupée signalée', noneSub:'Rien trouvé lors de la dernière vérification des médias et réseaux sociaux.', all:'Tout',
+  n_protest:'Manifestation', n_accident:'Accident', n_weather:'Neige ou météo', n_security:'Incident de sécurité', n_roadworks:'Travaux', n_event:'Événement', n_other:'Route coupée',
+  s_closed:'Fermée', s_partial:'Partiellement fermée', s_restricted:'4x4 ou chaînes uniquement', both:'dans les deux sens', toward:'vers {p}', approx:'Position approximative',
+  official:'Centre de gestion du trafic', manual:'Ajouté par l\'équipe du site', sources:'{n} sources', source1:'1 source',
+  since:'Premier signalement', last:'Dernier signalement', nature:'Cause', state:'État', direction:'Direction',
+  back:'Toutes les routes coupées', altTitle:'Itinéraire alternatif', altNote:'Indication générale. Vérifiez l\'état de la route avant de partir.',
+  planAround:'Contourner ce blocage', openMaps:'Ouvrir dans Google Maps', reports:'Signalements', cleared:'Rouvertes récemment', clearedAt:'signalée ouverte {t}',
+  unlocated:'Signalements non placés sur la carte', foot:'Informations collectées et recoupées automatiquement auprès des médias et des réseaux sociaux publics. Les signalements peuvent malgré tout être tardifs ou erronés. Suivez les consignes des forces de sécurité.',
+  from:'De', to:'À', fromPh:'Départ, ex. Jounieh', toPh:'Destination, ex. Hamra', myLoc:'Ma position', useLoc:'Utiliser ma position', swap:'Inverser départ et destination',
+  go:'Afficher les itinéraires', finding:'Recherche d\'itinéraires…', needBoth:'Indiquez un départ et une destination.', noRoute:'Aucun itinéraire trouvé. Vérifiez les noms et réessayez.',
+  routeErr:'Les itinéraires ne sont pas disponibles pour le moment.', locErr:'Votre position n\'est pas disponible. Saisissez le départ.', needMap:'La recherche d\'itinéraire nécessite la carte, qui n\'a pas pu se charger.',
+  clear:'Sans blocage signalé', passes:'Passe par un blocage : {p}', allBlocked:'Tous les itinéraires trouvés passent par un blocage signalé. Mieux vaut attendre ou partir plus tard.',
+  min:'{n} min', hr:'{h} h {m} min', km:'{n} km', via:'via {p}', noHighway:'sans autoroute', routeHint:'Les itinéraires sont comparés aux blocages affichés sur la carte.',
+  aboutTitle:'À propos de cette carte', about1:'Cette carte montre les routes coupées au Liban signalées par les médias et les réseaux sociaux publics : manifestations, accidents, neige, incidents de sécurité et travaux.',
+  about2:'Un programme lit ces sources toutes les quelques minutes. Un blocage n\'apparaît sur la carte qu\'après recoupement : un média établi relaie le Centre de gestion du trafic, ou au moins deux éditeurs distincts le signalent, dont un média établi. Un signalement provenant d\'une seule source attend dans une liste séparée. Les informations démenties ou qualifiées de rumeur sont écartées. Un blocage est retiré lorsqu\'un média établi annonce la réouverture, ou après plusieurs heures sans nouveau signalement.',
+  about3:'Le recoupement est automatique ; personne ne relit les signalements. Un repère au contour pointillé indique une position approximative. Suivez toujours les consignes des forces de sécurité.',
+  legend:'Sur la carte', lClosed:'Fermée', lPartial:'Partiellement fermée ou restreinte', srcList:'Sources lues lors de la dernière vérification', close:'Fermer',
+  setupTitle:'Carte non configurée', setup:'Ajoutez votre clé Google Maps dans <code>config.js</code> pour afficher la carte. La liste des blocages fonctionne sans elle.',
+  authFail:'Google Maps a refusé la clé. Vérifiez la clé, les sites autorisés et l\'activation de Maps JavaScript API.', mapFail:'La carte n\'a pas pu se charger. Vérifiez la connexion et actualisez.' }
+};
+const store = { get(k) { try { return localStorage.getItem(k); } catch { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch {} } };
+const nav = (navigator.language || 'en').slice(0, 2).toLowerCase();
+const LANG = ['ar', 'en', 'fr'].includes(store.get('rb-lang')) ? store.get('rb-lang') : (['ar', 'fr'].includes(nav) ? nav : 'en');
+const T = I18N[LANG];
+const t = (k, v) => (T[k] ?? I18N.en[k] ?? k).replace(/\{(\w+)\}/g, (_, n) => v?.[n] ?? '');
+document.documentElement.lang = LANG; document.documentElement.dir = LANG === 'ar' ? 'rtl' : 'ltr';
+
+/* ───────────── helpers ───────────── */
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const safeUrl = (u) => /^https?:\/\//i.test(String(u || '')) ? u : '';
+const ico = (n) => `<svg class="ico" aria-hidden="true"><use href="#i-${n}"/></svg>`;
+const nm = (o) => o ? (o[LANG] || o.en || o.ar || '') : '';
+const rtf = new Intl.RelativeTimeFormat(LANG, { numeric: 'auto' });
+const clock = new Intl.DateTimeFormat(LANG, { hour: '2-digit', minute: '2-digit', hour12: false, timeZone: 'Asia/Beirut' });
+function ago(iso) {
+  const d = Date.parse(iso); if (!Number.isFinite(d)) return '';
+  const m = Math.round((d - Date.now()) / 60000);
+  if (Math.abs(m) < 60) return rtf.format(m, 'minute');
+  if (Math.abs(m) < 60 * 36) return rtf.format(Math.round(m / 60), 'hour');
+  return rtf.format(Math.round(m / 1440), 'day');
+}
+const plain = (s) => String(s || '').toLowerCase().normalize('NFD').replace(/\p{Mn}/gu, '').replace(/[ىي]/g, 'ي').replace(/ة/g, 'ه').replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+const NATURES = ['protest', 'accident', 'weather', 'security', 'roadworks', 'event', 'other'];
+const natureOf = (b) => NATURES.includes(b.nature) ? b.nature : 'other';
+
+/* ───────────── state ───────────── */
+const S = { data: null, places: [], tab: 'list', filter: 'all', sel: null, loadErr: false, pins: new Map(), lines: [], routes: null, routeSel: 0, routeMsg: null, from: { text: '' }, to: { text: '' }, me: null, meDot: null, fitted: false, picking: null };
+
+/* ───────────── static labels ───────────── */
+$('t-title').textContent = t('title'); $('t-sub').textContent = t('sub'); document.title = t('title');
+$('t-tab-list').textContent = t('tabList'); $('t-tab-route').textContent = t('tabRoute'); $('t-traffic').textContent = t('traffic');
+$('aboutBtn').setAttribute('aria-label', t('aboutTitle'));
+for (const b of document.querySelectorAll('.langs button')) {
+  b.setAttribute('aria-pressed', String(b.dataset.lang === LANG));
+  b.onclick = () => { if (b.dataset.lang !== LANG) { store.set('rb-lang', b.dataset.lang); location.reload(); } };
+}
+
+/* ───────────── data ───────────── */
+/** Where to read the blockages. On a github.io address the file is read straight from the repository,
+    so a fresh collector result shows up without waiting for the site itself to be republished. */
+function dataUrls() {
+  if (DEMO) return ['data/demo.json'];
+  const out = [], m = location.hostname.match(/^([a-z0-9-]+)\.github\.io$/i), repo = location.pathname.split('/').filter(Boolean)[0];
+  if (CFG.dataUrl === 'data/roadblocks.json' && m && repo && !/\.html?$/i.test(repo)) out.push(`https://raw.githubusercontent.com/${m[1]}/${repo}/${CFG.dataBranch || 'main'}/data/roadblocks.json`);
+  out.push(CFG.dataUrl);
+  return out;
+}
+async function load() {
+  try {
+    let d = null;
+    for (const url of dataUrls()) {
+      try { const r = await fetch(url + '?t=' + Date.now(), { cache: 'no-store' }); if (r.ok) { d = await r.json(); break; } } catch {}
+    }
+    if (!d) throw new Error('no data');
+    if (d.demo) shiftDemo(d);
+    d.active = Array.isArray(d.active) ? d.active.filter(b => Number.isFinite(b.lat) && Number.isFinite(b.lng)) : [];
+    d.cleared = d.cleared || []; d.unlocated = d.unlocated || []; d.pending = d.pending || [];
+    S.data = d; S.loadErr = false;
+    if (!DEMO) store.set('rb-data', JSON.stringify(d));          // kept for visits with a weak connection
+  } catch (e) {
+    S.loadErr = true;
+    if (!S.data && !DEMO) { try { const c = JSON.parse(store.get('rb-data') || 'null'); if (c && Array.isArray(c.active)) { c.cleared = c.cleared || []; c.unlocated = c.unlocated || []; c.pending = c.pending || []; S.data = c; } } catch {} }
+  }
+  if (S.sel && !(S.data?.active.some(b => b.id === S.sel) || S.data?.cleared.some(c => 'c:' + c.id === S.sel))) S.sel = null;
+  if (!S.linked && S.data) { S.linked = true; let h = ''; try { h = decodeURIComponent(location.hash.slice(1)); } catch {} if (h && S.data.active.some(b => b.id === h)) S.sel = h; }
+  render(); syncPins();
+  if (S.routes) markRoutes(), render();
+}
+function shiftDemo(d) {                      // keep the examples looking recent
+  const off = Date.now() - Date.parse(d.checked);
+  const mv = (o, k) => { if (o && o[k]) o[k] = new Date(Date.parse(o[k]) + off).toISOString(); };
+  mv(d, 'checked'); mv(d, 'updated');
+  for (const b of d.active || []) { mv(b, 'firstSeen'); mv(b, 'lastSeen'); for (const r of b.reports || []) mv(r, 'time'); }
+  for (const c of d.cleared || []) mv(c, 'clearedAt');
+  for (const u of d.unlocated || []) mv(u, 'time');
+}
+async function loadPlaces() {
+  try { const r = await fetch('data/places.json'); S.places = await r.json(); } catch { S.places = []; }
+  $('placelist').innerHTML = S.places.map(p => `<option value="${esc(nm(p.name))}">`).join('');
+}
+
+/* ───────────── rendering ───────────── */
+function statusLine() {
+  const d = S.data, chk = d?.checked;
+  const stale = chk && Date.now() - Date.parse(chk) > 90 * 60000;
+  let h = `<div class="status${stale || !chk ? ' stale' : ''}"><span class="dot"></span><span>${chk ? esc(t('checked', { t: ago(chk) })) : esc(t('never'))}</span><button type="button" data-act="refresh">${esc(t('refresh'))}</button></div>`;
+  if (DEMO || d?.demo) h += `<p class="note demo">${ico('info')}<span>${esc(t('demo'))}</span></p>`;
+  if (S.note) h += `<p class="note warn">${ico('warn')}<span>${esc(S.note)}</span></p>`;
+  if (S.loadErr) h += `<p class="note warn">${ico('warn')}<span>${esc(t('loadErr'))}</span></p>`;
+  else if (stale) h += `<p class="note warn">${ico('warn')}<span>${esc(t('stale', { t: ago(chk) }))}</span></p>`;
+  return h;
+}
+function tags(b) {
+  let h = `<span class="tag ${esc(b.status)}">${esc(t('s_' + (['partial', 'restricted'].includes(b.status) ? b.status : 'closed')))}</span><span class="tag">${esc(t('n_' + natureOf(b)))}</span>`;
+  if (b.official) h += `<span class="tag ok">${ico('check')}${esc(t('official'))}</span>`;
+  if (b.manual) h += `<span class="tag ok">${esc(t('manual'))}</span>`;
+  else if (b.verified === false) h += `<span class="tag">${esc(t('pending'))}</span>`;
+  else if (b.sources > 1) h += `<span class="tag ok">${ico('check')}${esc(t('confirmed', { n: b.sources }))}</span>`;
+  return h;
+}
+function where(b) {
+  const bits = [];
+  if (b.dir) bits.push(t('toward', { p: nm(b.dir) }));
+  if (b.both) bits.push(t('both'));
+  return bits.join(' · ');
+}
+function listView() {
+  const d = S.data, act = d?.active || [];
+  let h = statusLine() + mineCard();
+  if (!act.length) {
+    if (d && !S.loadErr && d.checked) h += `<div class="empty"><div class="ring">${ico('check')}</div><b>${esc(t('none'))}</b><p>${esc(t('noneSub'))}</p></div>`;
+    else if (d && !S.loadErr) h += `<div class="empty"><p>${esc(t('neverSub'))}</p></div>`;
+  } else {
+    const present = NATURES.filter(n => act.some(b => natureOf(b) === n));
+    if (present.length > 1) h += `<div class="chips"><button type="button" data-filter="all" aria-pressed="${S.filter === 'all'}">${esc(t('all'))}</button>` +
+      present.map(n => `<button type="button" data-filter="${n}" aria-pressed="${S.filter === n}">${ico(n)}${esc(t('n_' + n))}</button>`).join('') + `</div>`;
+    else S.filter = 'all';
+    let shown = act.filter(b => S.filter === 'all' || natureOf(b) === S.filter);
+    if (S.me) shown = [...shown].sort((a, b) => kmFrom(a) - kmFrom(b));
+    h += `<ul class="list">` + shown.map(b => `<li><button type="button" class="item ${esc(b.status)}" data-id="${esc(b.id)}">
+      <span class="badge">${ico(natureOf(b))}</span><span style="min-width:0;flex:1"><h3>${esc(nm(b.name))}</h3>
+      <div class="meta">${esc([where(b), ago(b.lastSeen)].filter(Boolean).join(' · '))}</div><div class="tags">${S.me ? `<span class="tag dist">${esc(t('away', { n: kmText(b) }))}</span>` : ''}${tags(b)}</div></span></button></li>`).join('') + `</ul>`;
+  }
+  if (d?.pending?.length) h += `<h4 class="sec">${esc(t('pending'))}</h4><p class="msg" style="padding-top:0">${esc(t('pendingNote'))}</p><ul class="plain reports">` +
+    d.pending.map(b => { const r = b.reports?.[0] || {}, u = safeUrl(r.url); return `<li><b>${esc(nm(b.name))}</b> · ${esc(t('n_' + natureOf(b)))}<small>${u ? `<a href="${esc(u)}" target="_blank" rel="noopener noreferrer"><bdi>${esc(r.source || '')}</bdi></a>` : `<bdi>${esc(r.source || '')}</bdi>`} · ${esc(ago(b.lastSeen))}</small></li>`; }).join('') + `</ul>`;
+  if (d?.cleared?.length) h += `<h4 class="sec">${esc(t('cleared'))}</h4><ul class="plain">` + d.cleared.slice(0, 8).map(c => `<li data-id="c:${esc(c.id)}"><b>${esc(nm(c.name))}</b><small>${esc(t('clearedAt', { t: ago(c.clearedAt) }))}</small></li>`).join('') + `</ul>`;
+  if (d?.unlocated?.length) h += `<h4 class="sec">${esc(t('unlocated'))}</h4><ul class="plain reports">` + d.unlocated.map(reportLi).join('') + `</ul>`;
+  h += `<p class="foot">${esc(t('foot'))}</p>`;
+  return h;
+}
+const kmFrom = (b) => metres(S.me, b) / 1000;
+const kmText = (b) => { const k = kmFrom(b); return k < 10 ? k.toFixed(1) : String(Math.round(k)); };
+const NEAR = (b) => b.approx ? 900 : 320;                       // how close a route must pass to count as "through" a blockage
+function mine() { try { const m = JSON.parse(store.get('rb-myroute') || 'null'); return m && Array.isArray(m.path) && m.path.length > 1 ? m : null; } catch { return null; } }
+function mineCard() {
+  const m = mine(); if (!m) return '';
+  const hits = (S.data?.active || []).filter(b => distToPath(b, m.path) < NEAR(b));
+  return `<div class="mine"><div class="meta">${ico('star')}${esc(t('myRoute'))}</div><b><bdi>${esc(m.from)}</bdi> ${LANG === 'ar' ? '←' : '→'} <bdi>${esc(m.to)}</bdi></b>
+    <div class="tags">${hits.length ? `<span class="tag closed">${ico('warn')}${esc(t('passes', { p: hits.map(b => nm(b.name)).join(LANG === 'ar' ? '، ' : ', ') }))}</span>` : `<span class="tag ok">${ico('check')}${esc(t('clear'))}</span>`}</div>
+    <div class="row"><button type="button" class="link" data-act="mine-show">${esc(t('show'))}</button><button type="button" class="link" data-act="mine-del">${esc(t('remove'))}</button></div></div>`;
+}
+function clearedView(c) {
+  return `<button type="button" class="back" data-act="back">${ico('back')}${esc(t('back'))}</button><div class="detail"><h2>${esc(nm(c.name))}</h2>
+    <div class="tags"><span class="tag ok">${ico('check')}${esc(t('reopened'))}</span></div><p class="msg">${esc(t('reopenedNote', { t: ago(c.clearedAt) }))}</p>` +
+    (c.report ? `<h4 class="sec">${esc(t('reports'))}</h4><ul class="plain reports">${reportLi(c.report)}</ul>` : '') + `<p class="foot">${esc(t('foot'))}</p></div>`;
+}
+function reportLi(r) {
+  const u = safeUrl(r.url), ti = `<bdi>${esc(r.title)}</bdi>`;
+  return `<li>${u ? `<a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${ti}</a>` : ti}<small>${esc(r.source || '')} · ${esc(ago(r.time))}</small></li>`;
+}
+const shareUrl = (b) => location.origin + location.pathname + '#' + encodeURIComponent(b.id);
+const shareText = (b) => t('shareText', { name: nm(b.name), status: t('s_' + (['partial', 'restricted'].includes(b.status) ? b.status : 'closed')), nature: t('n_' + natureOf(b)), t: ago(b.lastSeen) });
+function detailView(b) {
+  const g = `https://www.google.com/maps/search/?api=1&query=${b.lat},${b.lng}`;
+  let h = `<button type="button" class="back" data-act="back">${ico('back')}${esc(t('back'))}</button><div class="detail"><h2>${esc(nm(b.name))}</h2><div class="tags">${tags(b)}</div>`;
+  h += `<dl class="kv"><dt>${esc(t('state'))}</dt><dd>${esc(t('s_' + (['partial', 'restricted'].includes(b.status) ? b.status : 'closed')))}</dd><dt>${esc(t('nature'))}</dt><dd>${esc(t('n_' + natureOf(b)))}</dd>`;
+  if (where(b)) h += `<dt>${esc(t('direction'))}</dt><dd>${esc(where(b))}</dd>`;
+  h += `<dt>${esc(t('since'))}</dt><dd>${esc(clock.format(new Date(b.firstSeen)))} · ${esc(ago(b.firstSeen))}</dd><dt>${esc(t('last'))}</dt><dd>${esc(clock.format(new Date(b.lastSeen)))} · ${esc(ago(b.lastSeen))}</dd></dl>`;
+  if (b.approx) h += `<p class="note warn">${ico('warn')}<span>${esc(t('approx'))}</span></p>`;
+  if (b.note && nm(b.note)) h += `<p class="note demo">${ico('info')}<span>${esc(nm(b.note))}</span></p>`;
+  if (b.detour && nm(b.detour)) h += `<div class="alt"><b>${ico('route')}${esc(t('altTitle'))}</b>${esc(nm(b.detour))}<small>${esc(t('altNote'))}</small></div>`;
+  h += `<div class="btns"><button type="button" class="btn pri" data-act="plan">${ico('route')}${esc(t('planAround'))}</button><a class="btn sec" href="${esc(g)}" target="_blank" rel="noopener noreferrer">${ico('ext')}${esc(t('openMaps'))}</a>
+    <a class="btn sec" data-act="share" href="${esc('https://wa.me/?text=' + encodeURIComponent(shareText(b) + '\n' + shareUrl(b)))}" target="_blank" rel="noopener noreferrer">${ico('share')}${esc(t('share'))}</a></div>`;
+  if (b.reports?.length) h += `<h4 class="sec">${esc(t('reports'))}</h4><ul class="plain reports">` + b.reports.map(reportLi).join('') + `</ul>`;
+  return h + `<p class="foot">${esc(t('foot'))}</p></div>`;
+}
+function fmtDur(s) { const m = Math.max(1, Math.round(s / 60)); return m < 60 ? t('min', { n: m }) : t('hr', { h: Math.floor(m / 60), m: m % 60 }); }
+function routeView() {
+  let h = `<form id="rf" class="fields" autocomplete="off">
+    <div class="field"><label for="from">${esc(t('from'))}</label><input id="from" list="placelist" placeholder="${esc(t('fromPh'))}" value="${esc(S.from.text)}" enterkeyhint="next"><button type="button" data-act="pick-from" aria-label="${esc(t('pickMap'))}" title="${esc(t('pickMap'))}">${ico('pin')}</button><button type="button" data-act="locate" aria-label="${esc(t('useLoc'))}" title="${esc(t('useLoc'))}">${ico('locate')}</button></div>
+    <div class="field"><label for="to">${esc(t('to'))}</label><input id="to" list="placelist" placeholder="${esc(t('toPh'))}" value="${esc(S.to.text)}" enterkeyhint="search"><button type="button" data-act="pick-to" aria-label="${esc(t('pickMap'))}" title="${esc(t('pickMap'))}">${ico('pin')}</button><button type="button" data-act="swap" aria-label="${esc(t('swap'))}" title="${esc(t('swap'))}">${ico('swap')}</button></div>
+    <button type="submit" class="btn pri" style="flex:none;width:100%">${ico('route')}${esc(t('go'))}</button></form>`;
+  if (S.routeMsg) h += `<p class="msg${S.routeMsg.err ? ' err' : ''}">${esc(S.routeMsg.text)}</p>`;
+  else if (!S.routes) h += `<p class="msg">${esc(t('routeHint'))}</p>`;
+  if (S.routes?.length) {
+    if (S.routes.every(r => r.hits.length)) h += `<p class="note warn">${ico('warn')}<span>${esc(t('allBlocked'))}</span></p>`;
+    h += `<div class="routes">` + S.routes.map((r, i) => `<button type="button" class="rt" data-route="${i}" aria-pressed="${i === S.routeSel}">
+      <div class="top"><span class="dur">${esc(fmtDur(r.seconds))}</span><span class="km">${esc(t('km', { n: (r.meters / 1000).toFixed(r.meters < 20000 ? 1 : 0) }))}</span></div>
+      ${r.label || r.noHighway || r.avoided ? `<div class="via">${esc([r.label ? t('via', { p: r.label }) : '', r.noHighway ? t('noHighway') : '', r.avoided ? t('avoiding') : ''].filter(Boolean).join(' · '))}</div>` : ''}
+      <div class="tags">${r.hits.length ? `<span class="tag closed">${ico('warn')}${esc(t('passes', { p: r.hits.map(b => nm(b.name)).join(LANG === 'ar' ? '، ' : ', ') }))}</span>` : `<span class="tag ok">${ico('check')}${esc(t('clear'))}</span>`}</div></button>`).join('') + `</div>`;
+    const r = S.routes[S.routeSel];
+    if (r) h += `<div class="btns"><a class="btn sec" href="${esc(r.link || gmapsDir(r))}" target="_blank" rel="noopener noreferrer">${ico('ext')}${esc(t('openMaps'))}</a>` +
+      (r.mine ? '' : `<button type="button" class="btn sec" data-act="mine-save">${ico('star')}${esc(t('saveRoute'))}</button>`) + `</div>` + (S.savedNote ? `<p class="msg">${esc(t('savedRoute'))}</p>` : '');
+  }
+  return h + `<p class="foot">${esc(t('foot'))}</p>`;
+}
+function render() {
+  const n = S.data?.active.length || 0;
+  $('count').textContent = n; $('count').classList.toggle('zero', !n);
+  $('tabList').setAttribute('aria-selected', String(S.tab === 'list')); $('tabRoute').setAttribute('aria-selected', String(S.tab === 'route'));
+  const keep = S.tab === 'route' && document.activeElement && ['from', 'to'].includes(document.activeElement.id) ? document.activeElement.id : null;
+  if (S.tab === 'route') { const f = $('from'), o = $('to'); if (f && f.value !== S.from.text) S.from = { text: f.value }; if (o && o.value !== S.to.text) S.to = { text: o.value }; }
+  const b = S.sel && S.data?.active.find(x => x.id === S.sel);
+  const c = S.sel && S.sel.startsWith('c:') && S.data?.cleared.find(x => 'c:' + x.id === S.sel);
+  $('body').innerHTML = S.tab === 'route' ? routeView() : b ? detailView(b) : c ? clearedView(c) : listView();
+  if (keep) { const el = $(keep); el.focus(); el.setSelectionRange(el.value.length, el.value.length); }
+}
+
+/* ───────────── interactions ───────────── */
+$('body').addEventListener('click', (e) => {
+  const el = e.target.closest('[data-id],[data-act],[data-filter],[data-route]'); if (!el) return;
+  if (el.dataset.id) select(el.dataset.id, true);
+  else if (el.dataset.filter) { S.filter = el.dataset.filter; render(); syncPins(); }
+  else if (el.dataset.route) { S.routeSel = +el.dataset.route; drawRoutes(); render(); }
+  else if (el.dataset.act === 'back') { S.sel = null; render(); syncPins(); }
+  else if (el.dataset.act === 'refresh') load();
+  else if (el.dataset.act === 'plan') { S.tab = 'route'; render(); setSheet('mid'); const b = S.data.active.find(x => x.id === S.sel); if (b && !S.to.text) $('to').focus(); else $('from').focus(); }
+  else if (el.dataset.act === 'locate') locate();
+  else if (el.dataset.act === 'share') { const b = S.data.active.find(x => x.id === S.sel); if (b && navigator.share) { e.preventDefault(); navigator.share({ title: t('title'), text: shareText(b), url: shareUrl(b) }).catch(() => {}); } }
+  else if (el.dataset.act === 'mine-save') { const r = S.routes?.[S.routeSel]; if (r) { const step = Math.max(1, Math.ceil(r.path.length / 160)); const e2 = S.routeEnds || {};
+      store.set('rb-myroute', JSON.stringify({ from: e2.o?.label || S.from.text, to: e2.d?.label || S.to.text, path: r.path.filter((_, i) => i % step === 0 || i === r.path.length - 1).map(p => ({ lat: +p.lat.toFixed(5), lng: +p.lng.toFixed(5) })), meters: r.meters, seconds: r.seconds, label: r.label, link: gmapsDir(r) }));
+      S.savedNote = true; render(); } }
+  else if (el.dataset.act === 'mine-del') { try { localStorage.removeItem('rb-myroute'); } catch {} render(); }
+  else if (el.dataset.act === 'mine-show') { const m = mine(); if (m) { S.routes = [{ ...m, mine: true, hits: [] }]; markRoutes(); S.routeSel = 0; S.routeMsg = null; S.savedNote = false; S.from = { text: m.from, loc: m.path[0] }; S.to = { text: m.to, loc: m.path[m.path.length - 1] }; S.tab = 'route'; S.sel = null; render(); syncPins(); drawRoutes(true); } }
+  else if (el.dataset.act === 'swap') { const f = { ...S.from, text: $('from').value }, o = { ...S.to, text: $('to').value }; S.from = o; S.to = f; $('from').value = o.text; $('to').value = f.text; }
+  else if (el.dataset.act === 'pick-from') pickStart('from');
+  else if (el.dataset.act === 'pick-to') pickStart('to');
+});
+$('body').addEventListener('submit', (e) => { if (e.target.id === 'rf') { e.preventDefault(); findRoutes(); } });
+$('body').addEventListener('input', (e) => { if (e.target.id === 'from') S.from = { text: e.target.value }; if (e.target.id === 'to') S.to = { text: e.target.value }; });
+$('tabList').onclick = () => { S.tab = 'list'; render(); if (sheetAt() === 'peek') setSheet('mid'); };
+$('tabRoute').onclick = () => { S.tab = 'route'; render(); if (sheetAt() === 'peek') setSheet('mid'); };
+function select(id, pan) {
+  S.sel = id; S.tab = 'list'; render(); syncPins(); $('body').scrollTop = 0;
+  if (sheetAt() !== 'mid' && !wide()) setSheet('mid');
+  const b = S.data.active.find(x => x.id === id) || S.data.cleared.find(x => 'c:' + x.id === id);
+  if (b && pan && M) M.pan({ lat: b.lat, lng: b.lng }, 13, wide() ? 0 : sheetPx() / 2 - 20);
+}
+
+/* about */
+function openAbout() {
+  const src = (S.data?.sources || []).map(s => `<li><bdi>${esc(s)}</bdi></li>`).join('');
+  $('aboutBody').innerHTML = `<h2 id="aboutTitle">${esc(t('aboutTitle'))}</h2><p>${esc(t('about1'))}</p><p>${esc(t('about2'))}</p>
+    <h4 class="sec">${esc(t('legend'))}</h4><div class="legend"><span><i>${ico('other')}</i>${esc(t('lClosed'))}</span><span><i class="a">${ico('other')}</i>${esc(t('lPartial'))}</span><span><i style="background:#17876A">${ico('check')}</i>${esc(t('lOpen'))}</span>` +
+    NATURES.map(n => `<span><i style="background:var(--asphalt)">${ico(n)}</i>${esc(t('n_' + n))}</span>`).join('') + `</div><p>${esc(t('about3'))}</p>` +
+    (src ? `<h4 class="sec">${esc(t('srcList'))}</h4><ul>${src}</ul>` : '') + `<p class="foot" style="margin-top:6px">${esc(t('credits'))}</p>` + `<div class="btns"><button type="button" class="btn pri" id="aboutClose">${esc(t('close'))}</button></div>`;
+  $('about').classList.add('open'); $('aboutClose').focus();
+  $('aboutClose').onclick = closeAbout;
+}
+function closeAbout() { $('about').classList.remove('open'); $('aboutBtn').focus(); }
+$('aboutBtn').onclick = openAbout;
+$('about').addEventListener('click', (e) => { if (e.target === $('about')) closeAbout(); });
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && $('about').classList.contains('open')) closeAbout(); });
+
+/* sheet: three heights on phones, dragged by the handle or the tabs row */
+const wide = () => matchMedia('(min-width:860px)').matches;
+const SNAP = { peek: () => 118, mid: () => Math.round(innerHeight * 0.46), full: () => innerHeight - 54 - 10 };
+let sheetState = 'mid';
+const sheetAt = () => sheetState;
+const sheetPx = () => wide() ? 0 : $('sheet').getBoundingClientRect().height;
+function setSheet(s) { sheetState = s; $('sheet').style.height = SNAP[s]() + 'px'; }
+(function drag() {
+  const sh = $('sheet'); let y0 = null, h0 = 0, moved = false;
+  const down = (e) => { if (wide() || e.target.closest('.tabs button')) return; y0 = e.clientY; h0 = sh.getBoundingClientRect().height; moved = false; sh.classList.add('drag'); e.currentTarget.setPointerCapture(e.pointerId); };
+  const move = (e) => { if (y0 == null) return; const dy = y0 - e.clientY; if (Math.abs(dy) > 4) moved = true; sh.style.height = Math.max(90, Math.min(SNAP.full(), h0 + dy)) + 'px'; };
+  const up = () => { if (y0 == null) return; y0 = null; sh.classList.remove('drag');
+    const h = sh.getBoundingClientRect().height;
+    if (!moved) return setSheet(sheetState === 'peek' ? 'mid' : sheetState === 'mid' ? 'full' : 'peek');
+    setSheet(Object.keys(SNAP).reduce((a, k) => Math.abs(SNAP[k]() - h) < Math.abs(SNAP[a]() - h) ? k : a, 'mid')); };
+  for (const el of [$('grab'), document.querySelector('.tabs')]) { el.addEventListener('pointerdown', down); el.addEventListener('pointermove', move); el.addEventListener('pointerup', up); el.addEventListener('pointercancel', up); }
+  addEventListener('resize', () => { if (wide()) sh.style.height = ''; else setSheet(sheetState); });
+  if (!wide()) setSheet('mid');
+})();
+
+/* ───────────── map ─────────────
+   Two engines behind one small interface (M): the free one (Leaflet + OpenStreetMap, no key, no account)
+   and Google Maps, used only when a key is set in config.js. */
+let M = null;
+function mapMessage(title, html) { const m = $('mapmsg'); m.hidden = false; m.firstElementChild.innerHTML = `<b>${esc(title)}</b>${html}`; }
+
+function freeEngine(holder) {
+  const map = L.map(holder, { center: [LB.center.lat, LB.center.lng], zoom: wide() ? 9 : 8, minZoom: 7, maxZoom: 19, zoomControl: false, attributionControl: false,
+    maxBounds: [[32.2, 33.9], [35.6, 37.8]], maxBoundsViscosity: 0.6 });
+  L.tileLayer(CFG.tileUrl, { maxZoom: 19, attribution: CFG.tileAttribution }).addTo(map);
+  L.control.attribution({ position: 'topleft', prefix: false }).addTo(map);
+  if (wide()) L.control.zoom({ position: 'bottomright' }).addTo(map);
+  return {
+    kind: 'free',
+    pin(pos, el, z) { const m = L.marker([pos.lat, pos.lng], { icon: L.divIcon({ html: el, className: 'pinbox', iconSize: [0, 0] }), zIndexOffset: z || 0, keyboard: false }).addTo(map);
+      L.DomEvent.disableClickPropagation(el); return { remove: () => m.remove() }; },
+    line(path, o) { const l = L.polyline(path.map(p => [p.lat, p.lng]), { color: o.color, weight: o.weight, opacity: o.opacity ?? 1, interactive: !!o.onClick, lineCap: 'round', lineJoin: 'round' }).addTo(map);
+      if (o.onClick) l.on('click', (e) => { L.DomEvent.stopPropagation(e); o.onClick(); }); return { remove: () => l.remove() }; },
+    fit(pts, p) { map.fitBounds(L.latLngBounds(pts.map(q => [q.lat, q.lng])), { paddingTopLeft: [p.left, p.top], paddingBottomRight: [p.right, p.bottom], maxZoom: 15 }); },
+    pan(pos, minZoom, dy) { const z = Math.max(map.getZoom(), minZoom || 0); map.setView(map.unproject(map.project([pos.lat, pos.lng], z).add([0, dy || 0]), z), z); },
+    zoom: () => map.getZoom(),
+    onClick(fn) { map.on('click', (e) => fn({ lat: e.latlng.lat, lng: e.latlng.lng })); },
+    onZoom(fn) { map.on('zoomend', fn); },
+    resize() { map.invalidateSize(); },
+  };
+}
+
+async function googleEngine(holder) {
+  window.gm_authFailure = () => { M = null; $('maptools').hidden = true; holder.remove(); mapMessage(t('setupTitle'), esc(t('authFail'))); };
+  if (!window.google?.maps?.importLibrary) {
+    (g=>{var h,a,k,p="The Google Maps JavaScript API",c="google",l="importLibrary",q="__ib__",m=document,b=window;b=b[c]||(b[c]={});var d=b.maps||(b.maps={}),r=new Set,e=new URLSearchParams,u=()=>h||(h=new Promise(async(f,n)=>{await (a=m.createElement("script"));e.set("libraries",[...r]+"");for(k in g)e.set(k.replace(/[A-Z]/g,t=>"_"+t[0].toLowerCase()),g[k]);e.set("callback",c+".maps."+q);a.src=`https://maps.${c}apis.com/maps/api/js?`+e;d[q]=f;a.onerror=()=>h=n(Error(p+" could not load."));a.nonce=m.querySelector("script[nonce]")?.nonce||"";m.head.append(a)}));d[l]?console.warn(p+" only loads once. Ignoring:",g):d[l]=(f,...n)=>r.add(f)&&u().then(()=>d[l](f,...n))})
+    ({ key: CFG.googleMapsKey, v: 'weekly', language: LANG, region: 'LB' });
+  }
+  const { Map, OverlayView } = await google.maps.importLibrary('maps');
+  const map = new Map(holder, { center: LB.center, zoom: wide() ? 9 : 8, minZoom: 7, disableDefaultUI: true, zoomControl: wide(), gestureHandling: 'greedy', clickableIcons: false,
+    restriction: { latLngBounds: { north: 35.6, south: 32.2, west: 33.9, east: 37.8 }, strictBounds: false } });
+  class Pin extends OverlayView {
+    constructor(pos, el) { super(); this.pos = pos; this.el = el; }
+    onAdd() { this.getPanes().overlayMouseTarget.appendChild(this.el); if (OverlayView.preventMapHitsFrom) OverlayView.preventMapHitsFrom(this.el); }
+    draw() { const pr = this.getProjection(); if (!pr) return; const p = pr.fromLatLngToDivPixel(new google.maps.LatLng(this.pos.lat, this.pos.lng)); if (p) { this.el.style.left = p.x + 'px'; this.el.style.top = p.y + 'px'; } }
+    onRemove() { this.el.remove(); }
+  }
+  let traffic = null;
+  return {
+    kind: 'google',
+    pin(pos, el) { const p = new Pin(pos, el); p.setMap(map); return { remove: () => p.setMap(null) }; },
+    line(path, o) { const l = new google.maps.Polyline({ path, map, strokeColor: o.color, strokeOpacity: o.opacity ?? 1, strokeWeight: o.weight, zIndex: o.z, clickable: !!o.onClick });
+      if (o.onClick) l.addListener('click', o.onClick); return { remove: () => l.setMap(null) }; },
+    fit(pts, p) { const bb = new google.maps.LatLngBounds(); pts.forEach(q => bb.extend(q)); map.fitBounds(bb, p); },
+    pan(pos, minZoom, dy) { map.panTo(pos); if ((map.getZoom() ?? 9) < (minZoom || 0)) map.setZoom(minZoom); if (dy) map.panBy(0, dy); },
+    zoom: () => map.getZoom() ?? 9,
+    onClick(fn) { map.addListener('click', (e) => fn(e?.latLng ? { lat: e.latLng.lat(), lng: e.latLng.lng() } : null)); },
+    onZoom(fn) { map.addListener('zoom_changed', fn); },
+    traffic(on) { traffic = traffic || new google.maps.TrafficLayer(); traffic.setMap(on ? map : null); },
+    resize() {},
+  };
+}
+
+async function initMap() {
+  const holder = document.createElement('div'); holder.style.cssText = 'position:absolute;inset:0'; holder.dir = 'ltr'; $('map').prepend(holder);
+  try {
+    const useGoogle = !!CFG.googleMapsKey || !!window.google?.maps?.importLibrary;
+    if (!useGoogle && !window.L) throw new Error('map library missing');
+    M = useGoogle ? await googleEngine(holder) : freeEngine(holder);
+  } catch (e) { M = null; holder.remove(); return mapMessage(t('mapFailTitle'), esc(t('mapFail'))); }
+  $('maptools').hidden = false; $('trafficBtn').hidden = !M.traffic;
+  $('homeBtn').setAttribute('aria-label', t('whole')); $('homeBtn').title = t('whole');
+  $('nearBtn').setAttribute('aria-label', t('nearMe')); $('nearBtn').title = t('nearMe');
+  M.onClick((pos) => {
+    if (S.picking && pos) return pickDone(pos);
+    if (S.sel) { S.sel = null; render(); syncPins(); }
+  });
+  let zt; M.onZoom(() => { clearTimeout(zt); zt = setTimeout(syncPins, 150); });
+  if (S.me) setMe(S.me);
+  const b = S.sel && S.data?.active.find(x => x.id === S.sel);
+  if (b) { S.fitted = true; M.pan({ lat: b.lat, lng: b.lng }, 13, wide() ? 0 : sheetPx() / 2 - 20); }
+  syncPins(); showWhole(false);
+}
+const LBBOX = [{ lat: LB.bounds.north, lng: LB.bounds.west }, { lat: LB.bounds.south, lng: LB.bounds.east }];
+const padding = (extra = 40) => ({ top: extra + 10, right: extra, left: extra, bottom: extra + sheetPx() });
+function showWhole(force) {
+  if (!M || !S.data || (!force && S.fitted)) return;
+  S.fitted = true;
+  const act = S.data.active || [];
+  if (force || !act.length) M.fit(LBBOX, padding());
+  else if (act.length === 1) M.pan({ lat: act[0].lat, lng: act[0].lng }, 12, wide() ? 0 : sheetPx() / 2 - 20);
+  else M.fit(act, padding(50));
+}
+function syncPins() {
+  if (!M) return;
+  for (const pin of S.pins.values()) pin.remove(); S.pins.clear();
+  const listing = S.tab === 'list';
+  const items = (S.data?.active || []).filter(b => !listing || S.filter === 'all' || natureOf(b) === S.filter || b.id === S.sel).map(b => ({ b, key: b.id, lat: b.lat, lng: b.lng }));
+  if (!listing || S.filter === 'all') for (const c of S.data?.cleared || []) if (Number.isFinite(c.lat) && Number.isFinite(c.lng)) items.push({ b: c, key: 'c:' + c.id, lat: c.lat, lng: c.lng, open: true });
+  // when zoomed out, blockages that would overlap are shown as one numbered pin
+  const z = M.zoom(), sc = 256 * 2 ** z, groups = [];
+  const px = (i) => { const sn = Math.sin(i.lat * Math.PI / 180); return [(i.lng + 180) / 360 * sc, (0.5 - Math.log((1 + sn) / (1 - sn)) / (4 * Math.PI)) * sc]; };
+  for (const it of items) {
+    const p = px(it), solo = z >= 12 || it.open || it.key === S.sel;
+    const g = solo ? null : groups.find(g => !g.solo && Math.hypot(g.x - p[0], g.y - p[1]) < 40);
+    if (g) g.m.push(it); else groups.push({ x: p[0], y: p[1], m: [it], solo });
+  }
+  for (const g of groups) {
+    const el = document.createElement('button'); el.type = 'button';
+    let pos, key, zi = 0;
+    if (g.m.length > 1) {
+      pos = { lat: g.m.reduce((a, i) => a + i.lat, 0) / g.m.length, lng: g.m.reduce((a, i) => a + i.lng, 0) / g.m.length }; key = 'g:' + g.m[0].key; zi = 200;
+      el.className = 'pin cluster' + (g.m.every(i => ['partial', 'restricted'].includes(i.b.status)) ? ' partial' : '');
+      el.textContent = g.m.length; el.setAttribute('aria-label', g.m.map(i => nm(i.b.name)).join(', '));
+      el.addEventListener('click', (e) => { e.stopPropagation(); M.fit(g.m, padding(70)); });
+    } else {
+      const it = g.m[0], b = it.b; pos = { lat: it.lat, lng: it.lng }; key = it.key;
+      if (it.open) { el.className = 'pin open' + (key === S.sel ? ' sel' : ''); el.innerHTML = ico('check'); el.setAttribute('aria-label', nm(b.name) + ' – ' + t('reopened')); zi = -100; }
+      else {
+        const fresh = Date.now() - Date.parse(b.lastSeen) < 30 * 60000;
+        el.className = `pin ${['partial', 'restricted'].includes(b.status) ? b.status : 'closed'}${b.approx ? ' approx' : ''}${key === S.sel ? ' sel' : ''}${fresh ? ' fresh' : ''}`;
+        el.innerHTML = ico(natureOf(b)); el.setAttribute('aria-label', nm(b.name) + ' – ' + t('n_' + natureOf(b)));
+      }
+      if (key === S.sel) zi = 500;
+      el.addEventListener('click', (e) => { e.stopPropagation(); if (S.picking) return pickDone(pos); select(key, true); });
+    }
+    S.pins.set(key, M.pin(pos, el, zi));
+  }
+  showWhole(false);
+}
+$('trafficBtn').onclick = () => { if (!M?.traffic) return; const on = $('trafficBtn').getAttribute('aria-pressed') !== 'true'; $('trafficBtn').setAttribute('aria-pressed', String(on)); M.traffic(on); };
+$('homeBtn').onclick = () => showWhole(true);
+
+/* ───────────── routes ───────────── */
+const pt = (p) => ({ lat: typeof p.lat === 'function' ? p.lat() : p.lat, lng: typeof p.lng === 'function' ? p.lng() : p.lng });
+function metres(a, b) { const R = 6371000, x = (b.lng - a.lng) * Math.PI / 180 * Math.cos((a.lat + b.lat) * Math.PI / 360), y = (b.lat - a.lat) * Math.PI / 180; return Math.sqrt(x * x + y * y) * R; }
+function distToPath(p, path) {            // metres from a point to a polyline
+  const k = Math.cos(p.lat * Math.PI / 180), X = (q) => (q.lng - p.lng) * k * 111320, Y = (q) => (q.lat - p.lat) * 110540;
+  let best = Infinity;
+  for (let i = 0; i < path.length - 1; i++) {
+    const ax = X(path[i]), ay = Y(path[i]), bx = X(path[i + 1]), by = Y(path[i + 1]), dx = bx - ax, dy = by - ay, L2 = dx * dx + dy * dy;
+    const u = L2 ? Math.max(0, Math.min(1, -(ax * dx + ay * dy) / L2)) : 0;
+    best = Math.min(best, Math.hypot(ax + u * dx, ay + u * dy));
+  }
+  return best;
+}
+function markRoutes() {
+  const act = S.data?.active || [];
+  for (const r of S.routes || []) r.hits = act.filter(b => distToPath(b, r.path) < NEAR(b));
+}
+/** Where a typed start or destination is: a point picked on the map, the visitor's position, or a known place. */
+function resolve(side) {
+  const text = side.text.trim();
+  if (side.loc) return { loc: side.loc, label: text };
+  const q = plain(text);
+  const p = S.places.find(p => [p.name.en, p.name.ar, p.name.fr, ...(p.ar || []), ...(p.latin || [])].some(n => plain(n) === q))
+    || (q.length >= 3 && S.places.find(p => [p.name.en, p.name.ar, p.name.fr].some(n => plain(n).startsWith(q))));
+  if (p) return { loc: { lat: p.lat, lng: p.lng }, label: nm(p.name) };
+  if (M?.kind === 'google') return { loc: /lebanon|liban|لبنان/i.test(text) ? text : text + (LANG === 'ar' ? '، لبنان' : LANG === 'fr' ? ', Liban' : ', Lebanon'), label: text };
+  return null;                             // the free map has no address search: the form asks for a listed place or a map point
+}
+
+/* free route search: the public Valhalla server run by FOSSGIS on OpenStreetMap data */
+function shape6(s) {                       // decodes Valhalla's route line
+  const out = []; let i = 0, lat = 0, lng = 0;
+  while (i < s.length) { for (const k of [0, 1]) { let r = 0, sh = 0, b; do { b = s.charCodeAt(i++) - 63; r |= (b & 31) << sh; sh += 5; } while (b >= 32); const d = r & 1 ? ~(r >> 1) : r >> 1; if (k) lng += d; else lat += d; }
+    out.push({ lat: lat / 1e6, lng: lng / 1e6 }); }
+  return out;
+}
+const ring = (c, r) => Array.from({ length: 9 }, (_, i) => { const a = i % 8 * Math.PI / 4; return [+(c.lng + r * Math.cos(a) / (111320 * Math.cos(c.lat * Math.PI / 180))).toFixed(6), +(c.lat + r * Math.sin(a) / 110540).toFixed(6)]; });
+async function askFree(o, d, avoid) {
+  const q = { locations: [{ lat: o.lat, lon: o.lng }, { lat: d.lat, lon: d.lng }], costing: 'auto', units: 'kilometers', alternates: avoid ? 0 : 2 };
+  if (avoid) q.exclude_polygons = avoid.map(b => ring(b, b.approx ? 450 : 300));
+  const r = await fetch(CFG.routingUrl.replace(/\/$/, '') + '/route?json=' + encodeURIComponent(JSON.stringify(q)));
+  const j = await r.json().catch(() => null);
+  if (!r.ok || !j?.trip) throw Object.assign(new Error(j?.error || 'routing failed'), { code: [171, 442, 170].includes(j?.error_code) ? 'NOT_FOUND' : 'FAIL' });
+  return [j.trip, ...(j.alternates || []).map(a => a.trip)].filter(Boolean).map(tr => {
+    const mans = tr.legs.flatMap(l => l.maneuvers || []).filter(m => m.street_names?.length).sort((a, b) => b.length - a.length);
+    return { path: tr.legs.flatMap(l => shape6(l.shape)), meters: tr.summary.length * 1000, seconds: tr.summary.time, label: mans[0]?.street_names[0] || '', avoided: !!avoid };
+  }).filter(r => r.path.length > 1);
+}
+async function askGoogle(o, d, noHighway) {
+  // 1) the current Routes library   2) the older Directions service, for keys that only have that enabled
+  try {
+    const { Route } = await google.maps.importLibrary('routes');
+    const base = { origin: o, destination: d, travelMode: 'DRIVING', computeAlternativeRoutes: true, region: 'lb' };
+    if (noHighway) base.routeModifiers = { avoidHighways: true };
+    let res;
+    try { res = await Route.computeRoutes({ ...base, fields: ['path', 'distanceMeters', 'durationMillis', 'description'] }); }
+    catch (e1) { res = await Route.computeRoutes({ ...base, fields: ['path'] }); }
+    return (res.routes || []).map(r => { const path = (r.path || []).map(pt); const m = r.distanceMeters ?? path.reduce((s, p, i) => i ? s + metres(path[i - 1], p) : 0, 0);
+      return { path, meters: m, seconds: r.durationMillis != null ? r.durationMillis / 1000 : m / 12.5, label: r.description || '', noHighway }; }).filter(r => r.path.length > 1);
+  } catch (e) {
+    const res = await new google.maps.DirectionsService().route({ origin: o, destination: d, travelMode: 'DRIVING', provideRouteAlternatives: true, avoidHighways: !!noHighway, region: 'lb' });
+    return (res.routes || []).map(r => ({ path: (r.overview_path || []).map(pt), meters: r.legs.reduce((s, l) => s + l.distance.value, 0), seconds: r.legs.reduce((s, l) => s + l.duration.value, 0), label: r.summary || '', noHighway })).filter(r => r.path.length > 1);
+  }
+}
+async function findRoutes() {
+  S.from.text = $('from').value.trim(); S.to.text = $('to').value.trim();
+  if (!S.from.text || !S.to.text) { S.routeMsg = { text: t('needBoth'), err: true }; return render(); }
+  if (!M) { S.routeMsg = { text: t('needMap'), err: true }; return render(); }
+  const o = resolve(S.from), d = resolve(S.to);
+  if (!o || !d) { S.routeMsg = { text: t('needPlace'), err: true }; return render(); }
+  S.routeMsg = { text: t('finding') }; S.routes = null; S.savedNote = false; clearLines(); render();
+  const google_ = M.kind === 'google', same = (a, r) => Math.abs(a.meters - r.meters) < 150 && Math.abs(a.seconds - r.seconds) < 45;
+  try {
+    const routes = google_ ? await askGoogle(o.loc, d.loc, false) : await askFree(o.loc, d.loc, null);
+    S.routes = routes; markRoutes();
+    if (routes.length && routes.every(r => r.hits.length)) {            // everything is blocked: ask for a way around
+      try {
+        const best = [...routes].sort((a, b) => a.hits.length - b.hits.length || a.seconds - b.seconds)[0];
+        const extra = google_ ? await askGoogle(o.loc, d.loc, true) : await askFree(o.loc, d.loc, best.hits.slice(0, 4));
+        for (const r of extra) if (!routes.some(x => same(x, r))) routes.push(r);
+      } catch {}
+      markRoutes();
+    }
+    routes.sort((a, b) => (a.hits.length - b.hits.length) || (a.seconds - b.seconds));
+    S.routes = routes.slice(0, 4); S.routeSel = 0; S.routeEnds = { o, d };
+    S.routeMsg = routes.length ? null : { text: t('noRoute'), err: true };
+  } catch (e) {
+    S.routes = null; S.routeMsg = { text: /ZERO_RESULTS|NOT_FOUND|not found/i.test(String(e?.code || e?.message || e)) ? t('noRoute') : t('routeErr'), err: true };
+  }
+  render(); drawRoutes(true);
+}
+function clearLines() { S.lines.forEach(l => l.remove()); S.lines = []; }
+function drawRoutes(fit) {
+  clearLines(); if (!M || !S.routes?.length) return;
+  S.routes.forEach((r, i) => { if (i !== S.routeSel) S.lines.push(M.line(r.path, { color: '#7B8794', opacity: .75, weight: 5, z: 1, onClick: () => { S.routeSel = i; drawRoutes(); render(); } })); });
+  const r = S.routes[S.routeSel];
+  S.lines.push(M.line(r.path, { color: '#ffffff', weight: 9, z: 2 }));
+  S.lines.push(M.line(r.path, { color: r.hits.length ? '#D63C2B' : '#1D62CF', weight: 5.5, z: 3 }));
+  if (fit) M.fit(r.path, padding(40));
+}
+function gmapsDir(r) {
+  const e = S.routeEnds || {}, f = (x, p) => typeof x?.loc === 'string' ? x.loc : `${p.lat.toFixed(5)},${p.lng.toFixed(5)}`;
+  const u = new URLSearchParams({ api: '1', origin: f(e.o, r.path[0]), destination: f(e.d, r.path[r.path.length - 1]), travelmode: 'driving' });
+  // two points along the chosen line keep Google Maps on this alternative
+  const mid = [1 / 3, 2 / 3].map(q => r.path[Math.floor((r.path.length - 1) * q)]).map(p => `${p.lat.toFixed(5)},${p.lng.toFixed(5)}`);
+  u.set('waypoints', mid.join('|'));
+  return 'https://www.google.com/maps/dir/?' + u;
+}
+
+/* start or destination chosen by tapping the map */
+function pickStart(which) {
+  if (!M) { S.routeMsg = { text: t('needMap'), err: true }; return render(); }
+  S.from.text = $('from').value; S.to.text = $('to').value;
+  S.picking = which; $('pickhint').hidden = false; $('pickhint').firstElementChild.textContent = t(which === 'from' ? 'pickFrom' : 'pickTo');
+  if (!wide()) setSheet('peek');
+}
+function pickDone(pos) {
+  const which = S.picking; S.picking = null; $('pickhint').hidden = true;
+  if (pos) { S[which] = { text: `${t('mapPoint')} (${pos.lat.toFixed(4)}, ${pos.lng.toFixed(4)})`, loc: pos }; S.routeMsg = null;
+    if (S.pickDot) S.pickDot[which]?.remove(); const el = document.createElement('div'); el.className = 'me pick'; (S.pickDot = S.pickDot || {})[which] = M.pin(pos, el, 400); }
+  S.tab = 'route'; if ($('from')) { $('from').value = S.from.text; $('to').value = S.to.text; } render(); if (!wide()) setSheet('mid');
+}
+$('pickhint').onclick = () => pickDone(null);
+
+function getPos(done) {
+  if (!navigator.geolocation) return done(null);
+  navigator.geolocation.getCurrentPosition((p) => done({ lat: p.coords.latitude, lng: p.coords.longitude }), () => done(null), { enableHighAccuracy: true, timeout: 10000, maximumAge: 60000 });
+}
+function setMe(me) {
+  S.me = me;
+  if (M) { if (S.meDot) S.meDot.remove(); const el = document.createElement('div'); el.className = 'me'; S.meDot = M.pin(me, el, 300); }
+}
+function locate() {                       // "use my location" in the route form
+  getPos((me) => {
+    if (!me) { S.routeMsg = { text: t('locErr'), err: true }; return render(); }
+    setMe(me); S.routeMsg = null;
+    if ($('to')) S.to.text = $('to').value;
+    if ($('from')) $('from').value = t('myLoc'); S.from = { text: t('myLoc'), loc: me }; render();
+  });
+}
+$('nearBtn').onclick = () => getPos((me) => {     // nearest blockages first
+  if (!me) { S.note = t('locErr'); return render(); }
+  S.note = null; setMe(me); S.tab = 'list'; S.sel = null; render(); syncPins(); $('body').scrollTop = 0;
+  if (M) M.pan(me, 11, 0);
+});
+
+/* ───────────── start ───────────── */
+render();
+loadPlaces();
+load().then(() => showWhole(false));
+initMap();
+addEventListener('resize', () => M?.resize());
+setInterval(() => { if (!document.hidden) load(); }, Math.max(30, CFG.refreshSeconds) * 1000);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) load(); });
+setInterval(() => { if (S.tab === 'list' && !document.hidden && !$('about').classList.contains('open')) render(); }, 60000);   // keep "5 min ago" honest
+</script>
+</body>
+</html>

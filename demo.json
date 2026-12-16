@@ -1,0 +1,385 @@
+{
+ "demo": true,
+ "checked": "2026-12-15T15:00:00.000Z",
+ "updated": "2026-12-15T15:00:00.000Z",
+ "sources": [
+  "Demo"
+ ],
+ "failed": [],
+ "active": [
+  {
+   "id": "ring",
+   "name": {
+    "en": "Ring Bridge (Fouad Chehab)",
+    "ar": "جسر الرينغ",
+    "fr": "Pont du Ring (Fouad Chéhab)"
+   },
+   "lat": 33.8937,
+   "lng": 35.5052,
+   "approx": false,
+   "region": "beirut",
+   "firstSeen": "2026-12-15T14:25:00.000Z",
+   "reports": [
+    {
+     "title": "Protesters block the Ring bridge in central Beirut with burning tires.",
+     "source": "Telegram @demo",
+     "url": "https://t.me/demo/12",
+     "time": "2026-12-15T14:30:00.000Z",
+     "pub": "t.me/demo",
+     "trusted": false,
+     "official": false
+    },
+    {
+     "title": "التحكم المروري: قطع السير على جسر الرينغ بالاتجاهين",
+     "source": "Demo Wire",
+     "url": "https://demo-wire.example/35",
+     "time": "2026-12-15T14:25:00.000Z",
+     "pub": "demo-wire.example",
+     "trusted": true,
+     "official": true
+    }
+   ],
+   "verified": true,
+   "lastSeen": "2026-12-15T14:30:00.000Z",
+   "status": "closed",
+   "nature": "protest",
+   "dir": null,
+   "both": false,
+   "sources": 2,
+   "official": true,
+   "confirmedBy": "official",
+   "expires": "2026-12-15T20:30:00.000Z"
+  },
+  {
+   "id": "jal-el-dib",
+   "name": {
+    "en": "Jal el Dib",
+    "ar": "جل الديب",
+    "fr": "Jal el-Dib"
+   },
+   "lat": 33.909,
+   "lng": 35.583,
+   "approx": false,
+   "region": "metn",
+   "firstSeen": "2026-12-15T14:10:00.000Z",
+   "reports": [
+    {
+     "title": "قطع السير على أوتوستراد جل الديب بالاتجاهين",
+     "source": "Demo Wire",
+     "url": "https://demo-wire.example/41",
+     "time": "2026-12-15T14:19:00.000Z",
+     "pub": "demo-wire.example",
+     "trusted": true,
+     "official": false
+    },
+    {
+     "title": "محتجون يقطعون أوتوستراد جل الديب بالإطارات المشتعلة",
+     "source": "Demo News",
+     "url": "https://demo-news.example/50",
+     "time": "2026-12-15T14:10:00.000Z",
+     "pub": "demo-news.example",
+     "trusted": true,
+     "official": false
+    }
+   ],
+   "verified": true,
+   "lastSeen": "2026-12-15T14:19:00.000Z",
+   "status": "closed",
+   "nature": "protest",
+   "dir": null,
+   "both": true,
+   "detour": {
+    "en": "Usual alternative: the seaside road between Dora and Dbayeh, or the inner old road through Zalka, Jal el Dib and Antelias.",
+    "ar": "البديل المعتاد: الطريق البحرية بين الدورة والضبية، أو الطريق الداخلية القديمة عبر الزلقا وجل الديب وانطلياس.",
+    "fr": "Alternative habituelle : la route maritime entre Dora et Dbayé, ou l'ancienne route intérieure par Zalka, Jal el-Dib et Antélias."
+   },
+   "sources": 2,
+   "official": false,
+   "confirmedBy": "sources",
+   "expires": "2026-12-15T20:19:00.000Z"
+  },
+  {
+   "id": "tarchich~zahle",
+   "name": {
+    "en": "Tarchich – Zahle road",
+    "ar": "طريق ترشيش – زحلة",
+    "fr": "Route Tarchich – Zahlé"
+   },
+   "lat": 33.8584,
+   "lng": 35.861,
+   "approx": true,
+   "region": "bekaa",
+   "firstSeen": "2026-12-15T12:00:00.000Z",
+   "reports": [
+    {
+     "title": "TMC: Snow closes Tarchich-Zahle road; Dahr el Baidar passable for vehicles with chains",
+     "source": "Demo Daily",
+     "url": "https://demo-daily.example/180",
+     "time": "2026-12-15T12:00:00.000Z",
+     "pub": "demo-daily.example",
+     "trusted": true,
+     "official": true
+    }
+   ],
+   "verified": true,
+   "lastSeen": "2026-12-15T12:00:00.000Z",
+   "status": "closed",
+   "nature": "weather",
+   "dir": null,
+   "both": false,
+   "sources": 1,
+   "official": true,
+   "confirmedBy": "official",
+   "expires": "2026-12-16T12:00:00.000Z"
+  },
+  {
+   "id": "dahr-el-baidar",
+   "name": {
+    "en": "Dahr el Baidar",
+    "ar": "ضهر البيدر",
+    "fr": "Dahr el-Baïdar"
+   },
+   "lat": 33.813,
+   "lng": 35.77,
+   "approx": false,
+   "region": "bekaa",
+   "firstSeen": "2026-12-15T12:00:00.000Z",
+   "reports": [
+    {
+     "title": "TMC: Snow closes Tarchich-Zahle road; Dahr el Baidar passable for vehicles with chains",
+     "source": "Demo Daily",
+     "url": "https://demo-daily.example/180",
+     "time": "2026-12-15T12:00:00.000Z",
+     "pub": "demo-daily.example",
+     "trusted": true,
+     "official": true
+    }
+   ],
+   "verified": true,
+   "lastSeen": "2026-12-15T12:00:00.000Z",
+   "status": "restricted",
+   "nature": "weather",
+   "dir": null,
+   "both": false,
+   "detour": {
+    "en": "Usual alternative between Beirut and the Bekaa: the Metn road through Dhour Choueir and Tarchich to Zahle. It can itself be closed by snow.",
+    "ar": "البديل المعتاد بين بيروت والبقاع: طريق المتن عبر ضهور الشوير وترشيش إلى زحلة. قد تكون هي أيضاً مقطوعة بسبب الثلوج.",
+    "fr": "Alternative habituelle entre Beyrouth et la Békaa : la route du Metn par Dhour Choueir et Tarchich vers Zahlé. Elle peut elle aussi être fermée par la neige."
+   },
+   "sources": 1,
+   "official": true,
+   "confirmedBy": "official",
+   "expires": "2026-12-16T12:00:00.000Z"
+  }
+ ],
+ "pending": [
+  {
+   "id": "nour-square",
+   "name": {
+    "en": "Al Nour Square (Tripoli)",
+    "ar": "ساحة النور",
+    "fr": "Place al-Nour (Tripoli)"
+   },
+   "lat": 34.4338,
+   "lng": 35.8362,
+   "approx": false,
+   "region": "north",
+   "firstSeen": "2026-12-15T14:50:00.000Z",
+   "reports": [
+    {
+     "title": "Roads cut off in the north: Al-Nour Square, Beddawi and Minieh",
+     "source": "Telegram @demo",
+     "url": "https://t.me/demo/13",
+     "time": "2026-12-15T14:50:00.000Z",
+     "pub": "t.me/demo",
+     "trusted": false,
+     "official": false
+    }
+   ],
+   "verified": false,
+   "lastSeen": "2026-12-15T14:50:00.000Z",
+   "status": "closed",
+   "nature": "other",
+   "dir": null,
+   "both": false,
+   "sources": 1,
+   "official": false,
+   "expires": "2026-12-15T17:50:00.000Z"
+  },
+  {
+   "id": "beddawi",
+   "name": {
+    "en": "Beddawi",
+    "ar": "البداوي",
+    "fr": "Beddaoui"
+   },
+   "lat": 34.456,
+   "lng": 35.865,
+   "approx": false,
+   "region": "north",
+   "firstSeen": "2026-12-15T14:50:00.000Z",
+   "reports": [
+    {
+     "title": "Roads cut off in the north: Al-Nour Square, Beddawi and Minieh",
+     "source": "Telegram @demo",
+     "url": "https://t.me/demo/13",
+     "time": "2026-12-15T14:50:00.000Z",
+     "pub": "t.me/demo",
+     "trusted": false,
+     "official": false
+    }
+   ],
+   "verified": false,
+   "lastSeen": "2026-12-15T14:50:00.000Z",
+   "status": "closed",
+   "nature": "other",
+   "dir": null,
+   "both": false,
+   "sources": 1,
+   "official": false,
+   "expires": "2026-12-15T17:50:00.000Z"
+  },
+  {
+   "id": "minieh",
+   "name": {
+    "en": "Minieh",
+    "ar": "المنية",
+    "fr": "Minié"
+   },
+   "lat": 34.483,
+   "lng": 35.935,
+   "approx": false,
+   "region": "north",
+   "firstSeen": "2026-12-15T14:50:00.000Z",
+   "reports": [
+    {
+     "title": "Roads cut off in the north: Al-Nour Square, Beddawi and Minieh",
+     "source": "Telegram @demo",
+     "url": "https://t.me/demo/13",
+     "time": "2026-12-15T14:50:00.000Z",
+     "pub": "t.me/demo",
+     "trusted": false,
+     "official": false
+    }
+   ],
+   "verified": false,
+   "lastSeen": "2026-12-15T14:50:00.000Z",
+   "status": "closed",
+   "nature": "other",
+   "dir": null,
+   "both": false,
+   "sources": 1,
+   "official": false,
+   "expires": "2026-12-15T17:50:00.000Z"
+  },
+  {
+   "id": "dbayeh",
+   "name": {
+    "en": "Dbayeh",
+    "ar": "الضبية",
+    "fr": "Dbayé"
+   },
+   "lat": 33.933,
+   "lng": 35.589,
+   "approx": false,
+   "region": "metn",
+   "firstSeen": "2026-12-15T14:40:00.000Z",
+   "reports": [
+    {
+     "title": "حادث سير على أوتوستراد الضبية يتسبب بقطع السير جزئياً باتجاه بيروت",
+     "source": "Demo News",
+     "url": "https://demo-news.example/20",
+     "time": "2026-12-15T14:40:00.000Z",
+     "pub": "demo-news.example",
+     "trusted": true,
+     "official": false
+    }
+   ],
+   "verified": false,
+   "lastSeen": "2026-12-15T14:40:00.000Z",
+   "status": "partial",
+   "nature": "accident",
+   "dir": {
+    "en": "Beirut",
+    "ar": "بيروت",
+    "fr": "Beyrouth"
+   },
+   "both": false,
+   "sources": 1,
+   "official": false,
+   "expires": "2026-12-15T17:40:00.000Z"
+  },
+  {
+   "id": "khaldeh",
+   "name": {
+    "en": "Khaldeh",
+    "ar": "خلدة",
+    "fr": "Khaldé"
+   },
+   "lat": 33.785,
+   "lng": 35.478,
+   "approx": false,
+   "region": "aley",
+   "firstSeen": "2026-12-15T13:45:00.000Z",
+   "reports": [
+    {
+     "title": "Des manifestants ont coupé la route à Khaldé au sud de Beyrouth",
+     "source": "Démo Blog",
+     "url": "https://demo-blog.example/75",
+     "time": "2026-12-15T13:45:00.000Z",
+     "pub": "demo-blog.example",
+     "trusted": false,
+     "official": false
+    }
+   ],
+   "verified": false,
+   "lastSeen": "2026-12-15T13:45:00.000Z",
+   "status": "closed",
+   "nature": "protest",
+   "dir": null,
+   "both": false,
+   "detour": {
+    "en": "Usual alternative: the old coastal road that runs beside the highway through Khaldeh, Naameh, Damour and Jiyeh.",
+    "ar": "البديل المعتاد: الطريق الساحلية القديمة المحاذية للأوتوستراد عبر خلدة والناعمة والدامور والجية.",
+    "fr": "Alternative habituelle : l'ancienne route côtière qui longe l'autoroute par Khaldé, Naamé, Damour et Jiyé."
+   },
+   "sources": 1,
+   "official": false,
+   "expires": "2026-12-15T16:45:00.000Z"
+  }
+ ],
+ "cleared": [
+  {
+   "id": "airport-road",
+   "name": {
+    "en": "Airport Road",
+    "ar": "طريق المطار",
+    "fr": "Route de l'aéroport"
+   },
+   "lat": 33.852,
+   "lng": 35.4975,
+   "clearedAt": "2026-12-15T14:35:00.000Z",
+   "report": {
+    "title": "إعادة فتح طريق المطار بعد قطعها لساعات",
+    "source": "Demo News",
+    "url": "https://demo-news.example/25",
+    "time": "2026-12-15T14:35:00.000Z",
+    "pub": "demo-news.example",
+    "trusted": true,
+    "official": false
+   }
+  }
+ ],
+ "unlocated": [
+  {
+   "title": "قطع الطريق أمام مصرف لبنان احتجاجاً على الأوضاع المعيشية",
+   "source": "Demo News",
+   "url": "https://demo-news.example/40",
+   "time": "2026-12-15T14:20:00.000Z",
+   "pub": "demo-news.example",
+   "trusted": true,
+   "official": false,
+   "nature": "protest"
+  }
+ ]
+}
