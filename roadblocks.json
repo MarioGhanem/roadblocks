@@ -1,28 +1,27 @@
 {
  "v": 4,
- "checked": "2026-12-16T09:41:09.860Z",
- "updated": "2026-12-16T09:41:09.860Z",
+ "checked": "2026-12-16T09:51:16.152Z",
+ "updated": "2026-12-16T09:51:16.152Z",
  "sources": [
-  "Bing News: التحكم المروري",
-  "Bing News: قطع الطريق",
   "Bing News: الطرقات المقطوعة",
+  "Bing News: قطع الطريق",
   "Bing News: Lebanon road blocked",
   "Beirut News Center",
-  "Google News: \"التحكم المروري\" site:elnashra.com when:",
   "Google News: Liban route OR autoroute coupée OR bloqu",
+  "Bing News: التحكم المروري",
+  "Google News: \"التحكم المروري\" site:elnashra.com when:",
+  "Google News: طرقات مقطوعة الثلوج OR \"سالكة\" لبنان whe",
   "Google News: \"إعادة فتح\" طريق OR أوتوستراد لبنان when",
   "Google News: \"التحكم المروري\" when:1d",
-  "Libnanews",
   "Google News: \"التحكم المروري\" OR \"قطع السير\" site:leb",
-  "Google News: Lebanon road OR highway blocked OR close",
-  "Telegram @LebUpdate",
-  "IMLebanon",
-  "Telegram @LebanonOSINT"
- ],
- "failed": [
   "Google News: قطع الطريق OR \"قطع السير\" OR \"الطرق المق",
-  "Google News: طرقات مقطوعة الثلوج OR \"سالكة\" لبنان whe"
+  "Libnanews",
+  "Google News: Lebanon road OR highway blocked OR close",
+  "Telegram @LebanonOSINT",
+  "Telegram @LebUpdate",
+  "IMLebanon"
  ],
+ "failed": [],
  "active": [
   {
    "id": "arz",
@@ -204,7 +203,7 @@
     }
    ],
    "verified": true,
-   "lastSeen": "2026-12-15T21:47:00.000Z",
+   "lastSeen": "2026-12-16T01:39:00.000Z",
    "status": "closed",
    "nature": "weather",
    "dir": null,
@@ -212,7 +211,7 @@
    "sources": 2,
    "official": true,
    "confirmedBy": "official",
-   "expires": "2026-12-16T21:47:00.000Z"
+   "expires": "2026-12-17T01:39:00.000Z"
   },
   {
    "id": "hadath-baalbek~kfardebian",
@@ -247,7 +246,7 @@
     }
    ],
    "verified": true,
-   "lastSeen": "2026-12-15T21:47:00.000Z",
+   "lastSeen": "2026-12-16T01:39:00.000Z",
    "status": "closed",
    "nature": "weather",
    "dir": null,
@@ -255,7 +254,7 @@
    "sources": 2,
    "official": true,
    "confirmedBy": "official",
-   "expires": "2026-12-16T21:47:00.000Z"
+   "expires": "2026-12-17T01:39:00.000Z"
   },
   {
    "id": "hermel~sir-dinniyeh",
@@ -290,7 +289,7 @@
     }
    ],
    "verified": true,
-   "lastSeen": "2026-12-15T21:47:00.000Z",
+   "lastSeen": "2026-12-16T01:39:00.000Z",
    "status": "closed",
    "nature": "weather",
    "dir": null,
@@ -298,26 +297,22 @@
    "sources": 2,
    "official": true,
    "confirmedBy": "official",
-   "expires": "2026-12-16T21:47:00.000Z"
+   "expires": "2026-12-17T01:39:00.000Z"
   }
  ],
  "pending": [],
  "cleared": [],
  "unlocated": [],
  "stats": {
-  "items": 267,
+  "items": 320,
   "perSource": [
    [
-    "Bing News: التحكم المروري",
-    12
+    "Bing News: الطرقات المقطوعة",
+    6
    ],
    [
     "Bing News: قطع الطريق",
     12
-   ],
-   [
-    "Bing News: الطرقات المقطوعة",
-    6
    ],
    [
     "Bing News: Lebanon road blocked",
@@ -328,32 +323,48 @@
     30
    ],
    [
-    "Google News: \"التحكم المروري\" site:elnashra.com when:",
-    5
-   ],
-   [
     "Google News: Liban route OR autoroute coupée OR bloqu",
     9
    ],
    [
+    "Bing News: التحكم المروري",
+    12
+   ],
+   [
+    "Google News: \"التحكم المروري\" site:elnashra.com when:",
+    5
+   ],
+   [
+    "Google News: طرقات مقطوعة الثلوج OR \"سالكة\" لبنان whe",
+    8
+   ],
+   [
     "Google News: \"إعادة فتح\" طريق OR أوتوستراد لبنان when",
-    17
+    16
    ],
    [
     "Google News: \"التحكم المروري\" when:1d",
-    31
-   ],
-   [
-    "Libnanews",
-    3
+    30
    ],
    [
     "Google News: \"التحكم المروري\" OR \"قطع السير\" site:leb",
-    55
+    64
+   ],
+   [
+    "Google News: قطع الطريق OR \"قطع السير\" OR \"الطرق المق",
+    41
+   ],
+   [
+    "Libnanews",
+    1
    ],
    [
     "Google News: Lebanon road OR highway blocked OR close",
-    31
+    30
+   ],
+   [
+    "Telegram @LebanonOSINT",
+    19
    ],
    [
     "Telegram @LebUpdate",
@@ -362,24 +373,11 @@
    [
     "IMLebanon",
     6
-   ],
-   [
-    "Telegram @LebanonOSINT",
-    19
    ]
   ],
-  "failedWhy": [
-   [
-    "Google News: قطع الطريق OR \"قطع السير\" OR \"الطرق المق",
-    "HTTP 429"
-   ],
-   [
-    "Google News: طرقات مقطوعة الثلوج OR \"سالكة\" لبنان whe",
-    "HTTP 429"
-   ]
-  ],
-  "articlesRead": 5,
-  "articlesWanted": 10
+  "failedWhy": [],
+  "articlesRead": 0,
+  "articlesWanted": 3
  },
  "read": [
   "dn1td0",
