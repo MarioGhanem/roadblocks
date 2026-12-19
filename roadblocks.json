@@ -1,0 +1,632 @@
+{
+ "v": 7,
+ "checked": "2026-12-19T21:34:56.582Z",
+ "updated": "2026-12-19T21:32:56.482Z",
+ "sources": [
+  "Lebanon24: Lebanon",
+  "Bing News: التحكم المروري",
+  "Bing News: الطرقات المقطوعة",
+  "Bing News: قطع الطريق",
+  "Bing News: محتجون يقطعون",
+  "Bing News: Lebanon road blocked",
+  "Janoubia",
+  "Safir al-Chamal",
+  "Google News: \"قطع الطريق\" OR \"قطع طريق\" OR \"يقطعون\" O",
+  "Google News: \"قطع الطريق\" OR \"قطع السير\" OR \"الطرقات ",
+  "Google News: \"التحكم المروري\" when:1d",
+  "Google News: \"التحكم المروري\" OR \"قطع السير\" OR \"قطع ",
+  "Google News: \"التحكم المروري\" OR \"قطع السير\" OR \"قطع ",
+  "Google News: \"إعادة فتح\" OR \"سالكة\" طريق OR أوتوستراد",
+  "Beirut News Center",
+  "Beirut Time",
+  "Lebanon24: breaking",
+  "Libnanews",
+  "Telegram @lbcilebanon_channel",
+  "Telegram @mtvlebanonews",
+  "Telegram @lebanondebate",
+  "Telegram @LIBANON_NEWS",
+  "Telegram @alakhbar_news",
+  "Google News: Lebanon road OR highway OR bridge blocke",
+  "Telegram @lebanon_24",
+  "Telegram @beirutelhora",
+  "Telegram @LebUpdate",
+  "Telegram @LebanonOSINT",
+  "IMLebanon",
+  "Telegram @annaharnewspaper",
+  "Google News: Liban route OR autoroute coupée OR bloqu"
+ ],
+ "failed": [
+  "LBCI (trial address)",
+  "National News Agency (trial address)"
+ ],
+ "active": [
+  {
+   "id": "kfardebian",
+   "name": {
+    "en": "Kfardebian",
+    "ar": "كفرذبيان",
+    "fr": "Kfardebian"
+   },
+   "lat": 33.995,
+   "lng": 35.77,
+   "approx": true,
+   "region": "keserwan",
+   "firstSeen": "2026-12-18T20:00:00.000Z",
+   "reports": [
+    {
+     "title": "الثّلج يعيد الحياة إلى الجرد: كفردبيان تستقبل أبكر موسم تزلّج منذ 10 سنوات",
+     "source": "Telegram @annaharnewspaper",
+     "url": "https://www.annahar.com/lebanon/376487/%D8%A7%D9%84%D8%AB%D9%84%D8%AC-%D9%8A%D8%B9%D9%8A%D8%AF-%D8%A7%D9%84%D8%AD%D9%8A%D8%A7%D8%A9-%D8%A5%D9%84%D9%89-%D8%A7%D9%84%D8%AC%D8%B1%D8%AF-%D9%83%D9%81%D8%B1%D8%AF%D8%A8%D9%8A%D8%A7%D9%86-%D8%AA%D8%B3%D8%AA%D9%82%D8%A8%D9%84-%D8%A3%D8%A8%D9%83%D8%B1-%D9%85%D9%88%D8%B3%D9%85-%D8%AA%D8%B2%D9%84%D8%AC-%D9%85%D9%86%D8%B0-10-%D8%B3%D9%86%D9%88%D8%A7%D8%AA",
+     "time": "2026-12-19T09:40:03.000Z",
+     "pub": "annahar.com",
+     "trusted": true,
+     "official": false,
+     "quote": "وفي خضمّ الضجيج الذي نعيشه، بين الأزمات السياسية وقطع الطرق ومشاهد النفايات المكدّسة في الشوارع، لعلّ زيارة لمرتفعات كفردبيان تشكّل فرصة للابتعاد عن صخب اليوميات، والاستمتاع بجمال الطبيعة ونقاء الثلج، لمشاهدة أحد أجمل ال"
+    },
+    {
+     "title": "هذه الطرقات مقطوعة بالثلوج",
+     "source": "Safir al-Chamal",
+     "url": "https://safiralchamal.com/2026/12/19/751307/",
+     "time": "2026-12-19T07:21:09.000Z",
+     "pub": "safiralchamal.com",
+     "trusted": false,
+     "official": false,
+     "quote": "كما أشارت إلى أن طريق فيطرون – كفرذبيان سالكة فقط أمام المركبات ذات الدفع الرباعي أو تلك المجهزة بسلاسل معدنية، وكذلك طرق قرطبا – المجدل – العاقورة – اللقلوق."
+    },
+    {
+     "title": "ما هي الطرقات الجبلية المقطوعة بالثلوج؟",
+     "source": "لبنان 24",
+     "url": "https://www.lebanon24.com/news/lebanon/1608503/%D9%85%D8%A7-%D9%87%D9%8A-%D8%A7%D9%84%D8%B7%D8%B1%D9%82%D8%A7%D8%AA-%D8%A7%D9%84%D8%AC%D8%A8%D9%84%D9%8A%D8%A9-%D8%A7%D9%84%D9%85%D9%82%D8%B7%D9%88%D8%B9%D8%A9-%D8%A8%D8%A7%D9%84%D8%AB%D9%84%D9%88%D8%AC%D8%9F",
+     "time": "2026-12-18T20:00:00.000Z",
+     "pub": "lebanon24.com",
+     "trusted": true,
+     "official": false,
+     "quote": "كما أشارت إلى أن طريق فيطرون – كفرذبيان سالكة فقط أمام المركبات ذات الدفع الرباعي أو تلك المجهزة بسلاسل معدنية، وكذلك طرق قرطبا – المجدل – العاقورة – اللقلوق."
+    }
+   ],
+   "verified": true,
+   "lastSeen": "2026-12-19T09:40:03.000Z",
+   "status": "closed",
+   "nature": "weather",
+   "dir": null,
+   "both": false,
+   "sources": 2,
+   "official": false,
+   "reported": false,
+   "confirmedBy": "sources",
+   "expires": "2026-12-20T09:40:03.000Z"
+  },
+  {
+   "id": "hadath-baalbek~kfardebian",
+   "name": {
+    "en": "Kfardebian – Hadath Baalbek road",
+    "ar": "طريق كفرذبيان – حدث بعلبك",
+    "fr": "Route Kfardebian – Hadath Baalbeck"
+   },
+   "lat": 34.0125,
+   "lng": 35.895,
+   "approx": true,
+   "region": "keserwan",
+   "firstSeen": "2026-12-18T21:37:00.000Z",
+   "reports": [
+    {
+     "title": "طقس مستقر وارتفاع تدريجي في الحرارة… وجليد يقطع أربع طرق جبلية",
+     "source": "Beirut Time",
+     "url": "https://beiruttime-lb.com/%d8%b7%d9%82%d8%b3-%d9%85%d8%b3%d8%aa%d9%82%d8%b1-%d9%88%d8%a7%d8%b1%d8%aa%d9%81%d8%a7%d8%b9-%d8%aa%d8%af%d8%b1%d9%8a%d8%ac%d9%8a-%d9%81%d9%8a-%d8%a7%d9%84%d8%ad%d8%b1%d8%a7%d8%b1%d8%a9/",
+     "time": "2026-12-19T08:34:30.000Z",
+     "pub": "beiruttime-lb.com",
+     "trusted": false,
+     "official": false,
+     "quote": "عيناتا–الأرز، العاقورة–حدث بعلبك، كفردبيان–حدث بعلبك، والهرمل–سير الضنية."
+    },
+    {
+     "title": "هذه الطرقات مقطوعة بالثلوج",
+     "source": "Safir al-Chamal",
+     "url": "https://safiralchamal.com/2026/12/19/751307/",
+     "time": "2026-12-19T07:21:09.000Z",
+     "pub": "safiralchamal.com",
+     "trusted": false,
+     "official": false,
+     "quote": "عيناتا – الأرز، العاقورة – حدث بعلبك، كفرذبيان – حدث بعلبك، والهرمل – سير الضنية."
+    },
+    {
+     "title": "أفادت غرفة التحكم المروري بأنّ الطرقات الجبلية المقطوعة بسبب تراكم الثلوج هي:",
+     "source": "Telegram @beirutelhora",
+     "url": "https://t.me/beirutelhora/93959",
+     "time": "2026-12-19T06:15:24.000Z",
+     "pub": "t.me/beirutelhora",
+     "trusted": false,
+     "official": false,
+     "quote": "○ كفردبيان - حدث بعلبك"
+    },
+    {
+     "title": "طرقات مقطوعة بالثلوج",
+     "source": "IMLebanon",
+     "url": "https://www.imlebanon.org/2026/12/19/snow-road-11/",
+     "time": "2026-12-19T05:08:36.000Z",
+     "pub": "imlebanon.org",
+     "trusted": true,
+     "official": true,
+     "quote": "– كفرذبيان – حدث بعلبك"
+    },
+    {
+     "title": "تراكم الثلوج وتكوّن الجليد... إليكم الطرقات المقطوعة",
+     "source": "ليبانون ديبايت",
+     "url": "https://www.lebanondebate.com/article/913602-%D8%AA%D8%B1%D8%A7%D9%83%D9%85-%D8%A7%D9%84%D8%AB%D9%84%D9%88%D8%AC-%D9%88%D8%AA%D9%83%D9%88%D9%86-%D8%A7%D9%84%D8%AC%D9%84%D9%8A%D8%AF-%D8%A5%D9%84%D9%8A%D9%83%D9%85-%D8%A7%D9%84%D8%B7%D8%B1%D9%82%D8%A7%D8%AA-%D8%A7%D9%84%D9%85%D9%82%D8%B7%D9%88%D8%B9%D8%A9",
+     "time": "2026-12-18T21:37:00.000Z",
+     "pub": "lebanondebate.com",
+     "trusted": true,
+     "official": true,
+     "quote": "عيناتا – الأرز، العاقورة – حدث بعلبك، كفرذبيان – حدث بعلبك، والهرمل – سير الضنية."
+    }
+   ],
+   "verified": true,
+   "lastSeen": "2026-12-19T08:34:30.000Z",
+   "status": "closed",
+   "nature": "weather",
+   "dir": null,
+   "both": false,
+   "sources": 3,
+   "official": true,
+   "reported": false,
+   "confirmedBy": "official",
+   "expires": "2026-12-20T08:34:30.000Z"
+  },
+  {
+   "id": "hermel~sir-dinniyeh",
+   "name": {
+    "en": "Hermel – Sir el Dinniyeh road",
+    "ar": "طريق الهرمل – سير الضنية",
+    "fr": "Route Hermel – Sir ed-Denniyé"
+   },
+   "lat": 34.3891,
+   "lng": 36.2088,
+   "approx": true,
+   "region": "bekaa",
+   "firstSeen": "2026-12-18T21:37:00.000Z",
+   "reports": [
+    {
+     "title": "طقس مستقر وارتفاع تدريجي في الحرارة… وجليد يقطع أربع طرق جبلية",
+     "source": "Beirut Time",
+     "url": "https://beiruttime-lb.com/%d8%b7%d9%82%d8%b3-%d9%85%d8%b3%d8%aa%d9%82%d8%b1-%d9%88%d8%a7%d8%b1%d8%aa%d9%81%d8%a7%d8%b9-%d8%aa%d8%af%d8%b1%d9%8a%d8%ac%d9%8a-%d9%81%d9%8a-%d8%a7%d9%84%d8%ad%d8%b1%d8%a7%d8%b1%d8%a9/",
+     "time": "2026-12-19T08:34:30.000Z",
+     "pub": "beiruttime-lb.com",
+     "trusted": false,
+     "official": false,
+     "quote": "عيناتا–الأرز، العاقورة–حدث بعلبك، كفردبيان–حدث بعلبك، والهرمل–سير الضنية."
+    },
+    {
+     "title": "هذه الطرقات مقطوعة بالثلوج",
+     "source": "Safir al-Chamal",
+     "url": "https://safiralchamal.com/2026/12/19/751307/",
+     "time": "2026-12-19T07:21:09.000Z",
+     "pub": "safiralchamal.com",
+     "trusted": false,
+     "official": false,
+     "quote": "عيناتا – الأرز، العاقورة – حدث بعلبك، كفرذبيان – حدث بعلبك، والهرمل – سير الضنية."
+    },
+    {
+     "title": "أفادت غرفة التحكم المروري بأنّ الطرقات الجبلية المقطوعة بسبب تراكم الثلوج هي:",
+     "source": "Telegram @beirutelhora",
+     "url": "https://t.me/beirutelhora/93959",
+     "time": "2026-12-19T06:15:24.000Z",
+     "pub": "t.me/beirutelhora",
+     "trusted": false,
+     "official": false,
+     "quote": "○ الهرمل - سير الضنية"
+    },
+    {
+     "title": "طرقات مقطوعة بالثلوج",
+     "source": "IMLebanon",
+     "url": "https://www.imlebanon.org/2026/12/19/snow-road-11/",
+     "time": "2026-12-19T05:08:36.000Z",
+     "pub": "imlebanon.org",
+     "trusted": true,
+     "official": true,
+     "quote": "– الهرمل – سير الضنية"
+    },
+    {
+     "title": "تراكم الثلوج وتكوّن الجليد... إليكم الطرقات المقطوعة",
+     "source": "ليبانون ديبايت",
+     "url": "https://www.lebanondebate.com/article/913602-%D8%AA%D8%B1%D8%A7%D9%83%D9%85-%D8%A7%D9%84%D8%AB%D9%84%D9%88%D8%AC-%D9%88%D8%AA%D9%83%D9%88%D9%86-%D8%A7%D9%84%D8%AC%D9%84%D9%8A%D8%AF-%D8%A5%D9%84%D9%8A%D9%83%D9%85-%D8%A7%D9%84%D8%B7%D8%B1%D9%82%D8%A7%D8%AA-%D8%A7%D9%84%D9%85%D9%82%D8%B7%D9%88%D8%B9%D8%A9",
+     "time": "2026-12-18T21:37:00.000Z",
+     "pub": "lebanondebate.com",
+     "trusted": true,
+     "official": true,
+     "quote": "عيناتا – الأرز، العاقورة – حدث بعلبك، كفرذبيان – حدث بعلبك، والهرمل – سير الضنية."
+    }
+   ],
+   "verified": true,
+   "lastSeen": "2026-12-19T08:34:30.000Z",
+   "status": "closed",
+   "nature": "weather",
+   "dir": null,
+   "both": false,
+   "sources": 3,
+   "official": true,
+   "reported": false,
+   "confirmedBy": "official",
+   "expires": "2026-12-20T08:34:30.000Z"
+  },
+  {
+   "id": "aqoura~laqlouq",
+   "name": {
+    "en": "Aqoura – Laqlouq road",
+    "ar": "طريق العاقورة – اللقلوق",
+    "fr": "Route Aqoura – Laqlouq"
+   },
+   "lat": 34.1325,
+   "lng": 35.885,
+   "approx": true,
+   "region": "jbeil",
+   "firstSeen": "2026-12-18T20:00:00.000Z",
+   "reports": [
+    {
+     "title": "طقس مستقر وارتفاع تدريجي في الحرارة… وجليد يقطع أربع طرق جبلية",
+     "source": "Beirut Time",
+     "url": "https://beiruttime-lb.com/%d8%b7%d9%82%d8%b3-%d9%85%d8%b3%d8%aa%d9%82%d8%b1-%d9%88%d8%a7%d8%b1%d8%aa%d9%81%d8%a7%d8%b9-%d8%aa%d8%af%d8%b1%d9%8a%d8%ac%d9%8a-%d9%81%d9%8a-%d8%a7%d9%84%d8%ad%d8%b1%d8%a7%d8%b1%d8%a9/",
+     "time": "2026-12-19T08:34:30.000Z",
+     "pub": "beiruttime-lb.com",
+     "trusted": false,
+     "official": false,
+     "quote": "كما أعلنت الغرفة أن طريق فيطرون–كفردبيان سالكة فقط أمام المركبات ذات الدفع الرباعي أو تلك المجهّزة بسلاسل معدنية، وكذلك طرق قرطبا–المجدل–العاقورة–اللقلوق."
+    },
+    {
+     "title": "هذه الطرقات مقطوعة بالثلوج",
+     "source": "Safir al-Chamal",
+     "url": "https://safiralchamal.com/2026/12/19/751307/",
+     "time": "2026-12-19T07:21:09.000Z",
+     "pub": "safiralchamal.com",
+     "trusted": false,
+     "official": false,
+     "quote": "كما أشارت إلى أن طريق فيطرون – كفرذبيان سالكة فقط أمام المركبات ذات الدفع الرباعي أو تلك المجهزة بسلاسل معدنية، وكذلك طرق قرطبا – المجدل – العاقورة – اللقلوق."
+    },
+    {
+     "title": "تراكم الثلوج وتكوّن الجليد... إليكم الطرقات المقطوعة",
+     "source": "ليبانون ديبايت",
+     "url": "https://www.lebanondebate.com/article/913602-%D8%AA%D8%B1%D8%A7%D9%83%D9%85-%D8%A7%D9%84%D8%AB%D9%84%D9%88%D8%AC-%D9%88%D8%AA%D9%83%D9%88%D9%86-%D8%A7%D9%84%D8%AC%D9%84%D9%8A%D8%AF-%D8%A5%D9%84%D9%8A%D9%83%D9%85-%D8%A7%D9%84%D8%B7%D8%B1%D9%82%D8%A7%D8%AA-%D8%A7%D9%84%D9%85%D9%82%D8%B7%D9%88%D8%B9%D8%A9",
+     "time": "2026-12-18T21:37:00.000Z",
+     "pub": "lebanondebate.com",
+     "trusted": true,
+     "official": true,
+     "quote": "وأشارت إلى أنّ طريق قرطبا – المجدل – العاقورة – اللقلوق سالكة فقط أمام السيارات ذات الدفع الرباعي أو تلك المجهّزة بسلاسل معدنية."
+    },
+    {
+     "title": "ما هي الطرقات الجبلية المقطوعة بالثلوج؟",
+     "source": "لبنان 24",
+     "url": "https://www.lebanon24.com/news/lebanon/1608503/%D9%85%D8%A7-%D9%87%D9%8A-%D8%A7%D9%84%D8%B7%D8%B1%D9%82%D8%A7%D8%AA-%D8%A7%D9%84%D8%AC%D8%A8%D9%84%D9%8A%D8%A9-%D8%A7%D9%84%D9%85%D9%82%D8%B7%D9%88%D8%B9%D8%A9-%D8%A8%D8%A7%D9%84%D8%AB%D9%84%D9%88%D8%AC%D8%9F",
+     "time": "2026-12-18T20:00:00.000Z",
+     "pub": "lebanon24.com",
+     "trusted": true,
+     "official": false,
+     "quote": "كما أشارت إلى أن طريق فيطرون – كفرذبيان سالكة فقط أمام المركبات ذات الدفع الرباعي أو تلك المجهزة بسلاسل معدنية، وكذلك طرق قرطبا – المجدل – العاقورة – اللقلوق."
+    }
+   ],
+   "verified": true,
+   "lastSeen": "2026-12-19T08:34:30.000Z",
+   "status": "restricted",
+   "nature": "weather",
+   "dir": null,
+   "both": false,
+   "sources": 2,
+   "official": true,
+   "reported": false,
+   "confirmedBy": "official",
+   "expires": "2026-12-20T08:34:30.000Z"
+  },
+  {
+   "id": "aqoura~arz",
+   "name": {
+    "en": "Ainata – Cedars road – Aqoura road",
+    "ar": "طريق طريق عيناتا – الأرز – العاقورة",
+    "fr": "Route Route Aïnata – Les Cèdres – Aqoura"
+   },
+   "lat": 34.175,
+   "lng": 35.985,
+   "approx": true,
+   "region": "north",
+   "firstSeen": "2026-12-19T05:08:36.000Z",
+   "reports": [
+    {
+     "title": "طرقات مقطوعة بالثلوج",
+     "source": "IMLebanon",
+     "url": "https://www.imlebanon.org/2026/12/19/snow-road-11/",
+     "time": "2026-12-19T05:08:36.000Z",
+     "pub": "imlebanon.org",
+     "trusted": true,
+     "official": true,
+     "quote": "– عيناتا – الارز – العاقورة – حدث بعلبك – كفرذبيان – حدث بعلبك – الهرمل – سير الضنية كما أشارت إلى أن الطريق من فيطرون باتجاه كفرذبيان سالكة فقط امام المركبات ذات الدفع الرباعي او تلك المجهزة بسلاسل معدنية."
+    }
+   ],
+   "verified": true,
+   "lastSeen": "2026-12-19T05:08:36.000Z",
+   "status": "restricted",
+   "nature": "weather",
+   "dir": {
+    "en": "Kfardebian",
+    "ar": "كفرذبيان",
+    "fr": "Kfardebian"
+   },
+   "both": false,
+   "sources": 1,
+   "official": true,
+   "reported": false,
+   "confirmedBy": "official",
+   "expires": "2026-12-20T05:08:36.000Z"
+  }
+ ],
+ "pending": [
+  {
+   "id": "bdl",
+   "name": {
+    "en": "Banque du Liban (Hamra)",
+    "ar": "مصرف لبنان",
+    "fr": "Banque du Liban (Hamra)"
+   },
+   "lat": 33.8957,
+   "lng": 35.4858,
+   "approx": false,
+   "region": "beirut",
+   "firstSeen": "2026-12-18T20:50:09.000Z",
+   "reports": [
+    {
+     "title": "القناة \"الـ14\": الشرطة ترش غاز الفلفل على متظاهرين ضد الحكومة في محاولة لمنع إغلاق الطريق",
+     "source": "Telegram @lebanondebate",
+     "url": "https://lbdb.co/913846",
+     "time": "2026-12-19T20:22:17.000Z",
+     "pub": "lbdb.co",
+     "trusted": true,
+     "official": false,
+     "quote": "6 تعاميم جديدة من مصرف لبنان…"
+    },
+    {
+     "title": "بالفيديو.. عناصر من حزب الله يقطعون الطريق أمام مصرف لبنان في بيروت",
+     "source": "صحيفة المرصد",
+     "url": "https://news.google.com/rss/articles/CBMigAVBVV95cUxNbS01RS1nekZRTmFDdWJncU9Xb3RWMWNLU2pHaUJnSkg1UFFEX0JRRzFOT1pUNXVhMDdESEtveTl5WmFEdE8zM1ZzZlFWeUN2MHNjZUQwZjQ3b1FxSi1XNXIyWDhNaHpYRlFfRGlXTjJHM0RGYUQwdlFLMW45U0lGZWRodklLZG01ZTBJSk5uc3l0ZXlrdnRSY1NiTnVWLUlrMGlVWmo5OWpHR0xCZXVUbjNGZTFHYzFwOUVxNEhtY3dyc3M2Q0tNUVZtYXBidXBfa1JZcmV3d1RBcXAxeS1ha1p3U21lMXRxR1EzNXJobEVzblBUc0hlclB5cWxPTXJ3VnltQWd6TWpyLUZtY29GaVBsbGVhZ0xZWG5HZllZQWxGbnJzeC12M2w5VzNDWUNNZkpoWHBrczA3OGZWTXJveFFJVkJua2thYWlkRmpzOFRCMUpqYThZb29Lc0ZDdmdCZTZVdmhVbF9vZ0hGLTRGMUFhcUlRdTJUWDVuelNIQWtSZXd6QTRtSEdfQXdUY0xTT2JVbmdXYWxZMTc5VEJreGFyaFFlbjNXLVVVYUJQRV80N19lSWJ1ZkxYbzZZX01BQzhZMm00aUJzOHJaM1d6eEU4eGRwWm1jMktWNzhCT1oweDBaal9nRl9LLUxqalhQXzY5ckFOVDRSbGtXX3Ytdmt2YV9TV0kycFQ4Tm1UdHNJMjJMcE5ZLXIwSDNwWTdJNzZyZXdrbHc3dUNIbGlXcWloWThFQTV3NGNhUEdzczgyZ01OU1R2dlFDUHhaWk5TSDZsUTNHMHVLcU8yV3lpWG0yR29IREFEVnF5dFZMUExnZ3dSalJ1VDFlZUtZM3g2?oc=5",
+     "time": "2026-12-18T20:50:09.000Z",
+     "pub": "al-marsd.com",
+     "trusted": false,
+     "official": false
+    }
+   ],
+   "verified": false,
+   "lastSeen": "2026-12-19T20:22:17.000Z",
+   "status": "closed",
+   "nature": "other",
+   "dir": null,
+   "both": false,
+   "sources": 1,
+   "official": false,
+   "reported": true,
+   "expires": "2026-12-19T23:22:17.000Z"
+  }
+ ],
+ "cleared": [
+  {
+   "id": "aqoura~hadath-baalbek",
+   "name": {
+    "en": "Aqoura – Hadath Baalbek road",
+    "ar": "طريق العاقورة – حدث بعلبك",
+    "fr": "Route Aqoura – Hadath Baalbeck"
+   },
+   "lat": 34.0775,
+   "lng": 35.96,
+   "clearedAt": "2026-12-19T13:25:42.000Z",
+   "report": {
+    "title": "\"التحكم المروري\": طريق العاقورة – حدث بعلبك سالكة أمام جميع المركبات من الساعة 9:00 حتى 17:00 وتُقفل ليلًا بسبب تكوّن طبقة من الجليد",
+    "source": "Telegram @lebanondebate",
+    "url": "https://lbdb.co/913730",
+    "time": "2026-12-19T13:25:42.000Z",
+    "pub": "lbdb.co",
+    "trusted": true,
+    "official": true
+   }
+  }
+ ],
+ "unlocated": [],
+ "stats": {
+  "items": 1559,
+  "perSource": [
+   [
+    "Lebanon24: Lebanon",
+    500
+   ],
+   [
+    "Bing News: التحكم المروري",
+    11
+   ],
+   [
+    "Bing News: الطرقات المقطوعة",
+    5
+   ],
+   [
+    "Bing News: قطع الطريق",
+    12
+   ],
+   [
+    "Bing News: محتجون يقطعون",
+    0
+   ],
+   [
+    "Bing News: Lebanon road blocked",
+    9
+   ],
+   [
+    "Janoubia",
+    10
+   ],
+   [
+    "Safir al-Chamal",
+    10
+   ],
+   [
+    "Google News: \"قطع الطريق\" OR \"قطع طريق\" OR \"يقطعون\" O",
+    9
+   ],
+   [
+    "Google News: \"قطع الطريق\" OR \"قطع السير\" OR \"الطرقات ",
+    41
+   ],
+   [
+    "Google News: \"التحكم المروري\" when:1d",
+    32
+   ],
+   [
+    "Google News: \"التحكم المروري\" OR \"قطع السير\" OR \"قطع ",
+    37
+   ],
+   [
+    "Google News: \"التحكم المروري\" OR \"قطع السير\" OR \"قطع ",
+    100
+   ],
+   [
+    "Google News: \"إعادة فتح\" OR \"سالكة\" طريق OR أوتوستراد",
+    37
+   ],
+   [
+    "Beirut News Center",
+    30
+   ],
+   [
+    "Beirut Time",
+    10
+   ],
+   [
+    "Lebanon24: breaking",
+    500
+   ],
+   [
+    "Libnanews",
+    2
+   ],
+   [
+    "Telegram @lbcilebanon_channel",
+    5
+   ],
+   [
+    "Telegram @mtvlebanonews",
+    20
+   ],
+   [
+    "Telegram @lebanondebate",
+    20
+   ],
+   [
+    "Telegram @LIBANON_NEWS",
+    20
+   ],
+   [
+    "Telegram @alakhbar_news",
+    20
+   ],
+   [
+    "Google News: Lebanon road OR highway OR bridge blocke",
+    18
+   ],
+   [
+    "Telegram @lebanon_24",
+    20
+   ],
+   [
+    "Telegram @beirutelhora",
+    20
+   ],
+   [
+    "Telegram @LebUpdate",
+    20
+   ],
+   [
+    "Telegram @LebanonOSINT",
+    14
+   ],
+   [
+    "IMLebanon",
+    6
+   ],
+   [
+    "Telegram @annaharnewspaper",
+    20
+   ],
+   [
+    "Google News: Liban route OR autoroute coupée OR bloqu",
+    1
+   ]
+  ],
+  "failedWhy": [
+   [
+    "LBCI (trial address)",
+    "HTTP 403"
+   ],
+   [
+    "National News Agency (trial address)",
+    "HTTP 403"
+   ]
+  ],
+  "articlesRead": 0,
+  "articlesWanted": 0,
+  "articleFails": [],
+  "kept": 15
+ },
+ "read": [
+  "19fjrhy",
+  "op0zk7",
+  "vv7bj9",
+  "bp2qqq",
+  "9br5xs",
+  "18glw43",
+  "12ireka",
+  "1cmaw7h",
+  "1i5wm4h",
+  "hoqpn",
+  "8mwnk5",
+  "17g9rse",
+  "9br5v6",
+  "1a8vyqy",
+  "19s5p0m",
+  "1vg6ljl",
+  "qrxyhb",
+  "1ce6jzl",
+  "9br5yq",
+  "8mwm15",
+  "2uzqf8",
+  "chzat5",
+  "qrxyj9",
+  "9br8cy",
+  "6q36bl",
+  "r9zpkz",
+  "9br8cw",
+  "1qvwfhz",
+  "jjpuae",
+  "pp0xpy",
+  "qrxz59",
+  "11ybtpv",
+  "l1gk6g",
+  "9br8dv",
+  "1umwznu",
+  "ce87yd",
+  "1879rr2",
+  "1gem3kb",
+  "1sttbg",
+  "qrxz8s",
+  "1cbesg3",
+  "qrxz9p",
+  "19ifgwm",
+  "1c7f88o",
+  "9br8gi",
+  "9qsqtm",
+  "jkohfz",
+  "c7rb56",
+  "io9wcu",
+  "zl0trd",
+  "1k6tvix",
+  "qrxzzi",
+  "fh4bx5",
+  "qry022",
+  "1ufjiy9",
+  "1vq43qb",
+  "qry07l",
+  "aqavfl",
+  "qry0wj",
+  "qry0xe"
+ ]
+}

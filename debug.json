@@ -1,0 +1,196 @@
+{
+ "checked": "2026-12-19T21:34:56.582Z",
+ "rows": [
+  {
+   "t": "2026-12-19T21:26:52.000Z",
+   "src": "مصادر نت",
+   "pub": "msader-ye.net",
+   "tr": 0,
+   "title": "الهدياني يحذر من قطع طريق الضالع ويصفه بالمريب ويطالب مأرب بوقف تصدير النفط والغاز إلى صنعاء",
+   "got": [],
+   "flags": "other",
+   "why": "no known place"
+  },
+  {
+   "t": "2026-12-19T20:22:17.000Z",
+   "src": "Telegram @lebanondebate",
+   "pub": "lbdb.co",
+   "tr": 1,
+   "title": "القناة \"الـ14\": الشرطة ترش غاز الفلفل على متظاهرين ضد الحكومة في محاولة لمنع إغلاق الطريق",
+   "got": [],
+   "flags": "protest",
+   "why": "no known place"
+  },
+  {
+   "t": "2026-12-19T20:07:04.000Z",
+   "src": "Telegram @beirutelhora",
+   "pub": "t.me/beirutelhora",
+   "tr": 0,
+   "title": "التحكم المروري : تصادم بين 5 سيارات آخر جسر انطلياس المسلك الشرقي - الاضرار مادية ودراج من مفرزة سير الجديدة يعمل على المعالجة",
+   "got": [],
+   "flags": "accident official",
+   "why": "no closed/open statement tied to a place",
+   "text": "التحكم المروري : تصادم بين 5 سيارات آخر جسر انطلياس المسلك الشرقي - الاضرار مادية ودراج من مفرزة سير الجديدة يعمل على المعالجة Telegram Beirut el hora. موقع إخباري يتناول الأخبار والأحداث المحلية والدولية 27 views 20:07"
+  },
+  {
+   "t": "2026-12-19T20:03:45.000Z",
+   "src": "موقع إضاءات الإخباري",
+   "pub": "ida2at.org",
+   "tr": 0,
+   "title": "طريق رام الله بيروت تل أبيب سالكة!'' - حليم خاتون | إضآءات",
+   "got": [],
+   "flags": "other",
+   "why": "no closed/open statement tied to a place"
+  },
+  {
+   "t": "2026-12-19T20:00:08.000Z",
+   "src": "VDL NEWS",
+   "pub": "vdlnews.com",
+   "tr": 1,
+   "title": "التحكم المروري: جميع الطرقات والتقاطعات في مدينة بيروت سالكة حالياً",
+   "got": [],
+   "flags": "other official region-open:beirut"
+  },
+  {
+   "t": "2026-12-19T19:55:01.000Z",
+   "src": "Telegram @lebanondebate",
+   "pub": "lbdb.co",
+   "tr": 1,
+   "title": "\"التحكم المروري\": جميع الطرقات سالكة حالياً ضمن طرقات وتقاطعات مدينة بيروت",
+   "got": [],
+   "flags": "other official region-open:beirut"
+  },
+  {
+   "t": "2026-12-19T19:48:39.000Z",
+   "src": "Telegram @beirutelhora",
+   "pub": "t.me/beirutelhora",
+   "tr": 0,
+   "title": "جميع الطرقات سالكة حالياً ضمن طرقات وتقاطعات مدينة بيروت",
+   "got": [],
+   "flags": "other region-open:beirut"
+  },
+  {
+   "t": "2026-12-19T19:30:00.000Z",
+   "src": "tayyar.org",
+   "pub": "tayyar.org",
+   "tr": 0,
+   "title": "ما حقيقة قطع الطريق على الوزير مكي في زوطر الغربية؟",
+   "got": [],
+   "flags": "other",
+   "why": "no known place"
+  },
+  {
+   "t": "2026-12-19T19:28:08.000Z",
+   "src": "https://www.akhbaralyawm.com/",
+   "pub": "akhbaralyawm.com",
+   "tr": 0,
+   "title": "\"التحكم المروري\": طريق العاقورة حدث - بعلبك أصبحت سالكة أمام جميع السيارات من الساعة ٩:٠٠ حتى الساعة ١٧:٠٠ وتُقطع ليلاً بسبب تكوُّن طبقة من الجليد",
+   "got": [],
+   "flags": "weather official",
+   "why": "no known place"
+  },
+  {
+   "t": "2026-12-19T18:43:08.000Z",
+   "src": "https://www.akhbaralyawm.com/",
+   "pub": "akhbaralyawm.com",
+   "tr": 0,
+   "title": "\"التحكم المروري\": طريق ترشيش - زحلة سالكة أمام مختلف الآليات حالياً",
+   "got": [
+    "tarchich~zahle:open"
+   ],
+   "flags": "other official"
+  },
+  {
+   "t": "2026-12-19T17:01:31.000Z",
+   "src": "Telegram @LebanonOSINT",
+   "pub": "t.me/lebanonosint",
+   "tr": 0,
+   "title": "🌲 - 🇱🇧 The National News Agency reports that the Tall Amara–Riyaq road is open toward Baalbek on one lane, while the road toward Zahle is completely blocked ",
+   "got": [
+    "rayak:open"
+   ],
+   "flags": "protest"
+  },
+  {
+   "t": "2026-12-19T15:47:49.000Z",
+   "src": "الديار",
+   "pub": "addiyar.com",
+   "tr": 1,
+   "title": "\"التحكم المروري\": حركة المرور كثيفة ضمن الطرقات الداخلية في جونيه وصربا",
+   "got": [],
+   "flags": "other official",
+   "why": "no closed/open statement tied to a place"
+  },
+  {
+   "t": "2026-12-19T15:44:00.000Z",
+   "src": "الوكالة الوطنية للإعلام",
+   "pub": "nna-leb.gov.lb",
+   "tr": 1,
+   "title": "مناصرو التنظيم الناصري قطعوا الطريق البحري بالعوائق واضرموا النيران بمستوعبات النفايات",
+   "got": [],
+   "flags": "protest",
+   "why": "no known place"
+  },
+  {
+   "t": "2026-12-19T15:40:07.000Z",
+   "src": "VDL NEWS",
+   "pub": "vdlnews.com",
+   "tr": 1,
+   "title": "\"التحكم المروري\": حركة المرور كثيفة ضمن الطرقات الداخلية في جونيه وصربا",
+   "got": [],
+   "flags": "other official",
+   "why": "no closed/open statement tied to a place"
+  },
+  {
+   "t": "2026-12-19T15:38:26.000Z",
+   "src": "MTV Lebanon",
+   "pub": "mtv.com.lb",
+   "tr": 1,
+   "title": "\"التحكم المروري\": حركة المرور كثيفة ضمن الطرقات الداخلية في جونيه وصربا",
+   "got": [],
+   "flags": "other official",
+   "why": "no closed/open statement tied to a place"
+  },
+  {
+   "t": "2026-12-19T15:15:06.000Z",
+   "src": "VDL NEWS",
+   "pub": "vdlnews.com",
+   "tr": 1,
+   "title": "التحكّم المروري: طريق العاقورة حدث - بعلبك أصبحت سالكة أمام كلّ السيّارات من الساعة 9:00 حتى الساعة 17:00 وتقطع ليلًا بسبب تكون طبقة من الجليد",
+   "got": [
+    "aqoura~hadath-baalbek:open"
+   ],
+   "flags": "weather official"
+  },
+  {
+   "t": "2026-12-19T15:09:08.000Z",
+   "src": "الشرق الأوسط",
+   "pub": "aawsat.com",
+   "tr": 0,
+   "title": "مناصرو «حزب الله» يقطعون عدداً من الطرق شرق لبنان",
+   "got": [],
+   "flags": "protest",
+   "why": "no known place"
+  },
+  {
+   "t": "2026-12-19T14:42:23.000Z",
+   "src": "https://www.akhbaralyawm.com/",
+   "pub": "akhbaralyawm.com",
+   "tr": 0,
+   "title": "\"التحكم المروري\": حركة المرور ناشطة على أوتوستراد الكرنتينا باتجاه الدورة وصولاً الى جل الديب وعلى أوتوستراد جونية بالاتجاهين",
+   "got": [],
+   "flags": "other official",
+   "why": "no closed/open statement tied to a place"
+  }
+ ],
+ "near": [
+  {
+   "t": "2026-12-19T21:10:46.000Z",
+   "src": "IMLebanon",
+   "pub": "imlebanon.org",
+   "tr": 1,
+   "title": "بالفيديو- مسيرة دراجات نارية لميليشيا “حزب الله” في بيروت!",
+   "why": "no closure wording"
+  }
+ ]
+}
