@@ -1,0 +1,1307 @@
+{
+ "checked": "2026-12-26T17:15:34.534Z",
+ "rows": [
+  {
+   "t": "2026-12-26T17:11:10.000Z",
+   "src": "Telegram @beirutelhora",
+   "pub": "t.me/beirutelhora",
+   "tr": 0,
+   "title": "قطع السير بالاتجاهين على جسر جلالا في البقاع بالإطارات المشتعلة.",
+   "got": [],
+   "flags": "protest",
+   "why": "no known place"
+  },
+  {
+   "t": "2026-12-26T17:06:55.000Z",
+   "src": "Telegram @lebanondebate",
+   "pub": "lbdb.co",
+   "tr": 1,
+   "title": "مراسل \"ليبانون ديبايت\": قطع السير تحت جسر شتورا باتجاه زحلة",
+   "got": [
+    "chtaura:closed"
+   ],
+   "flags": "other"
+  },
+  {
+   "t": "2026-12-26T17:04:39.000Z",
+   "src": "Safir al-Chamal",
+   "pub": "safiralchamal.com",
+   "tr": 0,
+   "title": "احتجاجات طريق المطار تتصاعد.. ودعوة لشركات الطيران إلى تعديل رحلاتها",
+   "got": [],
+   "flags": "protest",
+   "why": "no known place",
+   "text": "احتجاجات طريق المطار تتصاعد.. ودعوة لشركات الطيران إلى تعديل رحلاتها. تتواصل التحركات الاحتجاجية لمناصري “حزب الله” على طريق مطار رفيق الحريري الدولي في بيروت، وسط تزايد أعداد المحتجين الذين بدأوا بإشعال الإطارات، فيما لا تزال الطريق مقطوعة بالردميات والأتربة. وفي ظل هذا الواقع، يضطر المسافرون المغادرون والوافدون إلى ع"
+  },
+  {
+   "t": "2026-12-26T16:59:15.000Z",
+   "src": "https://www.akhbaralyawm.com/",
+   "pub": "akhbaralyawm.com",
+   "tr": 0,
+   "title": "مناصرو الحزب يقطعون الطريق عند مثلث خلدة",
+   "got": [
+    "khaldeh:closed"
+   ],
+   "flags": "protest"
+  },
+  {
+   "t": "2026-12-26T16:56:54.000Z",
+   "src": "Safir al-Chamal",
+   "pub": "safiralchamal.com",
+   "tr": 0,
+   "title": "مناصرو “الحزب” ينصبون أول خيمة على طريق المطار",
+   "got": [],
+   "flags": "protest",
+   "why": "no closed/open statement tied to a place",
+   "text": "مناصرو “الحزب” ينصبون أول خيمة على طريق المطار. نصب مناصرون لـ”حزب الله” أول خيمة على طريق مطار رفيق الحريري الدولي في بيروت. وأظهر مقطع مصوّر من المكان فتح مسرب جانبي للمشاة يتيح للمسافرين والموظّفين الدخول إلى المطار والخروج منه، خلافاً للأنباء المتداولة عن محاصرة الموجودين في داخله. The post مناصرو “الحزب” ينصبون أو"
+  },
+  {
+   "t": "2026-12-26T16:56:45.000Z",
+   "src": "برس بي",
+   "pub": "arabic.pressbee.net",
+   "tr": 0,
+   "title": "مناصرو حزب الله يستأنفون احتجاجاتهم ضد السلطات اللبنانية ويقطعون الطرق المؤدية إلى مطار بيروت",
+   "got": [],
+   "flags": "protest",
+   "why": "no known place"
+  },
+  {
+   "t": "2026-12-26T16:56:22.000Z",
+   "src": "Beirut News Center",
+   "pub": "beirutnewscenter.com",
+   "tr": 0,
+   "title": "🚨*قطع السير تحت جسر شتورة بإتجاه زحلة*",
+   "got": [],
+   "flags": "other",
+   "why": "no known place"
+  },
+  {
+   "t": "2026-12-26T16:53:28.000Z",
+   "src": "Lebanon ON",
+   "pub": "lebanonon.com",
+   "tr": 0,
+   "title": "محتجّون يقطعون الطريق تحت جسر شتورة",
+   "got": [],
+   "flags": "protest",
+   "why": "no known place"
+  },
+  {
+   "t": "2026-12-26T16:49:14.000Z",
+   "src": "UA.NEWS",
+   "pub": "ua.news",
+   "tr": 0,
+   "title": "Hezbollah protesters block road to Beirut airport — The National",
+   "got": [],
+   "flags": "protest",
+   "why": "no known place"
+  },
+  {
+   "t": "2026-12-26T16:48:45.000Z",
+   "src": "France 24",
+   "pub": "france24.com",
+   "tr": 1,
+   "title": "مناصرو حزب الله يستأنفون احتجاجاتهم ضد السلطات اللبنانية ويقطعون الطرق المؤدية إلى مطار بيروت",
+   "got": [],
+   "flags": "protest",
+   "why": "no known place"
+  },
+  {
+   "t": "2026-12-26T16:48:45.000Z",
+   "src": "خبر صح",
+   "pub": "watan.khabars7.com",
+   "tr": 0,
+   "title": "مناصرو حزب الله يستأنفون احتجاجاتهم ضد السلطات اللبنانية ويقطعون الطرق المؤدية إلى مطار بيروت",
+   "got": [],
+   "flags": "protest",
+   "why": "no known place"
+  },
+  {
+   "t": "2026-12-26T16:48:00.000Z",
+   "src": "alwatan.kuwait.tt",
+   "pub": "alwatan.kuwait.tt",
+   "tr": 0,
+   "title": "محتجون يقطعون الطريق المؤدي إلى مطار رفيق الحريري الدولي في بيروت",
+   "got": [],
+   "flags": "protest",
+   "why": "no known place"
+  },
+  {
+   "t": "2026-12-26T16:46:58.000Z",
+   "src": "Anadolu Ajansı",
+   "pub": "aa.com.tr",
+   "tr": 0,
+   "title": "أنصار حزب الله يقطعون طريق المطار في بيروت ويلغون رحلة إلى الدوحة",
+   "got": [
+    "airport-road:closed"
+   ],
+   "flags": "other"
+  },
+  {
+   "t": "2026-12-26T16:45:27.000Z",
+   "src": "Telegram @lebanon_24",
+   "pub": "t.me/lebanon_24",
+   "tr": 0,
+   "title": "\"لبنان24\": قطع السير تحت جسر شتورة باتجاه زحلة",
+   "got": [],
+   "flags": "other",
+   "why": "no known place",
+   "text": "\"لبنان24\": قطع السير تحت جسر شتورة باتجاه زحلة December 26, 2026 at 05:43PM X (formerly Twitter) Lebanon 24 (@Lebanon24) on X \"لبنان24\": قطع السير تحت جسر شتورة باتجاه زحلة 14 views 16:45"
+  },
+  {
+   "t": "2026-12-26T16:45:00.000Z",
+   "src": "Telegram @beirutelhora",
+   "pub": "t.me/beirutelhora",
+   "tr": 0,
+   "title": "مناصري حــzــزب الله يقطعون السير تحت جسر شتورة بإتجاه زحلة",
+   "got": [],
+   "flags": "protest",
+   "why": "no known place"
+  },
+  {
+   "t": "2026-12-26T16:41:15.000Z",
+   "src": "The National",
+   "pub": "thenationalnews.com",
+   "tr": 0,
+   "title": "Beirut airport road blocked by Hezbollah protesters as airline cancels flight",
+   "got": [
+    "airport-road:closed"
+   ],
+   "flags": "protest"
+  },
+  {
+   "t": "2026-12-26T16:35:40.000Z",
+   "src": "Telegram @beirutelhora",
+   "pub": "t.me/beirutelhora",
+   "tr": 0,
+   "title": "مقطع مصوّر من طريق المطار يُظهر فتح ممر جانبي للمشاة، يتيح للمسافرين والموظفين الدخول والخروج، نافياً الأنباء المتداولة عن محاصرة الموجودين داخل المطار.",
+   "got": [],
+   "flags": "other",
+   "why": "no closed/open statement tied to a place"
+  },
+  {
+   "t": "2026-12-26T16:35:21.000Z",
+   "src": "Lebanon Debate",
+   "pub": "lebanondebate.com",
+   "tr": 1,
+   "title": "بعد إقفال طريق المطار... علي عمار يتحدّث من ساحة الاعتصام",
+   "got": [
+    "airport-road:closed"
+   ],
+   "flags": "protest"
+  },
+  {
+   "t": "2026-12-26T16:34:54.000Z",
+   "src": "Telegram @lebanondebate",
+   "pub": "lbdb.co",
+   "tr": 1,
+   "title": "رغم إقفال طريق المطار... 226 ألف وافد منذ مطلع كانون الأول!",
+   "got": [
+    "airport-road:closed"
+   ],
+   "flags": "other"
+  },
+  {
+   "t": "2026-12-26T16:33:00.000Z",
+   "src": "IMLebanon",
+   "pub": "imlebanon.org",
+   "tr": 1,
+   "title": "حنكش: طفح الكيل!",
+   "got": [],
+   "flags": "other",
+   "why": "no closed/open statement tied to a place",
+   "text": "حنكش: طفح الكيل!. كتب النائب الياس حنكش على “اكس”: “طفح الكيل!، لا يمكن السماح للميليشيا بإذلال اللبنانيين والأجانب المغادرين من لبنان والقادمين إليه. المطلوب فتح الطرقات المؤدية إلى المطار فوراً وبالقوة!”."
+  },
+  {
+   "t": "2026-12-26T16:32:34.000Z",
+   "src": "Telegram @beirutelhora",
+   "pub": "t.me/beirutelhora",
+   "tr": 0,
+   "title": "النائب مارك ضو يحمّل قيادة الجيش مسؤولية فتح طريق المطار، مطالباً بالالتزام بقرارات الحكومة وفتح الطرقات فوراً، قائلاً: «أو دولة أو ميليشيا».",
+   "got": [],
+   "flags": "other",
+   "why": "no closed/open statement tied to a place"
+  },
+  {
+   "t": "2026-12-26T16:30:24.000Z",
+   "src": "Oz Arab Media",
+   "pub": "ozarab.media",
+   "tr": 0,
+   "title": "مناصرو حزب الله يقطعون الطرق المؤدية إلى مطار بيروت",
+   "got": [],
+   "flags": "protest",
+   "why": "no known place"
+  },
+  {
+   "t": "2026-12-26T16:21:05.000Z",
+   "src": "Gulf News",
+   "pub": "gulfnews.com",
+   "tr": 0,
+   "title": "Hezbollah supporters block Beirut airport roads as anti-govt protests resume",
+   "got": [],
+   "flags": "protest",
+   "why": "no known place"
+  },
+  {
+   "t": "2026-12-26T16:18:22.000Z",
+   "src": "Telegram @beirutelhora",
+   "pub": "t.me/beirutelhora",
+   "tr": 0,
+   "title": "مخزومي ينتقد إقفال طريق المطار: «طريق المطار خط أحمر وفرض سلطة الدولة واجب لا خيار».",
+   "got": [],
+   "flags": "other",
+   "why": "no known place"
+  },
+  {
+   "t": "2026-12-26T16:17:18.000Z",
+   "src": "Lebanon Debate",
+   "pub": "lebanondebate.com",
+   "tr": 1,
+   "title": "مراسل \"ليبانون ديبايت\" محتجّون يقطعون طريق زحلة – الكرك بالإطارات المشتعلة أمام محطة سلهب",
+   "got": [],
+   "flags": "protest",
+   "why": "no known place"
+  },
+  {
+   "t": "2026-12-26T16:16:30.000Z",
+   "src": "France 24",
+   "pub": "france24.com",
+   "tr": 1,
+   "title": "لبنان: مناصرو حزب الله يقطعون طرق مطار بيروت احتجاجا على إحالة ملف ضهر البيدر للقضاء",
+   "got": [],
+   "flags": "protest",
+   "why": "no known place"
+  },
+  {
+   "t": "2026-12-26T16:15:00.000Z",
+   "src": "Telegram @annaharnewspaper",
+   "pub": "annahar.com",
+   "tr": 1,
+   "title": "جعجع: ما حصل في الأيام الـ25 الماضية يضرب صورة الدولة",
+   "got": [],
+   "flags": "other",
+   "why": "no known place",
+   "text": "جعجع: ما حصل في الأيام الـ25 الماضية يضرب صورة الدولة توجّه رئيس حزب القوات اللبنانية سمير جعجع بسلسلة أسئلة إلى المعنيين، على خلفية إقفال طريق مطار رفيق الحريري الدولي، وما تسبّب به من عرقلة حركة المواطنين وإلغاء حفلات في بيروت، مطالباً الأجهزة العسكرية والأمنية بتحمّل مسؤولياتها وفتح الطرق الرئيسية.وجاء في البيان: أر"
+  },
+  {
+   "t": "2026-12-26T16:13:00.000Z",
+   "src": "Telegram @annaharnewspaper",
+   "pub": "annahar.com",
+   "tr": 1,
+   "title": "5 عند الخامسة: مطار بيروت تحت وطأة قطع الطرق ولا تهدئة في العراق... سباق الذكاء الاصطناعي",
+   "got": [],
+   "flags": "protest official",
+   "why": "no known place",
+   "text": "5 عند الخامسة: مطار بيروت تحت وطأة قطع الطرق ولا تهدئة في العراق... سباق الذكاء الاصطناعي مرحباً من النهارإليكم أبرز 5 أخبار حتى الساعة الخامسة بتوقيت بيروت.1-بعد مواجهات ليلية... مناصرو حزب الله يصعّدون تحرّكاتهم ويغلقون مداخل مطار بيروت (فيديو)جدد مناصرو حزب الله تحرّكاتهم في الشارع مع إغلاقهم جميع الطريق المؤدية إلى"
+  },
+  {
+   "t": "2026-12-26T16:12:31.000Z",
+   "src": "المدن",
+   "pub": "almodon.com",
+   "tr": 1,
+   "title": "الميدل إيست تلغي رحلة إلى الدوحة إثر قطع طريق المطار",
+   "got": [
+    "airport-road:closed"
+   ],
+   "flags": "other"
+  },
+  {
+   "t": "2026-12-26T16:12:06.000Z",
+   "src": "sahafah24.net",
+   "pub": "sahafah24.net",
+   "tr": 0,
+   "title": "لبنان: الحراك الشعبي في يومه الـ26.. قطع طريق المطار احتجاجاً على قرارات الحكومة الأخبار المحلية",
+   "got": [
+    "airport-road:closed"
+   ],
+   "flags": "protest"
+  },
+  {
+   "t": "2026-12-26T16:08:25.000Z",
+   "src": "The New Arab",
+   "pub": "newarab.com",
+   "tr": 0,
+   "title": "Hezbollah blocks Beirut airport roads as protests resume",
+   "got": [],
+   "flags": "protest",
+   "why": "no known place"
+  },
+  {
+   "t": "2026-12-26T15:57:30.000Z",
+   "src": "Telegram @beirutelhora",
+   "pub": "t.me/beirutelhora",
+   "tr": 0,
+   "title": "مناصرو حــzــزب الله يقطعون طريق زحلة الكرك امام محطة سلهب بالاطارات المشتعلة",
+   "got": [],
+   "flags": "protest",
+   "why": "no known place",
+   "text": "مناصرو حــzــزب الله يقطعون طريق زحلة الكرك امام محطة سلهب بالاطارات المشتعلة Telegram Beirut el hora. موقع إخباري يتناول الأخبار والأحداث المحلية والدولية 48 views 15:57"
+  },
+  {
+   "t": "2026-12-26T15:56:44.000Z",
+   "src": "جنوبية",
+   "pub": "janoubia.com",
+   "tr": 1,
+   "title": "جعجع يهاجم أداء الدولة على خلفية قطع طريق المطار: من يتحمّل مسؤولية «بهدلة» اللبنانيين؟",
+   "got": [],
+   "flags": "other",
+   "why": "no known place"
+  },
+  {
+   "t": "2026-12-26T15:55:12.000Z",
+   "src": "Elnashra",
+   "pub": "elnashra.com",
+   "tr": 1,
+   "title": "النشرة: محتجون يقطعون طريق زحلة الكرك امام محطة سلهب بالاطارات المشتعلة",
+   "got": [],
+   "flags": "protest",
+   "why": "no known place"
+  },
+  {
+   "t": "2026-12-26T15:54:11.000Z",
+   "src": "akhbaralyawm.com",
+   "pub": "akhbaralyawm.com",
+   "tr": 0,
+   "title": "🔴قطع طريق الكرك زحلة قرب محطة سلهب",
+   "got": [],
+   "flags": "other",
+   "why": "no known place"
+  },
+  {
+   "t": "2026-12-26T15:48:44.000Z",
+   "src": "cedarnews.net",
+   "pub": "cedarnews.net",
+   "tr": 0,
+   "title": "S. Holden Road closed after crash brings down power lines, police say",
+   "got": [],
+   "flags": "accident",
+   "why": "no known place"
+  },
+  {
+   "t": "2026-12-26T15:48:00.000Z",
+   "src": "annahar.com",
+   "pub": "annahar.com",
+   "tr": 1,
+   "title": "بعد قطع طريق المطار... طيران الشرق الأوسط تلغي رحلة الدوحة الليلة",
+   "got": [
+    "airport-road:closed"
+   ],
+   "flags": "other"
+  },
+  {
+   "t": "2026-12-26T15:47:02.000Z",
+   "src": "Telegram @mtvlebanonews",
+   "pub": "t.me/mtvlebanonews",
+   "tr": 0,
+   "title": "&rlm;بالصّورة: طريق المطار لا يزال مقطوعًا وسط تزايد أعداد المحتجّين",
+   "got": [
+    "airport-road:closed"
+   ],
+   "flags": "protest"
+  },
+  {
+   "t": "2026-12-26T15:46:33.000Z",
+   "src": "وكالة رم للأنباء",
+   "pub": "rumonline.net",
+   "tr": 0,
+   "title": "مناصرو حزب الله يقطعون الطريق المؤدية إلى مطار رفيق الحريري",
+   "got": [],
+   "flags": "protest",
+   "why": "no known place"
+  },
+  {
+   "t": "2026-12-26T15:43:32.000Z",
+   "src": "Lebanon24: breaking",
+   "pub": "lebanon24.com",
+   "tr": 1,
+   "title": "\"لبنان24\": قطع السير تحت جسر شتورة باتجاه زحلة",
+   "got": [],
+   "flags": "other",
+   "why": "no known place"
+  },
+  {
+   "t": "2026-12-26T15:42:52.000Z",
+   "src": "Elnashra",
+   "pub": "elnashra.com",
+   "tr": 1,
+   "title": "طريق مطار بيروت ما زال مقطوعا والمغادرون والوافدون يعبرون سيراً على الأقدام",
+   "got": [
+    "airport-road:closed"
+   ],
+   "flags": "other"
+  },
+  {
+   "t": "2026-12-26T15:25:31.000Z",
+   "src": "Lebanon24: Lebanon",
+   "pub": "lebanon24.com",
+   "tr": 1,
+   "title": "بعد قطع طريق المطار.. نداءٌ من جعجع",
+   "got": [
+    "airport-road:closed"
+   ],
+   "flags": "other"
+  },
+  {
+   "t": "2026-12-26T15:24:10.000Z",
+   "src": "PressTV",
+   "pub": "presstv.co.uk",
+   "tr": 0,
+   "title": "Hezbollah supporters block Beirut airport road as protests resume after Christmas pause",
+   "got": [
+    "airport-road:closed"
+   ],
+   "flags": "protest"
+  },
+  {
+   "t": "2026-12-26T15:17:53.000Z",
+   "src": "بوابة الوسط",
+   "pub": "alwasat.ly",
+   "tr": 0,
+   "title": "مناصرو «حزب الله» يقطعون الطريق المؤدية إلى مطار رفيق الحريري في بيروت",
+   "got": [],
+   "flags": "protest",
+   "why": "no known place"
+  },
+  {
+   "t": "2026-12-26T15:08:45.000Z",
+   "src": "MTV Lebanon",
+   "pub": "mtv.com.lb",
+   "tr": 1,
+   "title": "\"التحكم المروري\": تصادم بين سيارتين على أوتوستراد ضبيه قرب جسر الرويال المسلك الغربي والأضرار مادية وتتم المعالجة من قبل درّاج من مفرزة سير الجديدة",
+   "got": [],
+   "flags": "accident official",
+   "why": "no closed/open statement tied to a place"
+  },
+  {
+   "t": "2026-12-26T14:58:33.000Z",
+   "src": "Lebanon24: breaking",
+   "pub": "lebanon24.com",
+   "tr": 1,
+   "title": "محتجون يقطعون طريق زحلة - الكرك أمام محطة سلهب بالاطارات المشتعلة",
+   "got": [],
+   "flags": "protest",
+   "why": "no known place"
+  },
+  {
+   "t": "2026-12-26T14:56:42.000Z",
+   "src": "شفق نيوز",
+   "pub": "shafaq.com",
+   "tr": 0,
+   "title": "لبنان.. أنصار حزب الله يعيدون التصعيد ويقطعون طريق مطار بيروت",
+   "got": [
+    "airport-road:closed"
+   ],
+   "flags": "other"
+  },
+  {
+   "t": "2026-12-26T14:48:45.000Z",
+   "src": "Telegram @LebUpdate",
+   "pub": "t.me/lebupdate",
+   "tr": 0,
+   "title": "Airport access is being forced closed by Hezbullah",
+   "got": [],
+   "flags": "protest",
+   "why": "no known place",
+   "text": "Airport access is being forced closed by Hezbullah They ask visitors to postpone their trips This would mark the first forced continuous closure of a road since the protests started."
+  },
+  {
+   "t": "2026-12-26T14:47:06.000Z",
+   "src": "قناة المملكة",
+   "pub": "almamlakatv.com",
+   "tr": 0,
+   "title": "مناصرو حزب الله يقطعون الطريق المؤدية إلى مطار رفيق الحريري في بيروت",
+   "got": [],
+   "flags": "protest",
+   "why": "no known place"
+  },
+  {
+   "t": "2026-12-26T14:45:03.000Z",
+   "src": "جريدة القدس",
+   "pub": "alquds.com",
+   "tr": 0,
+   "title": "Return of Lebanon protests.. Hezbollah supporters block Beirut airport road",
+   "got": [
+    "airport-road:closed"
+   ],
+   "flags": "protest"
+  },
+  {
+   "t": "2026-12-26T14:24:34.000Z",
+   "src": "Beirut News Center",
+   "pub": "beirutnewscenter.com",
+   "tr": 0,
+   "title": "تواصل اقفال الطرق المؤدية الى مطار بيروت احتجاجا على قرارات السلطة ضد المقاومة وجمهورها",
+   "got": [],
+   "flags": "protest",
+   "why": "no known place"
+  },
+  {
+   "t": "2026-12-26T14:20:57.000Z",
+   "src": "Safir al-Chamal",
+   "pub": "safiralchamal.com",
+   "tr": 0,
+   "title": "إليكم مستجدات “تحركات الحزب”",
+   "got": [],
+   "flags": "protest",
+   "why": "no known place",
+   "text": "إليكم مستجدات “تحركات الحزب”. عمد مناصرو “حزب الله”، إلى قطع طريق مطار رفيق الحريري الدولي، وذلك بواسطة الردميات التي تم استقدامها من خارج المنطقة. ويأتي ذلك بالتزامن مع استئناف مناصري “حزب الله” تحركاتهم الاحتجاجية منتصف ليل الجمعة – السبت، عقب انتهاء هدنة استمرّت يومين بمناسبة عيد الميلاد المجيد. وكان محيط السراي الح"
+  },
+  {
+   "t": "2026-12-26T14:16:59.000Z",
+   "src": "صحيفة الخليج",
+   "pub": "alkhaleej.ae",
+   "tr": 0,
+   "title": "أنصار «حزب الله» يقطعون طريق مطار بيروت.. والجيش اللبناني يتحرك",
+   "got": [
+    "airport-road:closed"
+   ],
+   "flags": "protest"
+  },
+  {
+   "t": "2026-12-26T14:09:56.000Z",
+   "src": "المدن",
+   "pub": "almodon.com",
+   "tr": 1,
+   "title": "قطع طريق المطار.. توتر في خلدة وإطلاق نار على المتظاهرين",
+   "got": [
+    "airport-road:closed"
+   ],
+   "flags": "protest"
+  },
+  {
+   "t": "2026-12-26T13:49:42.000Z",
+   "src": "Lebanon ON",
+   "pub": "lebanonon.com",
+   "tr": 0,
+   "title": "مصدر أمني للـLBCI: لا معلومات مؤكدة بعد أن قطع طريق الوحيد لمدخل المطار سيستمر لمدة ٤٨ ساعة لكن المؤشرات الميدانية في المكان واستخدام السواتر الترابية تدل على أن قطع هذا الطريق قد ",
+   "got": [],
+   "flags": "other",
+   "why": "no known place"
+  },
+  {
+   "t": "2026-12-26T13:49:29.000Z",
+   "src": "سانا",
+   "pub": "sana.sy",
+   "tr": 0,
+   "title": "Hezbollah militia supporters block Beirut airport road, burn tyres",
+   "got": [
+    "airport-road:closed"
+   ],
+   "flags": "protest"
+  },
+  {
+   "t": "2026-12-26T13:34:15.000Z",
+   "src": "Lebanon Debate",
+   "pub": "lebanondebate.com",
+   "tr": 1,
+   "title": "مراسل \"ليبانون ديبايت\": شبّان من عرب خلدة قطعوا الطريق عند مفرق عرمون بالإطارات المشتعلة لبعض الوقت",
+   "got": [
+    "khaldeh:closed",
+    "aramoun:closed"
+   ],
+   "flags": "protest"
+  },
+  {
+   "t": "2026-12-26T13:30:59.000Z",
+   "src": "Elnashra",
+   "pub": "elnashra.com",
+   "tr": 1,
+   "title": "رئيس مجلس إدارة مطار بيروت: نأمل بألّا يطول قطع طريق المطار تفاديًا لتأثّر حركة الطيران",
+   "got": [
+    "airport-road:closed"
+   ],
+   "flags": "other"
+  },
+  {
+   "t": "2026-12-26T13:29:17.000Z",
+   "src": "الشرق الأوسط",
+   "pub": "aawsat.com",
+   "tr": 0,
+   "title": "لبنان.. أنصار «حزب الله» يقطعون طريق المطار في بيروت",
+   "got": [
+    "airport-road:closed"
+   ],
+   "flags": "other"
+  },
+  {
+   "t": "2026-12-26T13:29:00.000Z",
+   "src": "annahar.com",
+   "pub": "annahar.com",
+   "tr": 1,
+   "title": "قطع طريق مطار بيروت يربك المسافرين... فهل تأثرت مواعيد الرحلات؟",
+   "got": [
+    "airport-road:closed"
+   ],
+   "flags": "other"
+  },
+  {
+   "t": "2026-12-26T13:16:15.000Z",
+   "src": "Beirut News Center",
+   "pub": "beirutnewscenter.com",
+   "tr": 0,
+   "title": "معلومات «الأخبار»: المحتجون يعتزمون إبقاء طريق المطار مقطوعًا لمدة 48 ساعة، وسط ترقّب للتطورات الميدانية.",
+   "got": [
+    "airport-road:closed"
+   ],
+   "flags": "protest"
+  },
+  {
+   "t": "2026-12-26T13:12:10.000Z",
+   "src": "Lebanon Debate",
+   "pub": "lebanondebate.com",
+   "tr": 1,
+   "title": "بعد إطلاق النار وتدخّل الجيش... إعادة فتح طريق خلدة",
+   "got": [
+    "khaldeh:open"
+   ],
+   "flags": "other"
+  },
+  {
+   "t": "2026-12-26T13:11:22.000Z",
+   "src": "Telegram @LebanonOSINT",
+   "pub": "t.me/lebanonosint",
+   "tr": 0,
+   "title": "🌲 - 🇱🇧 Beirut Airport Chairman Mohammad Shatila stated that no official entity has claimed responsibility for hacking the airport’s website, while confirming",
+   "got": [],
+   "flags": "other",
+   "why": "no known place",
+   "text": "🌲 - 🇱🇧 Beirut Airport Chairman Mohammad Shatila stated that no official entity has claimed responsibility for hacking the airport’s website, while confirming that its internal systems remain unaffected. Transportation has been arranged to transfer passengers from the road closure point to the airport premises, with "
+  },
+  {
+   "t": "2026-12-26T13:10:00.000Z",
+   "src": "Modern Ghana",
+   "pub": "modernghana.com",
+   "tr": 0,
+   "title": "Hezbollah Supporters Block Road to Beirut Airport After Truce Ends",
+   "got": [],
+   "flags": "other",
+   "why": "no known place"
+  },
+  {
+   "t": "2026-12-26T13:04:19.000Z",
+   "src": "Elnashra",
+   "pub": "elnashra.com",
+   "tr": 1,
+   "title": "معلومات الأخبار: المحتجون يعتزمون إبقاء طريق المطار مقطوعًا لمدة 48 ساعة وسط ترقب لما ستؤول إليه التطورات الميدانية",
+   "got": [
+    "airport-road:closed"
+   ],
+   "flags": "protest"
+  },
+  {
+   "t": "2026-12-26T13:03:56.000Z",
+   "src": "Lebanon24: breaking",
+   "pub": "lebanon24.com",
+   "tr": 1,
+   "title": "\"لبنان24\": استمرار التحركات التي ينفذها \"حزب الله\" على طريق المطار التي باتت مقطوعة بالكامل",
+   "got": [
+    "airport-road:closed"
+   ],
+   "flags": "protest"
+  },
+  {
+   "t": "2026-12-26T12:58:13.000Z",
+   "src": "tayyar.org",
+   "pub": "tayyar.org",
+   "tr": 0,
+   "title": "مناصرو \"الحزب\" سيقطعون طريق المطار لمدة 48 ساعة؟!",
+   "got": [],
+   "flags": "protest",
+   "why": "no closed/open statement tied to a place"
+  },
+  {
+   "t": "2026-12-26T12:56:38.000Z",
+   "src": "Lebanon ON",
+   "pub": "lebanonon.com",
+   "tr": 0,
+   "title": "معلومات \"الأخبار\": المحتجون يعتزمون إبقاء طريق المطار مقطوعًا لمدة 48 ساعة وسط ترقّب للتطورات الميدانية",
+   "got": [
+    "airport-road:closed"
+   ],
+   "flags": "protest"
+  },
+  {
+   "t": "2026-12-26T12:56:03.000Z",
+   "src": "France 24",
+   "pub": "france24.com",
+   "tr": 1,
+   "title": "لبنان: مناصرو حزب الله يقطعون الطرق المؤدية إلى مطار بيروت",
+   "got": [],
+   "flags": "protest",
+   "why": "no known place"
+  },
+  {
+   "t": "2026-12-26T12:45:49.000Z",
+   "src": "جريدة اللواء",
+   "pub": "aliwaa.com.lb",
+   "tr": 1,
+   "title": "بعد إطلاق النار وتدخّل الجيش... إعادة فتح طريق خلدة",
+   "got": [
+    "khaldeh:open"
+   ],
+   "flags": "other"
+  },
+  {
+   "t": "2026-12-26T12:45:09.000Z",
+   "src": "جريدة الدستور",
+   "pub": "dostor.org",
+   "tr": 0,
+   "title": "مناصرو حزب الله يقطعون الطريق عند مثلث خلدة في جبل لبنان بالسواتر الترابية",
+   "got": [
+    "khaldeh:closed"
+   ],
+   "flags": "protest"
+  },
+  {
+   "t": "2026-12-26T12:38:07.000Z",
+   "src": "https://www.akhbaralyawm.com/",
+   "pub": "akhbaralyawm.com",
+   "tr": 0,
+   "title": "التحكم المروري: قتيل و10 جرحى في 9 حوادث سير خلال الـ24 ساعة الماضية",
+   "got": [],
+   "flags": "other official roundup",
+   "why": "no closed/open statement tied to a place"
+  },
+  {
+   "t": "2026-12-26T12:33:26.000Z",
+   "src": "Howl.link",
+   "pub": "t.co",
+   "tr": 0,
+   "title": "Day 26: Protests resume, airport road blocked with gunfire reported",
+   "got": [],
+   "flags": "protest",
+   "why": "no known place"
+  },
+  {
+   "t": "2026-12-26T12:32:42.000Z",
+   "src": "الديار",
+   "pub": "addiyar.com",
+   "tr": 1,
+   "title": "التحكم المروري: إعادة فتح الطريق أمام حركة السير تحت جسر خلدة",
+   "got": [
+    "khaldeh:open"
+   ],
+   "flags": "other official"
+  },
+  {
+   "t": "2026-12-26T12:32:07.000Z",
+   "src": "MTV Lebanon",
+   "pub": "mtv.com.lb",
+   "tr": 1,
+   "title": "بالفيديو: قطع الطريق وإطلاق نار... ماذا حصل عند مثلث خلدة؟",
+   "got": [
+    "khaldeh:closed"
+   ],
+   "flags": "security"
+  },
+  {
+   "t": "2026-12-26T12:31:23.000Z",
+   "src": "Anadolu Ajansı",
+   "pub": "aa.com.tr",
+   "tr": 0,
+   "title": "Hezbollah supporters block Beirut airport road as protests resume",
+   "got": [
+    "airport-road:closed"
+   ],
+   "flags": "protest"
+  },
+  {
+   "t": "2026-12-26T12:24:50.000Z",
+   "src": "NewsCord",
+   "pub": "newscord.org",
+   "tr": 0,
+   "title": "Hezbollah Supporters Block Beirut Airport Road With Rubble-Laden Trucks: 10 outlets compared",
+   "got": [],
+   "flags": "other",
+   "why": "no known place"
+  },
+  {
+   "t": "2026-12-26T12:24:02.000Z",
+   "src": "Lebanon Debate",
+   "pub": "lebanondebate.com",
+   "tr": 1,
+   "title": "مصدر أمني لـ\"ليبانون ديبايت\": إطلاق النار في الهواء في خلدة جاء اعتراضاً على قطع الطريق من قبل مناصري حزب الله",
+   "got": [
+    "khaldeh:closed"
+   ],
+   "flags": "protest"
+  },
+  {
+   "t": "2026-12-26T12:24:01.000Z",
+   "src": "Lebanon Debate",
+   "pub": "lebanondebate.com",
+   "tr": 1,
+   "title": "التحكم المروري: إعادة فتح الطريق أمام حركة السير تحت جسر خلدة",
+   "got": [
+    "khaldeh:open"
+   ],
+   "flags": "other official"
+  },
+  {
+   "t": "2026-12-26T12:21:03.000Z",
+   "src": "Telegram @mtvlebanonews",
+   "pub": "t.me/mtvlebanonews",
+   "tr": 0,
+   "title": "&rlm;محمد شاتيلا لـMTV: أمّنا وسائل نقل لنقل الركاب المسافرين من نقطة إقفال الطريق إلى حرم المطار ولا تأجيل أو إعادة جدولة للرحلات حتى هذه الأثناء",
+   "got": [],
+   "flags": "other",
+   "why": "no known place"
+  },
+  {
+   "t": "2026-12-26T12:17:29.000Z",
+   "src": "tayyar.org",
+   "pub": "tayyar.org",
+   "tr": 0,
+   "title": "هل تمّ تعديل جدول الرحلات الجوية بعد قطع طريق المطار؟",
+   "got": [
+    "airport-road:closed"
+   ],
+   "flags": "other"
+  },
+  {
+   "t": "2026-12-26T12:13:20.000Z",
+   "src": "Lebanon ON",
+   "pub": "lebanonon.com",
+   "tr": 0,
+   "title": "بالفيديو - توتر وإطلاق نار بعد قطع \"الحزب\" السير تحت جسر خلدة.. اليكم ما حصل!",
+   "got": [
+    "khaldeh:closed"
+   ],
+   "flags": "security"
+  },
+  {
+   "t": "2026-12-26T12:09:50.000Z",
+   "src": "جريدة القدس",
+   "pub": "alquds.com",
+   "tr": 0,
+   "title": "عودة احتجاجات لبنان.. أنصار حزب الله يقطعون طريق مطار بيروت",
+   "got": [
+    "airport-road:closed"
+   ],
+   "flags": "protest"
+  },
+  {
+   "t": "2026-12-26T11:39:44.000Z",
+   "src": "Lebanon ON",
+   "pub": "lebanonon.com",
+   "tr": 0,
+   "title": "مصدر عسكري لـ\"الجديد\": إعادة فتح الطريق في خلدة والجيش يلاحق مطلقي النار",
+   "got": [
+    "khaldeh:open"
+   ],
+   "flags": "other"
+  },
+  {
+   "t": "2026-12-26T11:37:03.000Z",
+   "src": "Business Upturn",
+   "pub": "businessupturn.com",
+   "tr": 0,
+   "title": "Why Beirut's airport roads were blocked: Hezbollah protests deepen Lebanon's political crisis",
+   "got": [],
+   "flags": "protest",
+   "why": "no known place"
+  },
+  {
+   "t": "2026-12-26T11:37:03.000Z",
+   "src": "Business Upturn",
+   "pub": "businessupturn.com",
+   "tr": 0,
+   "title": "Suitcases on the highway: Hezbollah roadblocks leave Beirut airport passengers walking",
+   "got": [],
+   "flags": "other",
+   "why": "no known place"
+  },
+  {
+   "t": "2026-12-26T11:36:53.000Z",
+   "src": "بوابة دار الهلال",
+   "pub": "darelhilal.com",
+   "tr": 0,
+   "title": "مناصرو حزب الله يقطعون الطريق المؤدي إلى مطار رفيق الحريري الدولي في بيروت",
+   "got": [],
+   "flags": "protest",
+   "why": "no known place"
+  },
+  {
+   "t": "2026-12-26T11:35:34.000Z",
+   "src": "Antigua News",
+   "pub": "antigua.news",
+   "tr": 0,
+   "title": "Hezbollah supporters block Beirut airport road after night of clashes",
+   "got": [
+    "airport-road:closed"
+   ],
+   "flags": "security"
+  },
+  {
+   "t": "2026-12-26T11:34:53.000Z",
+   "src": "خليجيون",
+   "pub": "khaligyoun.com",
+   "tr": 0,
+   "title": "لبنان.. أنصار حزب الله يقطعون الطرق المؤدية إلى مطار بيروت ومثلث خلدة احتجاجًا على قرارات الحكومة",
+   "got": [
+    "khaldeh:closed"
+   ],
+   "flags": "protest"
+  },
+  {
+   "t": "2026-12-26T11:27:36.000Z",
+   "src": "اسلام تايمز",
+   "pub": "islamtimes.com",
+   "tr": 0,
+   "title": "الحراك الشعبي في يومه الـ26.. قطع طريق المطار احتجاجاً على قرارات الحكومة",
+   "got": [
+    "airport-road:closed"
+   ],
+   "flags": "protest"
+  },
+  {
+   "t": "2026-12-26T11:25:28.000Z",
+   "src": "سكاي نيوز عربية",
+   "pub": "skynewsarabia.com",
+   "tr": 0,
+   "title": "بالردم والأتربة.. مناصرو حزب الله يقطعون طرق مطار بيروت",
+   "got": [],
+   "flags": "protest",
+   "why": "no known place"
+  },
+  {
+   "t": "2026-12-26T11:24:00.000Z",
+   "src": "Business Upturn",
+   "pub": "businessupturn.com",
+   "tr": 0,
+   "title": "Hezbollah supporters block Beirut airport roads with rubble trucks, disrupting passenger access",
+   "got": [],
+   "flags": "other",
+   "why": "no known place"
+  },
+  {
+   "t": "2026-12-26T11:23:10.000Z",
+   "src": "الشرق",
+   "pub": "asharq.com",
+   "tr": 0,
+   "title": "لبنان.. أنصار \"حزب الله\" يستأنفون احتجاجاتهم ويقطعون طريق مطار بيروت",
+   "got": [
+    "airport-road:closed"
+   ],
+   "flags": "protest"
+  },
+  {
+   "t": "2026-12-26T11:22:43.000Z",
+   "src": "جريدة الدستور",
+   "pub": "dostor.org",
+   "tr": 0,
+   "title": "أنصار حزب الله يقطعون الطريق المؤدي إلى مطار بيروت وسط دعوات لتوسيع نطاق التحرك",
+   "got": [],
+   "flags": "protest",
+   "why": "no known place"
+  },
+  {
+   "t": "2026-12-26T11:22:21.000Z",
+   "src": "بوابة الشروق",
+   "pub": "shorouknews.com",
+   "tr": 0,
+   "title": "أنصار حزب الله يقطعون طريق مطار بيروت ويعرقلون حركة المسافرين",
+   "got": [
+    "airport-road:closed"
+   ],
+   "flags": "other"
+  },
+  {
+   "t": "2026-12-26T11:19:50.000Z",
+   "src": "التلفزيون العربي",
+   "pub": "alaraby.com",
+   "tr": 0,
+   "title": "عودة احتجاجات لبنان.. أنصار حزب الله يقطعون طريق مطار بيروت | التلفزيون العربي",
+   "got": [
+    "airport-road:closed"
+   ],
+   "flags": "protest"
+  },
+  {
+   "t": "2026-12-26T11:17:04.000Z",
+   "src": "العربي الجديد",
+   "pub": "alaraby.co.uk",
+   "tr": 0,
+   "title": "مناصرو حزب الله يستأنفون تحركاتهم ويقطعون طريق مطار بيروت",
+   "got": [
+    "airport-road:closed"
+   ],
+   "flags": "protest"
+  },
+  {
+   "t": "2026-12-26T11:14:47.000Z",
+   "src": "www.akhbaralyawm.com",
+   "pub": "akhbaralyawm.com",
+   "tr": 0,
+   "title": "التحكم المروري: تحويل الطريق البحرية لتصبح من بيروت بإتجاه جونية إعتبارا من الساعة 11:00 لغاية الساعة 23:00",
+   "got": [],
+   "flags": "other official",
+   "why": "no closed/open statement tied to a place"
+  },
+  {
+   "t": "2026-12-26T11:14:29.000Z",
+   "src": "أخبار حياة",
+   "pub": "akhbarhayat.com",
+   "tr": 0,
+   "title": "مناصرو حزب الله يقطعون الطريق المؤدية إلى مطار رفيق الحريري في بيروت",
+   "got": [],
+   "flags": "protest",
+   "why": "no known place"
+  },
+  {
+   "t": "2026-12-26T11:13:48.000Z",
+   "src": "Elnashra",
+   "pub": "elnashra.com",
+   "tr": 1,
+   "title": "مناصرو حزب الله يقطعون الطريق من خلدة باتجاه نفق المطار",
+   "got": [
+    "khaldeh:closed"
+   ],
+   "flags": "protest"
+  },
+  {
+   "t": "2026-12-26T11:07:27.000Z",
+   "src": "شبكة الساعة",
+   "pub": "alssaa.com",
+   "tr": 0,
+   "title": "مناصرو \"حزب الله\" يقطعون الطريق إلى مطار بيروت احتجاجاً على قرار حكومي",
+   "got": [],
+   "flags": "protest",
+   "why": "no known place"
+  },
+  {
+   "t": "2026-12-26T11:02:00.000Z",
+   "src": "اليوم السابع",
+   "pub": "youm7.com",
+   "tr": 0,
+   "title": "مناصرو حزب الله يقطعون الطرق المؤدية لمطار الحريري في بيروت",
+   "got": [],
+   "flags": "protest",
+   "why": "no known place"
+  },
+  {
+   "t": "2026-12-26T10:58:03.000Z",
+   "src": "Telegram @mtvlebanonews",
+   "pub": "t.me/mtvlebanonews",
+   "tr": 0,
+   "title": "&rlm;\"التحكم المروري\": قطع السير تحت جسر خلدة من قِبَل محتجين",
+   "got": [
+    "khaldeh:closed"
+   ],
+   "flags": "protest official"
+  },
+  {
+   "t": "2026-12-26T10:57:23.000Z",
+   "src": "MTV Lebanon",
+   "pub": "mtv.com.lb",
+   "tr": 1,
+   "title": "\"التحكم المروري\": قطع السير تحت جسر خلدة من قِبَل محتجين",
+   "got": [
+    "khaldeh:closed"
+   ],
+   "flags": "protest official"
+  },
+  {
+   "t": "2026-12-26T10:52:37.000Z",
+   "src": "قناة ومنصة المشهد - أخبار العالم اليوم",
+   "pub": "almashhad.com",
+   "tr": 0,
+   "title": "فيديو - مناصرو \"حزب الله\" يقطعون طريق مطار رفيق الحريري ببيروت",
+   "got": [],
+   "flags": "protest",
+   "why": "no known place"
+  },
+  {
+   "t": "2026-12-26T10:46:37.000Z",
+   "src": "Libnanews",
+   "pub": "libnanews.com",
+   "tr": 0,
+   "title": "Beyrouth : la route de l’aéroport de nouveau bloquée après la pause de Noël",
+   "got": [
+    "airport-road:closed"
+   ],
+   "flags": "other"
+  },
+  {
+   "t": "2026-12-26T10:45:50.000Z",
+   "src": "Lebanon Debate",
+   "pub": "lebanondebate.com",
+   "tr": 1,
+   "title": "طريق المطار مقطوعة… والمسافرون يجرّون حقائبهم سيراً! (فيديو)",
+   "got": [
+    "airport-road:closed"
+   ],
+   "flags": "other"
+  },
+  {
+   "t": "2026-12-26T10:41:16.000Z",
+   "src": "Elnashra",
+   "pub": "elnashra.com",
+   "tr": 1,
+   "title": "مسافرون يضطرون إلى التوجه نحو مطار بيروت سيراً على الأقدام إثر قطع الطريق",
+   "got": [],
+   "flags": "other",
+   "why": "no known place"
+  },
+  {
+   "t": "2026-12-26T10:34:13.000Z",
+   "src": "tayyar.org",
+   "pub": "tayyar.org",
+   "tr": 0,
+   "title": "مناصرو \"حزب الله\" يقطعون طريق مطار بيروت بشكل كامل",
+   "got": [
+    "airport-road:closed"
+   ],
+   "flags": "protest"
+  },
+  {
+   "t": "2026-12-26T10:34:06.000Z",
+   "src": "قناة الغد",
+   "pub": "alghad.tv",
+   "tr": 0,
+   "title": "حزب الله ينتقد قرار اتهام «مرفأ بيروت».. وأنصاره يقطعون طريق المطار",
+   "got": [
+    "airport-road:closed"
+   ],
+   "flags": "other"
+  },
+  {
+   "t": "2026-12-26T10:23:19.000Z",
+   "src": "Lebanon ON",
+   "pub": "lebanonon.com",
+   "tr": 0,
+   "title": "الجزيرة: مناصرو حزب الله يغلقون أحد مسالك طريق مطار رفيق الحريري في بيروت",
+   "got": [],
+   "flags": "protest",
+   "why": "no closed/open statement tied to a place"
+  },
+  {
+   "t": "2026-12-26T10:08:54.000Z",
+   "src": "Elnashra",
+   "pub": "elnashra.com",
+   "tr": 1,
+   "title": "مناصرو حزب الله قطعوا أوتوستراد المطار",
+   "got": [],
+   "flags": "protest",
+   "why": "no known place"
+  },
+  {
+   "t": "2026-12-26T09:57:04.000Z",
+   "src": "Lebanon24: breaking",
+   "pub": "lebanon24.com",
+   "tr": 1,
+   "title": "\"لبنان24\": مُحتجون يقطعون الطريق عند مثلث خلدة",
+   "got": [
+    "khaldeh:closed"
+   ],
+   "flags": "protest"
+  },
+  {
+   "t": "2026-12-26T09:19:35.000Z",
+   "src": "Lebanon Debate",
+   "pub": "lebanondebate.com",
+   "tr": 1,
+   "title": "التحكم المروري: تحويل السير على الطريق البحرية من بيروت باتجاه جونية من الساعة 11:00 حتى 23:00",
+   "got": [],
+   "flags": "other official",
+   "why": "no closed/open statement tied to a place"
+  }
+ ],
+ "near": [
+  {
+   "t": "2026-12-26T17:00:33.000Z",
+   "src": "Safir al-Chamal",
+   "pub": "safiralchamal.com",
+   "tr": 0,
+   "title": "جعجع يدعو إلى تحرير طريق المطار والطرقات الرئيسية من المحتجين",
+   "why": "no closure wording"
+  },
+  {
+   "t": "2026-12-26T16:40:34.000Z",
+   "src": "IMLebanon",
+   "pub": "imlebanon.org",
+   "tr": 1,
+   "title": "بالفيديو: الميليشيا تواصل رفع السواتر الترابية",
+   "why": "no closure wording"
+  },
+  {
+   "t": "2026-12-26T16:35:20.000Z",
+   "src": "Lebanon Debate",
+   "pub": "lebanondebate.com",
+   "tr": 1,
+   "title": "مراسل \"ليبانون ديبايت\": الشاحنات تُفرغ حمولتها من الردميات على طريق المطار",
+   "why": "no closure wording"
+  },
+  {
+   "t": "2026-12-26T16:26:39.000Z",
+   "src": "Telegram @beirutelhora",
+   "pub": "t.me/beirutelhora",
+   "tr": 0,
+   "title": "رفع المزيد من السواتر الترابية على طريق المطار",
+   "why": "no closure wording"
+  },
+  {
+   "t": "2026-12-26T16:16:09.000Z",
+   "src": "Telegram @beirutelhora",
+   "pub": "t.me/beirutelhora",
+   "tr": 0,
+   "title": "النائب علي عمار يلقي كلمة عند السابعة مساءً من أمام الاعتصام على طريق المطار.",
+   "why": "no closure wording"
+  },
+  {
+   "t": "2026-12-26T14:40:59.000Z",
+   "src": "Lebanon Debate",
+   "pub": "lebanondebate.com",
+   "tr": 1,
+   "title": "الهيئة المنظّمة للتحرّكات الشعبية: اعتصامنا على طريق المطار موجّه حصرًا ضدّ قرارات السلطة بحقّ المقاومة وجمهورها",
+   "why": "no closure wording"
+  },
+  {
+   "t": "2026-12-26T14:40:36.000Z",
+   "src": "Telegram @alakhbar_news",
+   "pub": "t.me/alakhbar_news",
+   "tr": 1,
+   "title": "الهيئة المنظمة للتحركات الشعبية: نؤكد أن اعتصامنا أمام طريق المطار يستهدف قرارات السلطة بحق المقاومة وجمهورها ونحمّلها مسؤولية أي تعطيل لحركة المواطنين مع تأكيد",
+   "why": "no closure wording"
+  },
+  {
+   "t": "2026-12-26T14:35:33.000Z",
+   "src": "Beirut News Center",
+   "pub": "beirutnewscenter.com",
+   "tr": 0,
+   "title": "حــ ـز.ب الله: الاعتصام على طريق المطار جزء من سلسلة تحركات متواصلة احتجاجًا على قرارات السلطة، وكل تصعيد سيُواجه بمثله. وننصح المواطنين غير المضطرين للسفر بإعادة جدولة مواعيد سفره",
+   "why": "no closure wording"
+  },
+  {
+   "t": "2026-12-26T11:16:41.000Z",
+   "src": "Howl.link",
+   "pub": "t.co",
+   "tr": 0,
+   "title": "دعوة عامة للتظاهر والاعتصام على طريق المطار ابتداء من الساعة 12.30 ظهراً | AlMada - أخبار لبنان والعالم",
+   "why": "no closure wording"
+  },
+  {
+   "t": "2026-12-26T10:33:49.000Z",
+   "src": "Lebanon Debate",
+   "pub": "lebanondebate.com",
+   "tr": 1,
+   "title": "الهيئة المنظمة للتحركات الشعبية: ندعو إلى التظاهر والاعتصام على طريق المطار اليوم السبت ابتداءً من الساعة 12:30 ظهرًا",
+   "why": "no closure wording"
+  },
+  {
+   "t": "2026-12-26T10:26:54.000Z",
+   "src": "Elnashra",
+   "pub": "elnashra.com",
+   "tr": 1,
+   "title": "تفريغ كميات كبيرة من الردميات على أوتوستراد المطار من قبل مناصري حزب الله",
+   "why": "no closure wording"
+  },
+  {
+   "t": "2026-12-26T10:17:47.000Z",
+   "src": "Lebanon Debate",
+   "pub": "lebanondebate.com",
+   "tr": 1,
+   "title": "طريق المطار تُقطع مجدّداً… احتجاجاً على عون وسلام! (فيديو)",
+   "why": "no closure wording"
+  }
+ ]
+}

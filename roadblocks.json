@@ -1,0 +1,837 @@
+{
+ "v": 7,
+ "checked": "2026-12-26T17:15:34.534Z",
+ "updated": "2026-12-26T17:07:34.263Z",
+ "sources": [
+  "Janoubia",
+  "Bing News: التحكم المروري",
+  "Bing News: محتجون يقطعون",
+  "Bing News: الطرقات المقطوعة",
+  "Lebanon24: breaking",
+  "Bing News: قطع الطريق",
+  "Lebanon24: Lebanon",
+  "Bing News: Lebanon road blocked",
+  "Beirut News Center",
+  "Libnanews",
+  "Google News: \"قطع الطريق\" OR \"قطع طريق\" OR \"يقطعون\" O",
+  "Telegram @mtvlebanonews",
+  "Telegram @lbcilebanon_channel",
+  "Telegram @alakhbar_news",
+  "Telegram @lebanondebate",
+  "Telegram @beirutelhora",
+  "Beirut Time",
+  "Telegram @LIBANON_NEWS",
+  "Telegram @lebanon_24",
+  "Telegram @LebanonOSINT",
+  "Telegram @annaharnewspaper",
+  "Telegram @LebUpdate",
+  "IMLebanon",
+  "Safir al-Chamal",
+  "Google News: \"قطع الطريق\" OR \"قطع السير\" OR \"الطرقات ",
+  "Google News: \"التحكم المروري\" when:1d",
+  "Google News: \"التحكم المروري\" OR \"قطع السير\" OR \"قطع ",
+  "Google News: \"التحكم المروري\" OR \"قطع السير\" OR \"قطع ",
+  "Google News: \"إعادة فتح\" OR \"سالكة\" طريق OR أوتوستراد",
+  "Google News: Lebanon road OR highway OR bridge blocke",
+  "Google News: Liban route OR autoroute coupée OR bloqu"
+ ],
+ "failed": [
+  "LBCI (trial address)",
+  "National News Agency (trial address)"
+ ],
+ "active": [
+  {
+   "id": "airport-road",
+   "name": {
+    "en": "Airport Road",
+    "ar": "طريق المطار",
+    "fr": "Route de l'aéroport"
+   },
+   "lat": 33.852,
+   "lng": 35.4975,
+   "approx": false,
+   "region": "beirut",
+   "firstSeen": "2026-12-25T15:36:00.000Z",
+   "reports": [
+    {
+     "title": "أنصار حزب الله يقطعون طريق المطار في بيروت ويلغون رحلة إلى الدوحة",
+     "source": "Anadolu Ajansı",
+     "url": "https://news.google.com/rss/articles/CBMi5ARBVV95cUxOT3lKOEtXcEctSEwzS2J3UV9TSjFyMnpJNUVjZUFfbFpmWjVYMEZoaE5ReXpVb183cDJKNmNMN0pDMERpdTRmdHRhdkJoQmM1SGZDZElkRExCTWhIcGtZa3BjbXNuNWlfNEYwVlM3LUpoNV9kZU42LUNCeG1LUHRoVnV3MnN3MmJLX0Q3UmxJcHBpdGhtMEtQWXRtTnhCLU03RUFRMm9wNHRhODIzd0FmSHVIWHprUlFHUE02SmVZQXI3NzQxYWtnNTBnUzNrSjBNM0gtMUxWdVAyMXFBLWt0WVBDeDRCUUsyajc0ZlIxa0lYNFlSZzVVc3FFUUNiUmVVckxuR05OUVR3VXJLSGluWFp0eW95ZXpmRHpxWDNfdXlEcms5cjFLMzVndUpPanZYdXg0WkxHeDdqZ0NTaEROVm12YmFWR3VQNjFhT2Y3bkQyUkVna19vWHJOakw4NVhGNVRXdVBfcHBpTFFvVm5rOGdLVXRRY3JxeEdyd2pTcTlHNkZqU1dhNUhJR05CbTR4U3NYVFRDVmJxVUdkYjZrZ2hmMzJobGtsdXJLbGhQaWZWRlluNVU0STc3X011NjFJTkUwaGdQNGdWdGxmM0hCYmtwU1hCRnpkdVR1WlZaQjZkOC0yRnNHSDlGTld1LVJaaTFEOGdmdHBHQkNQSkxMRENjUkQ5NkJfVk5STjFhNFJnRmhWSHFCWHAxdFlraUU2QWpLZUN5NEZmdklob04tYVZJNXVIOVVfRHZrczFab0hLbElqTkN5ek9NUENZb0VZUVVwTXFRODJiYkk3SzJUUnZ5YzI?oc=5",
+     "time": "2026-12-26T16:46:58.000Z",
+     "pub": "aa.com.tr",
+     "trusted": false,
+     "official": false
+    },
+    {
+     "title": "Beirut airport road blocked by Hezbollah protesters as airline cancels flight",
+     "source": "www.thenationalnews.com",
+     "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxNQ1hWbFNpODVkMWFOXzZ2WnltYzh0dzdTREZvckJFR1ZDVWdld1F2Wnltenc2bEhjdUZyUXdmekdYVXZhQ3BZY0ZrQzRQMm03czBuVEZMYnlHS1VDeUJHSWVXSEN6MUd2LXNHWFBJaXFxRFg2WGdYR2xZUUF3WjNmTnoxTzlQbXJFYUQ0WF9lWVZCMnBpNjFnSXltRUpsYnV2SXk2aXFlRm53YVAwX05NZzlNaU0wMWVwWHhfTXltSndpS3JZVFowVGRpWQ?oc=5",
+     "time": "2026-12-26T16:37:28.000Z",
+     "pub": "thenationalnews.com",
+     "trusted": false,
+     "official": false
+    },
+    {
+     "title": "بعد إقفال طريق المطار... علي عمار يتحدّث من ساحة الاعتصام",
+     "source": "Lebanon Debate",
+     "url": "https://news.google.com/rss/articles/CBMixANBVV95cUxPQlNrLUx5TFFJQUszUFRFOUs0cXpBNzhieWdYQjA4bC1uSnplTnZrZ0tjeWpFSldDLWR3NW5tTEd1LVEwM3NrVUZlUWRPMDFQdDhheERPRzBfWE5KbnVRazNVRUNEME1iUXBRZXlkeGV5QXl6SmtpVWFqdzMxeWg1Qjd0WnhWdkZEd3NDSXMtSzV2aDVKNHpQandNaWhWcWNrVGZLcHhTTURmMUtZVkdqdngxOHB1dWhnQzhQVi1hX0ZqWWl0TEVTM1RNczNRUWtPYWxSZXozaDhsVVNjLXF4MWdBQnNtSkJhcDMyVll1b1Y4SWozUUR5Q0ZSelY3MURzNWtfX2psRHczRGlqcUJjSzZ6MzVXazhzNFM1VFdnejFoZnpHcHB5bjBpTVloNElnYW9Na2docjNqYzQtZmhRd2syczNyOVZDa25iRmVsaU9lX1VXQ2U0ZUpFbWdXSXJaWTJaSXBDREE5bElOLVQ5U3o4bGY0WUtqSGVucEUwa3F0ZVc5UDlGQzdTbTU5RWNVTTBFWUxuSE5DRjZTdld1Mk1NUXppSC1vcXFfd1UyWk1zLUsyOTNfUkNZWWNXT0poMGFlbQ?oc=5",
+     "time": "2026-12-26T16:35:21.000Z",
+     "pub": "lebanondebate.com",
+     "trusted": true,
+     "official": false
+    },
+    {
+     "title": "رغم إقفال طريق المطار... 226 ألف وافد منذ مطلع كانون الأول!",
+     "source": "Telegram @lebanondebate",
+     "url": "https://lbdb.co/916029",
+     "time": "2026-12-26T16:34:54.000Z",
+     "pub": "lbdb.co",
+     "trusted": true,
+     "official": false
+    },
+    {
+     "title": "مخزومي: طريق المطار خط أحمر",
+     "source": "IMLebanon",
+     "url": "https://www.imlebanon.org/2026/12/26/makhzoumi-292-2/",
+     "time": "2026-12-26T16:16:51.000Z",
+     "pub": "imlebanon.org",
+     "trusted": true,
+     "official": false,
+     "quote": "“إلى متى يدفع اللبنانيون ثمن إقدام مناصري حزب الله على إقفال طريق المطار؟"
+    },
+    {
+     "title": "الميدل إيست تلغي رحلة إلى الدوحة إثر قطع طريق المطار",
+     "source": "المدن",
+     "url": "https://news.google.com/rss/articles/CBMiugNBVV95cUxPdmZUZzl1TVUxYmdnbGxZZkVsaDB4ZnFGNUxOWXNGQVp2NUJXbkYwSmZ3cXM3eE8zQkdfMlI1U2hWNU8wQ2VLa0hzNWN3MU9Wa0pTY0FUcTFUTFBRdUprNFpzYmQ0YkJRSjNqeG96NVNhQ09BMmNBZzZmQ3lQbU8zR21VOUxzOWplMUhETFZabFVldXlCM3gyaFRXdlFGcWFhUk1CR2hRUlhXLVBZRlRDMXdsNUhoZ2s1bUZkSk9zRnNydnNGVWpMcEtTX2VkV1NBNmdyaDFzaGgtUWYzb21ZN2xVaWxzaUh1dTdjNktjMm5uVDh2RkhSU09pYXowcFFzT3JNZ05KQ2pqWmZlUFF2ek1ZQUxCNnN2X2RNUXNLX0hNTGhrNEZHd2hOLXVBanJPQ2tqbktyQ0I1QWFzb2Q3QUJZa1ZpazFmTFM4UEVIaUxDd0NpQzlLTGNUcnoxdjVpSHFRWU1OQmpTczA1cWRvRThEazZWYUcwYkNRcmhvMHY5R1F1UThTQVE5Nmx6c3hFblVoRzl3UlpYWUxYUHk1TEY4aHBOSTktMk1Ud0VPTzRxM1ZDcHd6SzJB0gG_A0FVX3lxTFA1eUlHWmZwNENBYjVnR1hrb3pXNU93VDVlNUJyZlNKejZKX1FZLXZXT0Y4NEwtQjlzLWZlX0lfYnZqdGgwMVRfQjNGTEN4eW1YMEw4aWxwcE5LaktOTW02Zkc5bGtqSDJJVmI4enA0MWdKbzRrVlZzbVctTGh5RXdPOHdWWkdISGE1eDFLb3ozSFlCbmkzYjJfMVVvZ3FJZkhTTGQ1b21TelFLSjA5Z0VPclo4bm5QdEJxWkp6MFlrUThRYVlpb1drdXJVcWkyd3NpY3NzZWdzWDNaT3hleDRBeDRCQUdrNm1WTTh6WVppeWhCRVlTeDJWYTVsUUpFNXpnZGI0THZqMFMxOUZBQXJVbVJJT1BWcEo2bmVuY1JYOEhiZmFNVy1lZ3UxSm9sdHpfY29kUHA3a2l5SFVzLWs5RWZwd1JpS0dLUmdTdkd1aEYxdEpEWmNDcmJZUnpfVFVrU1dFYWhicVJBNDdGbWNqVDNDZFJtdDlBS2NGaG5rZ2JpeVlTS2ZvUGlwSEszajJxZnp3VGM3SGpNRWhTTUVEek5yWjRNcUF1LVFfZWRidTVickFFb2hSTnlENVFmYw?oc=5",
+     "time": "2026-12-26T16:12:31.000Z",
+     "pub": "almodon.com",
+     "trusted": true,
+     "official": false
+    },
+    {
+     "title": "لبنان: الحراك الشعبي في يومه الـ26.. قطع طريق المطار احتجاجاً على قرارات الحكومة الأخبار المحلية",
+     "source": "sahafah24.net",
+     "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE1BQVVacUlQQ19SMC1WRVlMWkViQTd6cFBUaE1tTHozdjYzZTAzQmZOYWMxOXh0V1VpVmV5VHRSaUc2aWpWc2hPdWh1bzYzU0o3TlE?oc=5",
+     "time": "2026-12-26T16:12:06.000Z",
+     "pub": "sahafah24.net",
+     "trusted": false,
+     "official": false
+    },
+    {
+     "title": "عدسة \"النهار\" ترصد رحلة المسافرين الشاقة إلى مطار بيروت",
+     "source": "Telegram @annaharnewspaper",
+     "url": "https://www.annahar.com/lebanon/politics/378456/%D8%B9%D8%AF%D8%B3%D8%A9-%D8%A7%D9%84%D9%86%D9%87%D8%A7%D8%B1-%D8%AA%D8%B1%D8%B5%D8%AF-%D8%B1%D8%AD%D9%84%D8%A9-%D8%A7%D9%84%D9%85%D8%B3%D8%A7%D9%81%D8%B1%D9%8A%D9%86-%D8%A7%D9%84%D8%B4%D8%A7%D9%82%D8%A9-%D8%A5%D9%84%D9%89-%D9%85%D8%B7%D8%A7%D8%B1-%D8%A8%D9%8A%D8%B1%D9%88%D8%AA",
+     "time": "2026-12-26T16:05:00.000Z",
+     "pub": "annahar.com",
+     "trusted": true,
+     "official": false,
+     "quote": "بعدسة الزميلحسام شبارووبحسب معلومات النهار، منع مناصرو الحزب موظفي شركة طيران الشرق الأوسط وموظفي المطار من الدخول عبر المدخل الرئيسي، فيما أشارت المعلومات إلى وجود توجّه لمواصلة قطع طريق المطار لأكثر من 24 ساعة، وسط ترق"
+    }
+   ],
+   "verified": true,
+   "lastSeen": "2026-12-26T16:46:58.000Z",
+   "status": "closed",
+   "nature": "protest",
+   "dir": null,
+   "both": false,
+   "sources": 8,
+   "official": false,
+   "reported": false,
+   "expires": "2026-12-26T20:46:58.000Z",
+   "confirmedBy": "sources"
+  },
+  {
+   "id": "khaldeh",
+   "name": {
+    "en": "Khaldeh",
+    "ar": "خلدة",
+    "fr": "Khaldé"
+   },
+   "lat": 33.785,
+   "lng": 35.478,
+   "approx": false,
+   "region": "aley",
+   "firstSeen": "2026-12-25T16:49:00.000Z",
+   "reports": [
+    {
+     "title": "هدنة الميلاد سقطت: حزب الله في الشارع وبكركي في مرمى التصعيد قطع كل الطرق المؤدية الى المطار وتحذير من فتنة وشيكة ليل مشتعل في محيط السراي واطلاق نار وتوتر في خلدة",
+     "source": "المركزية",
+     "url": "https://news.google.com/rss/articles/CBMiugJBVV95cUxNd2J3T3diU1UycVJYUVE2dV9udW1xQ3VSd1hQWWFfN2VQbW5LOF9hV2RzVm90MUpVdjIzQnAyQUMydGlpN0ZXV3l6RmdZdGRiY3FDaXVNYWlFeTc2UjFQeUFWd3hxMEkxUEIxRDF5SHdqYnQzQlp4NzVIOVRDMnJZUjZOOFA4QlN0d2ZtXzJyRXI1Y0EwMTZJLTlzRjFwS1g3M3FheVVqdHhPOEFGUkdUVkJhcHJvMXJ3M0NONmZVRDZtNjZYclhLbk5CVGJpZGxHS0QteVJqcDBzWjBKRFNOSVJRdUtxMkZQa1dIQzE4NjRURkk5bDVsdmJ6R3Z3S3NpbEh1bE1aamJPbTBycndka2JOaEFVb2tlcGNVVzVPVDBVR2hIbmVvUGhRQXU3LURiU3ZXWEh1Q1pVUQ?oc=5",
+     "time": "2026-12-26T13:47:51.000Z",
+     "pub": "almarkazia.com",
+     "trusted": true,
+     "official": false
+    },
+    {
+     "title": "شارل جبور : لماذا يعمل الجيش على تعقّب مطلقي النار في خلدة، فيما لا يمنع المخربين من إقفال الطرقات أساسًا؟ ولماذا يتعامل مع ردّة الفعل ولا يتعامل مع الفعل؟",
+     "source": "Telegram @beirutelhora",
+     "url": "https://t.me/beirutelhora/95008",
+     "time": "2026-12-26T12:55:59.000Z",
+     "pub": "t.me/beirutelhora",
+     "trusted": false,
+     "official": false
+    },
+    {
+     "title": "مناصرو حزب الله يقطعون الطريق عند مثلث خلدة في جبل لبنان بالسواتر الترابية",
+     "source": "جريدة الدستور",
+     "url": "https://news.google.com/rss/articles/CBMiREFVX3lxTFByMlRjM0syRnhWbFNQOFRVb3VlX28yUHVSSjcwTnp1amtxWWVWWFYyTkYyYVdLUW5ObHJsMnA1WFJHU19B?oc=5",
+     "time": "2026-12-26T12:45:09.000Z",
+     "pub": "dostor.org",
+     "trusted": false,
+     "official": false
+    },
+    {
+     "title": "قطع الطريق من قبل عرب خلدة على مفرق عرمون بالإطارات المشتعلة",
+     "source": "www.akhbaralyawm.com",
+     "url": "https://news.google.com/rss/articles/CBMi8ANBVV95cUxQRUpPT0dSX1JYMTQxai1PTjM4cmhDeUxYc0xucWpUbWlSVmJFYkxMVjFBQ1pSM0pLcWNRdnJDYVE2NDVBMVFUdnl6d3hvZzViX3hZOVVmZnZEelNtVXNVY0NLS2FYZWQ4SWxiVzY1WlpaaHRtNDRhM3Y3SUlwWnBqMUREVFAzZXpvd05pUWN2WG96MnNZV3VDRFpsWHdrRUFGX25ZbkxsT3FmdnBPQkdFQm1YNlFhSnRHUG5Qc291LWdhRUVtRUtLQWpscWhLN0NtbUtJVzgyU0p1c09CSGo3T2IweUtIVGs5a19SaVU1MmozbnN4QWctTmdidE8zQkJvODkxMUIyc3BKaUIyYzlMeUROekQ4TnRBVHBmSFNDbHozWHN5dWMxSkRDTFE2REpJNWJpRmFHUzJpYnNnTlljTmZkWW1QTW5vS3hnUWoxVm15bGJuM2JfbDFsY2VoM0JJNWhXTW1WbkRTM0gwdHFIdjZUbmJHaGllWnl2cm1WWHhqR0JYY3lnU19RTVJsYUxvR09vaGtZZktja0VMMDlkZDJkT01LSjh2T09ubGpFS3l2NHJaWTFkN19zWGJLVEpMMlZ1WkJIdEFESFEzYmF0X3l3b3BMTjgwOGFHekJSM2xYSTRNeHFKMDRQTnJjVi01?oc=5",
+     "time": "2026-12-26T12:43:37.000Z",
+     "pub": "akhbaralyawm.com",
+     "trusted": false,
+     "official": false
+    },
+    {
+     "title": "بالفيديو: قطع الطريق وإطلاق نار... ماذا حصل عند مثلث خلدة؟",
+     "source": "MTV Lebanon",
+     "url": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE9QeVFiR1pEVzVycXJRcUNQZ21VTVNELXJyVlIzYzl1WmZPbGhJRTVwczgwTFhZdERReE5aUEphdko3SlVaU3ZLZUV5bw?oc=5",
+     "time": "2026-12-26T12:32:07.000Z",
+     "pub": "mtv.com.lb",
+     "trusted": true,
+     "official": false
+    },
+    {
+     "title": "مصدر أمني لـ\"ليبانون ديبايت\": إطلاق النار في الهواء في خلدة جاء اعتراضاً على قطع الطريق من قبل مناصري حزب الله",
+     "source": "Lebanon Debate",
+     "url": "https://news.google.com/rss/articles/CBMi-wRBVV95cUxQUnRHN2dFdzFqRzZYeDM2d0FfSUZGLWZhckNXbXVNSDNBUlBFRTMyVWQwWnc4MGViUEdRS0hXUFNFNWJTZmg5SkRUTm84RGFwU0ZKS21mc0dNdldXVjk0dWtheWRYRFVDWVp4VEdoaWR1YWlOcUdOSmZRMDF0UHQ1UXVaUmhyb1dOaVl6VkJMZkdmX2ZtYzZ0QjlTWEpIaE9tQlc1QUtlaERTT0ZNVTc1MFR2bjJ0NGxvV3hkUG1tWFQ3eXZqcE9Db25ia1lOc2thYWR6bE1yNVZYNGZ1MGxaVFRtTFRJYk5ITnRyc28tNjR4WEIxdFJpaFZkQlcxVEI2d0xsN1hSSE05THF0aFdhRHJ5S0RHRWo0R1lRcUthLW9TRGtDQ0MzbE41U3FEWkhlZHl0aHlpdnNFbTA2VFVEOFJzTlVLdFIzZmtaRnJNVE14RnExajZYTFp6U2QwZ3N1T3ZjaHdXQTZxQW90WnQwQ3Q3elkxaWdoR0dzd3I4YTFTZmtfSUp3OUFISW5pUEJ2a29ReEZwdTZYbWxhQUhOWkNVQmktMlU2RkMwWFRaOVJIc2JnVWNDWGZqbWFvMUw0R1VEZE1ERlhGQWYtZkRSOEpNc3VvcHF0VW5qdlpOV01idzJpTENETjd5XzlpSmNETTRGQ3B5R2tHcW1sQjluUVVwVktpaXA2Nnl0SVF3NU1iOWx5Vld5QjZzNjJGcXVvSmNUOUhkWG9Majc1Qm80SHNqY3RRcENuLTBIMmZWVFJweWJ0R3RkYm1RR0ktdGxQcExTcTl1MnFkczFPSWMySnBvS2xzV0Joa1VSWDktMEkyenV4MTBHRWFBbw?oc=5",
+     "time": "2026-12-26T12:24:02.000Z",
+     "pub": "lebanondebate.com",
+     "trusted": true,
+     "official": false
+    },
+    {
+     "title": "بالفيديو - توتر وإطلاق نار بعد قطع \"الحزب\" السير تحت جسر خلدة.. اليكم ما حصل!",
+     "source": "Lebanon ON",
+     "url": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE5uQWlQRHR5Y29WejZqcDg0UXE2Vmw1bklxVk53S1BPRTdQWmRNS1BSb2hMZzRGdDVmQ3dKamZyVFBvcVNrUmZLUlNScXBRZw?oc=5",
+     "time": "2026-12-26T12:13:20.000Z",
+     "pub": "lebanonon.com",
+     "trusted": false,
+     "official": false
+    },
+    {
+     "title": "بالفيديو - أثناء قطع الطريق عند مثلث خلدة من قبل مناصري الحزب.. سماع إطلاق نار!",
+     "source": "VDL NEWS",
+     "url": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE9WSVEtMV9oWENGYldrOE04c0xoWjA4ZXE0Vno0OFAybWJCWmZOU0xaQXBERmRkQmt1bUhmT3o3dVZ5aUdVUThMVVdXNA?oc=5",
+     "time": "2026-12-26T12:11:51.000Z",
+     "pub": "vdlnews.com",
+     "trusted": true,
+     "official": false
+    }
+   ],
+   "verified": true,
+   "lastSeen": "2026-12-26T13:57:40.000Z",
+   "status": "closed",
+   "nature": "protest",
+   "dir": null,
+   "both": false,
+   "detour": {
+    "en": "Usual alternative: the old coastal road that runs beside the highway through Khaldeh, Naameh, Damour and Jiyeh.",
+    "ar": "البديل المعتاد: الطريق الساحلية القديمة المحاذية للأوتوستراد عبر خلدة والناعمة والدامور والجية.",
+    "fr": "Alternative habituelle : l'ancienne route côtière qui longe l'autoroute par Khaldé, Naamé, Damour et Jiyé."
+   },
+   "sources": 8,
+   "official": true,
+   "reported": false,
+   "expires": "2026-12-26T17:57:40.000Z",
+   "confirmedBy": "sources"
+  }
+ ],
+ "pending": [
+  {
+   "id": "chtaura",
+   "name": {
+    "en": "Chtaura",
+    "ar": "شتورا",
+    "fr": "Chtaura"
+   },
+   "lat": 33.814,
+   "lng": 35.852,
+   "approx": false,
+   "region": "bekaa",
+   "firstSeen": "2026-12-26T17:06:55.000Z",
+   "reports": [
+    {
+     "title": "مراسل \"ليبانون ديبايت\": قطع السير تحت جسر شتورا باتجاه زحلة",
+     "source": "Telegram @lebanondebate",
+     "url": "https://lbdb.co/916041",
+     "time": "2026-12-26T17:06:55.000Z",
+     "pub": "lbdb.co",
+     "trusted": true,
+     "official": false
+    }
+   ],
+   "verified": false,
+   "lastSeen": "2026-12-26T17:06:55.000Z",
+   "status": "closed",
+   "nature": "other",
+   "dir": {
+    "en": "Zahle",
+    "ar": "زحلة",
+    "fr": "Zahlé"
+   },
+   "both": false,
+   "sources": 1,
+   "official": false,
+   "reported": true,
+   "expires": "2026-12-26T20:06:55.000Z"
+  },
+  {
+   "id": "awali",
+   "name": {
+    "en": "Awali (Saida north entrance)",
+    "ar": "الأولي",
+    "fr": "Awali (entrée nord de Saïda)"
+   },
+   "lat": 33.588,
+   "lng": 35.388,
+   "approx": false,
+   "region": "south",
+   "firstSeen": "2026-12-26T11:18:07.000Z",
+   "reports": [
+    {
+     "title": "بالصور والفيديو - مناصرو \"حزب الله\" يغلقون مداخل مطار بيروت ويخططون لقطع طريقه لأكثر من 24 ساعة",
+     "source": "Telegram @annaharnewspaper",
+     "url": "https://www.annahar.com/lebanon/politics/378441/%D9%85%D8%B9%D9%84%D9%88%D9%85%D8%A7%D8%AA-%D8%A7%D9%84%D9%86%D9%87%D8%A7%D8%B1-%D9%85%D9%86%D8%A7%D8%B5%D8%B1%D9%88-%D8%AD%D8%B2%D8%A8-%D8%A7%D9%84%D9%84%D9%87-%D9%8A%D8%AE%D8%B7%D8%B7%D9%88%D9%86-%D9%84%D9%82%D8%B7%D8%B9-%D8%B7%D8%B1%D9%8A%D9%82-%D8%A7%D9%84%D9%85%D8%B7%D8%A7%D8%B1-%D9%84%D8%A3%D9%83%D8%AB%D8%B1-%D9%85%D9%86--%D8%B3%D8%A7%D8%B9%D8%A9-%D9%88%D8%B3%D8%B7-%D8%AA%D8%B1%D9%82%D8%A8-%D9%84%D9%85%D8%A7-%D8%B3%D8%AA%D9%83%D9%88%D9%86-%D8%B1%D8%AF%D8%A9-%D9%81%D8%B9%D9%84-%D8%A7%D9%84%D8%AC%D9%8A%D8%B4-%D8%AD%D9%8A%D8%A7%D9%84-%D9%87%D8%B0%D8%A7-%D8%A7%D9%84%D8%AA%D9%88%D8%AC%D9%87",
+     "time": "2026-12-26T14:42:32.000Z",
+     "pub": "annahar.com",
+     "trusted": true,
+     "official": false,
+     "quote": "وتجدّدت تحرّكات مناصري الحزب في الشارع، ظهر السبت، مع إغلاق الطرق المؤدية إلى مطار رفيق الحريري الدولي في بيروت، ووضع ردميات ضخمة عند مداخله، في خطوة تحصل للمرة الأولى، وسط ترقّب لاحتمال توسّع رقعة التحرّكات خلال الساعات"
+    },
+    {
+     "title": "عزل كامل لمطار بيروت: قطع «الكوكودي» ومثلث خلدة للمرة الأولى.. والردم يغلق كل المنافذ",
+     "source": "Janoubia",
+     "url": "https://janoubia.com/2026/12/26/%d8%b9%d8%b2%d9%84-%d9%83%d8%a7%d9%85%d9%84-%d9%84%d9%85%d8%b7%d8%a7%d8%b1-%d8%a8%d9%8a%d8%b1%d9%88%d8%aa-%d9%82%d8%b7%d8%b9-%d8%a7%d9%84%d9%83%d9%88%d9%83%d9%88%d8%af%d9%8a-%d9%88%d9%85/",
+     "time": "2026-12-26T11:18:07.000Z",
+     "pub": "janoubia.com",
+     "trusted": true,
+     "official": false
+    }
+   ],
+   "verified": false,
+   "lastSeen": "2026-12-26T14:42:32.000Z",
+   "status": "closed",
+   "nature": "protest",
+   "dir": null,
+   "both": false,
+   "sources": 1,
+   "official": false,
+   "reported": true,
+   "expires": "2026-12-26T17:42:32.000Z"
+  }
+ ],
+ "cleared": [],
+ "unlocated": [
+  {
+   "title": "لبنان: مناصرو حزب الله يقطعون طرق مطار بيروت احتجاجا على إحالة ملف ضهر البيدر للقضاء",
+   "source": "France 24",
+   "url": "https://news.google.com/rss/articles/CBMisgVBVV95cUxPei1jNUJjR2dreEpabjkwV250bEc4bHZYNW10clM3ZUtHYVJtMmlwdVF2MjZaRnJLYUZQbzZDRXdrcjhWRDNLYXREMldtU3BDZ2ZKUUVJQTVIY1VOeHNMdHRXUm9rMWZzeXBaYWtnaFAyUzVaX1B0ekktTmZiNUhjc3o2QVhxOEp6djZ6XzdYMnNkOE1PYWhfRUx1UDkwNmxiS3lTeVlqTG9mZ3Vmb21NcjJINmx1aWhCVERxOVN1ZzdvQVBzVDRkb0UxV1Jld3NWeW9NZGYzdzBYNC1qUlJwVmtGSmhKcnI5LWRRWlI3Q2puZmxVU0h6cEhPTHdVZmhKeEpHdkxaV3Ftck14UElxREJRTEljMHB6T0lDemdNcDNwSWdhQ0d5V3hoYXdjSFc0aVU3cFUwQ2hZUDUzTGM0UVJmVUVhY1BUWjBXYmZsZEJkZXJtNmpoR1hHeHpqZXJVSmhNbjJvVlVwNkhRZnhHbjItRjhEVGpOci1NcVY1UU5DeVRnUzFoVnlFQW43MEMtZlRqeVd4bWFSWHFKV1habVZnY0lPU09ueWc3bk1qR0lsakJxbWdnOGdoZ0ZZR01uR0FiQ1c0RFhEMjB4N1NvWmZRc3lJMm0xVlB4VnZmZzFCTlU4Y3VILXc4c1FEM2NLTU9NVVdBR2xBREhVbGlHeUNva0dRUndveVdYWGtSYjVpZGl5NXJUN1hHdENUWGluSFZ2RWR2TE9BWm94d3VLWVBhOUFiMmZJY1hIS2dvY0VOYm9pMGc1Mkd5LV9XS3hDR1h1dlU3OV9iRDNpNWVjUFJ2bm5QV2U1STBOVlkzOEEteWZFUkFucW56dDhwcmpyUzBhU3NiUmg2T1E4VjZZZGg1N3F4QjFtS0pST3hWNWxtc2VpQXlscDdyWUlEUk9oZEE?oc=5",
+   "time": "2026-12-26T16:16:30.000Z",
+   "pub": "france24.com",
+   "trusted": true,
+   "official": false,
+   "nature": "protest"
+  },
+  {
+   "title": "جعجع يهاجم أداء الدولة على خلفية قطع طريق المطار: من يتحمّل مسؤولية «بهدلة» اللبنانيين؟",
+   "source": "جنوبية",
+   "url": "https://news.google.com/rss/articles/CBMi0gJBVV95cUxQOWxpWm9MVGZESFBSZTU5Unltby1TLV9QSVNwNGozV28tMk50RFZyVVgtSkZRcWRnV3BXanhXcUdvclFEQ1pESXJ2akROaHNEVV9kdjlZRUtFVkhDbll0bDZCSHZRYjYyNGJtUmlfS29zNXJoUlZ3SHdTUTZSUTlEMHkyaVJUT0JKUzBSV0c0b2xUel9Fa0d4aWlrdHdWVnBWSU44dXpRRWd2bjUwckU5RHZXNmI0WUVxREM5NU9oZXM4ZUo2Y0ZYdXNtMnJrbmJUTTRXdTlXamFUd2tmZkJkaFJlNHFzazlpZlRaWHR5ejkyNmpCa3Y3OEVPZjJaQlR2VncwVG82MWs4V1hXczhrY2tSNmQ3bHNjWXF2TFBKYVBVRHVxTXJFT1hLMHZXY0o4ZC1hRl9kQXZHWkgxUmFMdThOcGtycVRlU3hIYTlvV2tDZw?oc=5",
+   "time": "2026-12-26T15:56:44.000Z",
+   "pub": "janoubia.com",
+   "trusted": true,
+   "official": false,
+   "nature": "other"
+  },
+  {
+   "title": "\"لبنان24\": قطع السير تحت جسر شتورة باتجاه زحلة",
+   "source": "Lebanon24: breaking",
+   "url": "https://www.lebanon24.com/news/lebanon-news/1611293/lebanon24?src=rss-feeds&utm_campaign=Softimpact-Rss-Feeds&utm_source=SI-Rss-Feeds-Documents&utm_term=Softimpact-Rss-Feeds-Documents&utm_medium=SI-Rss-Feeds-1611293",
+   "time": "2026-12-26T15:43:32.000Z",
+   "pub": "lebanon24.com",
+   "trusted": true,
+   "official": false,
+   "nature": "other"
+  },
+  {
+   "title": "لبنان: مناصرو حزب الله يقطعون الطرق المؤدية إلى مطار بيروت",
+   "source": "France 24",
+   "url": "https://news.google.com/rss/articles/CBMigwRBVV95cUxQRGduUGJjNTNkLUVjTFg2MzZEVDNGZ2Zrd0tDaGROaFBPWjZ4cllCMGtnbFBkaW5NZTgwTmZTWFlNclQyZF93R0NMLTRxcGRZSXhGcVk2amdwNlFtdGNBcUVDcS1BSGE1eVVHVVhFMEk2N1pkamZ0c184OGVQSDAwaXRKQVhGTHZ3bmJmODRNLVRYM2NqQlltWktvM1BOTGo3c1BmNjVXQm9KMjVySUdlMV9yZkNLZW94b1pwWHhWbFRxdjdvWHkyenJNV3ZWMWRFNzhPcXprazF5aE42bkJBUld6UEdfUElnNVF5eUo1aDVxTVNqWEdiencyeU1rQmpMNGxQN1dmZVdqSTNLenZ5cWNGNGdTd0tQcnh2NkJyRGUtbUJzRkFFN2xvRF80SG1YbGtSUjlnWnNZRXpSTGhEMXNjUGpNRGxCdTNUWVU4R21RT0FUVGw1YVIxWjAxRG9WeGRQMGtNYVF6bmxzNWRkM1BzOURPdHpBUktaSG14bHhEcldsQ3VBbnQtMnp5bGtXMkNRVE9zSmJ6TmdaRnBISnNuSmxHcGE1VzM2aHV4eEptbTBZcC0zd3c0aFRHNFN1bTQyRjFLemtIdUpEMnFZLW5XazBpaUJxa0NNbGtIWjdkRjlzc05xZjF4VWZzT2N5dzBueU41ZHVhZTZxcmVHMUc1RQ?oc=5",
+   "time": "2026-12-26T12:56:03.000Z",
+   "pub": "france24.com",
+   "trusted": true,
+   "official": false,
+   "nature": "protest"
+  },
+  {
+   "title": "مدير مطار بيروت محمد شاتيلا لـ\"الجديد\": نعمل على تأمين وسائل نقل تقلّ المسافرين إلى مدخل المطار بعد تجاوزهم نقطة قطع الطريق",
+   "source": "VDL NEWS",
+   "url": "https://news.google.com/rss/articles/CBMiS0FVX3lxTFBxSC1QS0kxUl93aE94QzFJNjZOZmJxVnZ3TGI0Z0NnajdZQUZkUERNeGpuZGZtRjdGVUxWUXViZnE5NzdWQUpXc0FOTQ?oc=5",
+   "time": "2026-12-26T11:51:34.000Z",
+   "pub": "vdlnews.com",
+   "trusted": true,
+   "official": false,
+   "nature": "other"
+  },
+  {
+   "title": "مراسل \"ليبانون ديبايت\": إقفال جميع الطرقات المؤدية إلى مطار رفيق الحريري الدولي في بيروت احتجاجًا على قرارات السلطة",
+   "source": "Lebanon Debate",
+   "url": "https://news.google.com/rss/articles/CBMigAVBVV95cUxOX09BYnlwUWNMMUhteHU4WW9Dc0VWMXFFTmtiMGJ0S3lDVjZ0NER4TEZSV1M0Q2FJemEtRjAyZWlVNkhubUdhekhsSE1ZSUdsQ3JIMHRMT24tWEZfN2hjMXRZTlJWUzJQS2FzTFUyelhGZDlRYmRwaU55LUk3QUY3ZVBHWEhfMjBXOWZ2dXpGdjdPSXZlTEp1UkhNNFAydHdxX3J3MzJ1VlFOd2twMnNLZXpaYUNXTkk5ZVp0NmhkaW1PNlNvRjg2VHVlN3YtTEFVajczOVhmNW45akItLV9QVVdZeTZZdUdjT0s1c21vcWRTN1FVbUdSSE5fSlU5NmRaRUtHTVd0eTJkMnpybnk5YUpLal93eFZLZEc1YTBaTGw0RzU1dE9Md0VWbm4xRm5EbUFuZ004dk5vbGdKTGNvUVlkWGJFdE10aTdxMHRfaGtQajVMQTlLU21tLWtsWWFQTlgwXzctTzhSUVRWdnFrZFZsR1FZR2pvT0dQWTctNTN1NFU2bVZMMUI3R09HeUJfc0ZNbDJVR1NCS2xOejhVNjRzZW12RUFtVHpQcnFhaWFWUi1SVHFZa19Ea2NqMmU2RUdSWlo4LThPTS12LTczSE1fYWNCcHFkcUpOYU0ydV9LVWhWOXluVVJvdWdRZnM4dVNyUjBVSlA2ZGtacFd4a1JwZHNyU3hWd2IwdGliQnJJdW9PMFJBMWE1U1ZEcGpEX2N6TVNxc0xlemFSSWhVNV9udGU1NUM2My1jTUdJVTJ0QUdlSnIxSjl5UEkxaXdtejFocHpSSExGalNNd1pRcWtkRU1JZTJFZmFCUlVPYnBsblBrTzdYSUlmN0duUVpv?oc=5",
+   "time": "2026-12-26T10:47:50.000Z",
+   "pub": "lebanondebate.com",
+   "trusted": true,
+   "official": false,
+   "nature": "protest"
+  },
+  {
+   "title": "مسافرون يضطرون إلى التوجه نحو مطار بيروت سيراً على الأقدام إثر قطع الطريق",
+   "source": "Elnashra",
+   "url": "https://news.google.com/rss/articles/CBMisANBVV95cUxNYUlyVFFhUnZMYnpiV3pXdlEtaHdzT011aURjUFpXYkdLcEVWREhvbzlFNzBNdlhzTERHTXotYllVX2VKREp1QWJrQkt3MHA1bFVMMjJ5TkZSU2ZCa2RSVG1rZTdDUlRpMGFlSHdvcG9SYWdfNzNBMjNnNTV1ZXpNVWhhMWM5UjlYZUhIRHJZVk1JS3IzTnVLSHdXOUR1X2owb21ES1pQT1pnUHFnWW5vaW03emtuVmtlS3REQURtSURreHQ1YnVNTnRQcUFVVFV2NERaTHBUZTFUUEEyc09NekhIX25PNnM2Q3hyRVhGWFRsendNUVB3Q3EtR2hFelRHb1lPLVcwYWdqSHdiTlFNbUlPWVBXeTZSWnE1NHA1enlWODJFMl9RR1UxcjJUQ0sxUXlTVVktX1dUbjF4UUo1Y01SWFdIVlFDOVJESHp1aXQ3X0pUb0FHT0l3NUl2Z0FnWWRNQkpnbXVIRWs1SHhwcmVySktjbW90d3p6UmV3WDFIWFVUdlFCZUZpaE53SFphOGhDcjZ1S0lheG5Mc01NSVJkem94T2dpUWZjZ19pTU8?oc=5",
+   "time": "2026-12-26T10:41:16.000Z",
+   "pub": "elnashra.com",
+   "trusted": true,
+   "official": false,
+   "nature": "other"
+  }
+ ],
+ "stats": {
+  "items": 1681,
+  "perSource": [
+   [
+    "Janoubia",
+    10
+   ],
+   [
+    "Bing News: التحكم المروري",
+    11
+   ],
+   [
+    "Bing News: محتجون يقطعون",
+    8
+   ],
+   [
+    "Bing News: الطرقات المقطوعة",
+    5
+   ],
+   [
+    "Lebanon24: breaking",
+    500
+   ],
+   [
+    "Bing News: قطع الطريق",
+    12
+   ],
+   [
+    "Lebanon24: Lebanon",
+    500
+   ],
+   [
+    "Bing News: Lebanon road blocked",
+    12
+   ],
+   [
+    "Beirut News Center",
+    30
+   ],
+   [
+    "Libnanews",
+    10
+   ],
+   [
+    "Google News: \"قطع الطريق\" OR \"قطع طريق\" OR \"يقطعون\" O",
+    21
+   ],
+   [
+    "Telegram @mtvlebanonews",
+    20
+   ],
+   [
+    "Telegram @lbcilebanon_channel",
+    5
+   ],
+   [
+    "Telegram @alakhbar_news",
+    20
+   ],
+   [
+    "Telegram @lebanondebate",
+    20
+   ],
+   [
+    "Telegram @beirutelhora",
+    20
+   ],
+   [
+    "Beirut Time",
+    10
+   ],
+   [
+    "Telegram @LIBANON_NEWS",
+    20
+   ],
+   [
+    "Telegram @lebanon_24",
+    20
+   ],
+   [
+    "Telegram @LebanonOSINT",
+    20
+   ],
+   [
+    "Telegram @annaharnewspaper",
+    20
+   ],
+   [
+    "Telegram @LebUpdate",
+    20
+   ],
+   [
+    "IMLebanon",
+    6
+   ],
+   [
+    "Safir al-Chamal",
+    10
+   ],
+   [
+    "Google News: \"قطع الطريق\" OR \"قطع السير\" OR \"الطرقات ",
+    55
+   ],
+   [
+    "Google News: \"التحكم المروري\" when:1d",
+    25
+   ],
+   [
+    "Google News: \"التحكم المروري\" OR \"قطع السير\" OR \"قطع ",
+    100
+   ],
+   [
+    "Google News: \"التحكم المروري\" OR \"قطع السير\" OR \"قطع ",
+    100
+   ],
+   [
+    "Google News: \"إعادة فتح\" OR \"سالكة\" طريق OR أوتوستراد",
+    23
+   ],
+   [
+    "Google News: Lebanon road OR highway OR bridge blocke",
+    45
+   ],
+   [
+    "Google News: Liban route OR autoroute coupée OR bloqu",
+    3
+   ]
+  ],
+  "failedWhy": [
+   [
+    "LBCI (trial address)",
+    "HTTP 403"
+   ],
+   [
+    "National News Agency (trial address)",
+    "HTTP 403"
+   ]
+  ],
+  "articlesRead": 0,
+  "articlesWanted": 0,
+  "articleFails": [],
+  "kept": 0
+ },
+ "read": [
+  "19fjrhy",
+  "op0zk7",
+  "vv7bj9",
+  "bp2qqq",
+  "9br5xs",
+  "18glw43",
+  "12ireka",
+  "1cmaw7h",
+  "1i5wm4h",
+  "hoqpn",
+  "8mwnk5",
+  "17g9rse",
+  "9br5v6",
+  "1a8vyqy",
+  "19s5p0m",
+  "1vg6ljl",
+  "qrxyhb",
+  "1ce6jzl",
+  "9br5yq",
+  "8mwm15",
+  "2uzqf8",
+  "chzat5",
+  "qrxyj9",
+  "9br8cy",
+  "6q36bl",
+  "r9zpkz",
+  "9br8cw",
+  "1qvwfhz",
+  "jjpuae",
+  "pp0xpy",
+  "qrxz59",
+  "11ybtpv",
+  "l1gk6g",
+  "9br8dv",
+  "1umwznu",
+  "ce87yd",
+  "1879rr2",
+  "1gem3kb",
+  "1sttbg",
+  "qrxz8s",
+  "1cbesg3",
+  "qrxz9p",
+  "19ifgwm",
+  "1c7f88o",
+  "9br8gi",
+  "9qsqtm",
+  "jkohfz",
+  "c7rb56",
+  "io9wcu",
+  "zl0trd",
+  "1k6tvix",
+  "qrxzzi",
+  "fh4bx5",
+  "qry022",
+  "1ufjiy9",
+  "1vq43qb",
+  "qry07l",
+  "aqavfl",
+  "qry0wj",
+  "qry0xe",
+  "125low1",
+  "1v9331v",
+  "9bra55",
+  "1x61seh",
+  "3vtssr",
+  "qry1qk",
+  "qry1rq",
+  "qry1rp",
+  "cvv1vi",
+  "1t5py41",
+  "xt2x6b",
+  "qrymo3",
+  "ax1o4i",
+  "qrymo5",
+  "qrymq1",
+  "c6wfmg",
+  "1nni1hx",
+  "1lilpcv",
+  "qrymui",
+  "9c9lqh",
+  "qrymvi",
+  "i84dof",
+  "1e72qp2",
+  "hy2gfb",
+  "92aytc",
+  "17dy8om",
+  "qrypaq",
+  "qrypbe",
+  "11x6hq5",
+  "qryp9r",
+  "qrype6",
+  "194wj8p",
+  "qryq18",
+  "qryq20",
+  "7n7pa2",
+  "9vp4oy",
+  "1tkd1gn",
+  "bphllg",
+  "1xtj4kr",
+  "1wknvgn",
+  "8gatb5",
+  "wl3kln",
+  "1iooxp8",
+  "1nbq3ca",
+  "1wktsu5",
+  "1i3pyea",
+  "255rk2",
+  "9c9q26",
+  "108h2a3",
+  "1je6n35",
+  "w6utnh",
+  "qrysoe",
+  "qrysr5",
+  "w6uw9w",
+  "ivg6h4",
+  "83mfyz",
+  "1p82kfq",
+  "5noxyf",
+  "oj4uqd",
+  "80uw6j",
+  "qryte5",
+  "cpm3zs",
+  "6s0ktf",
+  "9c9rp0",
+  "qrytez",
+  "p7jenu",
+  "ofehd4",
+  "1hr5s99",
+  "1rz7noj",
+  "lsu3a6",
+  "qrytfx",
+  "qrytg0",
+  "qrytgy",
+  "cy76rg",
+  "1dw0jet",
+  "ntduie",
+  "qryths",
+  "uj834l",
+  "mbm04j",
+  "qrytiq",
+  "k32id5",
+  "1yyuk84",
+  "a8ect8",
+  "cnap4j",
+  "qrytiw",
+  "ta1ied",
+  "1sif9jt",
+  "qrytki",
+  "1wnxyu9",
+  "1hbmfoe",
+  "qrytkn",
+  "qrytko",
+  "190xf80",
+  "1voob8k",
+  "bj6bws",
+  "qrytln",
+  "1sifc82",
+  "owy9f9",
+  "9c9t8u",
+  "9c9t8r",
+  "ifqgz3",
+  "168ejk",
+  "wihil6",
+  "qrzdkz",
+  "1bc9blz",
+  "1i46kvr",
+  "qrzdlw",
+  "1871gps",
+  "qrzdoq",
+  "u5lqa5",
+  "qrzdov",
+  "1f6yv90",
+  "9cadcu",
+  "qrzdre",
+  "1870rcu",
+  "183kzdr",
+  "zlrl9i",
+  "1mxbjgt",
+  "1sig342",
+  "7oepay",
+  "1sig3xe",
+  "d9p8ai",
+  "1sigpo8",
+  "1yy1dyg",
+  "1hgdn0y",
+  "1wkw1df",
+  "qrzej5",
+  "qrzek2",
+  "9cadl4",
+  "qrzekz",
+  "qrzelp",
+  "i65plh",
+  "19wpoa1",
+  "1sigvok",
+  "db7p2g",
+  "1sihhjz",
+  "1cnh8a7",
+  "pfo15l",
+  "dq46t0",
+  "qrzfgy",
+  "mnszy1",
+  "18i7qjo",
+  "7b87kt",
+  "qrzg5s",
+  "1hu42pv",
+  "qrzg6i",
+  "psxbdy",
+  "9caf4b",
+  "n2q4pc",
+  "t6w7f0",
+  "9caf73",
+  "qrzgb8",
+  "1xmfz42",
+  "qrzgba",
+  "qrzgx9",
+  "1you120",
+  "psy0lg",
+  "qrzgzw",
+  "qrzgzx",
+  "1wgqx7s",
+  "14dgngh",
+  "qrzh0u",
+  "qrzh2n",
+  "qrzhrc",
+  "1n0ygt1",
+  "1wk6poa",
+  "1ufe25e",
+  "16i9rcq",
+  "17hlwcy",
+  "kfqcvu",
+  "qrzhu4",
+  "qrzhvw",
+  "qrzhxt",
+  "80pydd",
+  "1m50x8a",
+  "qrzimq",
+  "x0i3me",
+  "1t30tbp",
+  "1m51n94",
+  "7di811",
+  "9cahlx",
+  "qrzjik",
+  "oorz52",
+  "1m53xpa",
+  "qrzjiq",
+  "9cahmx",
+  "15wigkp",
+  "qrzjji",
+  "1m543gg",
+  "17i27cr",
+  "6c9egm",
+  "qrzjin",
+  "1sr5pc4",
+  "43ajn1",
+  "1dfsf4r",
+  "vhikp",
+  "1erurqv",
+  "1713mf9",
+  "qrzkb0",
+  "qrzkb3",
+  "4fbcdb",
+  "8my1yz",
+  "q701o2",
+  "rp1xq4",
+  "qrzkfp",
+  "fmxqoo",
+  "qrzkif",
+  "ardgij",
+  "ujyvy7",
+  "qrzl68",
+  "qrzl6c",
+  "2rz0qz",
+  "czrbwg",
+  "qrzl9u",
+  "qrzlas",
+  "w4k5aq",
+  "qrzlaw",
+  "jfl8g3",
+  "17mpgtp",
+  "wz0ufb",
+  "ckcow1",
+  "qs05ak",
+  "ngg9ut",
+  "qs05bf",
+  "1ejdpw5",
+  "14hnrg7",
+  "jfla6f",
+  "jflb1l"
+ ]
+}
