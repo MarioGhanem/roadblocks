@@ -1,0 +1,84 @@
+{
+ "checked": "2027-01-02T15:02:31.177Z",
+ "rows": [
+  {
+   "t": "2027-01-02T10:19:42.000Z",
+   "src": "الوكالة الوطنية للإعلام",
+   "pub": "nna-leb.gov.lb",
+   "tr": 1,
+   "title": "قطع الطريق الدولية التي تربط البقاع بالجنوب عند نقطة سوق الخان",
+   "got": [],
+   "flags": "other",
+   "why": "no known place"
+  },
+  {
+   "t": "2027-01-02T07:27:06.000Z",
+   "src": "Alkalima Online",
+   "pub": "alkalimaonline.com",
+   "tr": 0,
+   "title": "بسبب الثلوج... هذه الطرقات مقطوعة",
+   "got": [],
+   "flags": "weather",
+   "why": "no known place"
+  },
+  {
+   "t": "2027-01-02T07:27:06.000Z",
+   "src": "Alkalima Online",
+   "pub": "alkalimaonline.com",
+   "tr": 0,
+   "title": "حصار أبيض على المرتفعات... هذه الطرق لم تعد سالكة!",
+   "got": [],
+   "flags": "other",
+   "why": "no closed/open statement tied to a place"
+  },
+  {
+   "t": "2027-01-02T07:21:46.000Z",
+   "src": "Lebanon Debate",
+   "pub": "lebanondebate.com",
+   "tr": 1,
+   "title": "الثلوج تعرقل التنقّل بين المناطق... هذه الطرقات مقطوعة",
+   "got": [],
+   "flags": "weather",
+   "why": "no known place"
+  },
+  {
+   "t": "2027-01-02T07:14:59.000Z",
+   "src": "https://www.akhbaralyawm.com/",
+   "pub": "akhbaralyawm.com",
+   "tr": 0,
+   "title": "\"التحكم المروري\": قطع السير على جسر الرينغ باتّجاه فينيسيا من قبل بعض المحتجّين",
+   "got": [
+    "ring:closed"
+   ],
+   "flags": "protest official"
+  },
+  {
+   "t": "2027-01-02T07:06:24.000Z",
+   "src": "Elsiyasa",
+   "pub": "elsiyasa.com",
+   "tr": 0,
+   "title": "بسبب تراكم الثلوج.. هذه الطرقات مقطوعة",
+   "got": [],
+   "flags": "weather",
+   "why": "no known place"
+  }
+ ],
+ "near": [
+  {
+   "t": "2027-01-02T07:38:58.000Z",
+   "src": "Howl.link",
+   "pub": "t.co",
+   "tr": 0,
+   "title": "إليكم الطرقات المقطوعة بسبب الثلوج - جريدة الأنباء الإلكترونية",
+   "why": "no closure wording"
+  },
+  {
+   "t": "2027-01-02T07:09:18.000Z",
+   "src": "IMLebanon",
+   "pub": "imlebanon.org",
+   "tr": 1,
+   "title": "إليكم الطرقات المقطوعة بسبب الثلوج",
+   "why": "no closure wording"
+  }
+ ]
+}
